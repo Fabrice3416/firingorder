@@ -65,6 +65,17 @@
     return { pts: f.pts, n: f.n, col: f.col };
   }
 
+  // Bounding box of everything a face covers during a cycle (cached on the face).
+  function sweep(f) {
+    if (f.sw) return f.sw;
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    const add = pts => { for (const q of pts) for (let k = 0; k < 3; k++) { if (q[k] < lo[k]) lo[k] = q[k]; if (q[k] > hi[k]) hi[k] = q[k]; } };
+    add(f.pts);
+    const moves = f.anim && f.anim.type !== "spark" && f.anim.type !== "vtec";
+    if (moves) for (let a = 0; a < 2160; a += 15) add(animate(f, { angle: a, phases: {}, period: 720 }).pts); // rotors turn at 1/3 speed
+    return (f.sw = { lo, hi });
+  }
+
   // Turn an engine model into polygon faces, part by part.
   // model(drawer, cfg) returns parts; default is the piston engine of FiringOrderIso.
   function collect(cfg, model) {
@@ -210,7 +221,13 @@
           const key = p.id + ":" + f.shape;
           let S = shapes.get(key);
           if (!S) { S = { id: p.id, faces: [], lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }; shapes.set(key, S); }
-          for (const q of world) for (let k = 0; k < 3; k++) { if (q[k] < S.lo[k]) S.lo[k] = q[k]; if (q[k] > S.hi[k]) S.hi[k] = q[k]; }
+          // Order with the space the face sweeps over a whole cycle, not where it is right now:
+          // the order between solids then stays the same while the engine runs.
+          const sw = sweep(f);
+          for (let k = 0; k < 3; k++) {
+            const lo = sw.lo[k] + o[k] - centre[k], hi = sw.hi[k] + o[k] - centre[k];
+            if (lo < S.lo[k]) S.lo[k] = lo; if (hi > S.hi[k]) S.hi[k] = hi;
+          }
           const nv = viewDir(A.n);
           if (nv[2] <= 0.0001) continue; // facing away
           const b = dot(nv, LIGHT);
