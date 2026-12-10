@@ -84,4 +84,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/rb26dett.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/rb26dett.html"/>
   </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/fr/ej20.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/ej20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/ej20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/ej20.html"/>
+  </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/en/ej20.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/ej20.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/ej20.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/ej20.html"/>
+  </url>
 </urlset>

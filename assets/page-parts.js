@@ -21,6 +21,8 @@
     turbo:           { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
     // Inline six with individual throttles and parallel twin-turbo (Nissan RB26DETT)
     "papillons-individuels": { cyl: 6, turbo: "bi", itb: true, rpm: 1100, rev: true, fault: { weak: { k: 3, f: 0.45 }, miss: { k: 3, p: 0.2 }, hiss: 0.35 } },
+    // Flat-four boxer with unequal-length headers (Subaru EJ20)
+    "collecteur-inegal": { cyl: "b4", turbo: "simple", rpm: 1100, rev: true, fault: { exhaustLeak: 0.9, hiss: 0.2 } },
     // Pushrod V8 (GM LS3)
     "tiges-culbuteurs": { cyl: 8, turbo: "aucune", rpm: 1200, valves: true, fault: { tick: 4.5, knock: 0.12 } },
     compresseur:        { cyl: 8, turbo: "compresseur", rpm: 1500, rev: true, fault: { squeal: 0.9, noBoost: true } },
@@ -37,7 +39,7 @@
   const EN = { rings: "segments", "connecting-rod": "bielle", crankshaft: "vilebrequin", flywheel: "volant", "oil-pan": "carter",
     "cylinder-head": "culasse", "head-gasket": "joint-culasse", valves: "soupapes", camshaft: "arbre-a-cames", timing: "distribution",
     "spark-plug": "bougie", coil: "bobine", injector: "injecteur", intake: "admission", manifold: "collecteur", exhaust: "echappement",
-    pushrods: "tiges-culbuteurs", "individual-throttles": "papillons-individuels", supercharger: "compresseur",
+    pushrods: "tiges-culbuteurs", "unequal-headers": "collecteur-inegal", "individual-throttles": "papillons-individuels", supercharger: "compresseur",
     "rotor-housing": "carter-rotor", "apex-seals": "joints-apex", "eccentric-shaft": "arbre-excentrique", "side-housings": "carters-lateraux" };
 
   const engine = new FiringOrderAudio.EngineAudio();
@@ -53,7 +55,7 @@
     btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
     const S = SOUNDS[EN[id] || id], broken = mode === "panne";
     engine.setCylinders(S.cyl || 6); engine.setTurbo(S.turbo || "biseq"); engine.setItb(!!S.itb);
-    engine.limiter = typeof S.cyl === "string" ? 8200 : S.cyl === 8 ? 6600 : 7000;
+    engine.limiter = S.cyl && String(S.cyl)[0] === "r" ? 8200 : S.cyl === "b4" ? 8000 : S.cyl === 8 ? 6600 : 7000;
     engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
     engine.setEnabled("distribution", !!S.valves);
     engine.setFaults(broken ? S.fault : {});

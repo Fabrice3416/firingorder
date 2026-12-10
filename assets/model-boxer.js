@@ -1,0 +1,108 @@
+// Firing Order — flat-four "boxer" model (Subaru EJ20). Same contract as FiringOrderIso.buildEngine.
+// x runs along the crank; the cylinders lie flat on each side (y+ right bank, y- left bank); z is up.
+// Subaru numbering: cylinders 1 and 3 on the right bank, 2 and 4 on the left; firing order 1-3-2-4.
+(function () {
+  const { COL } = window.FiringOrderIso;
+  const L = 34, Z = 15;                                   // block length, crank height
+  const CYL = [{ n: 1, x: 8, side: 1 }, { n: 2, x: 12, side: -1 }, { n: 3, x: 22, side: 1 }, { n: 4, x: 26, side: -1 }];
+
+  function buildBoxer(dr, cfg) {
+    const unequal = cfg.cyl !== "b4e";
+    const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const parts = [];
+    const side = (g, s, spread, fn) => { g.spread = spread.map(v => v * s); fn(); g.spread = null; };
+
+    parts.push({ id: 7, dz: -26, call: { side: "l", at: [6, -7, 2] }, draw: g => dr.box(g, 4, -8, 0, L - 8, 16, 5, COL.dark) });
+
+    parts.push({ id: 6, dz: -14, inner: true, call: { side: "r", at: [L - 3, 0, Z] }, draw: g => {
+      g.anim = { type: "spin", axis: [0, Z] };
+      for (let i = 0; i < 5; i++) dr.box(g, 1 + i * 7.6, -1.5, Z - 1.5, 2.6, 3, 3, COL.alu);
+      for (let i = 0; i < 4; i++) dr.box(g, 3.6 + i * 7.6, -3, Z - 3.5, 5, 6, 7, COL.iron);
+      g.anim = null;
+    } });
+
+    parts.push({ id: 5, call: { side: "l", at: [2, -16, 18] }, draw: g => dr.box(g, 0, -16, 7, L, 32, 16, COL.alu) });
+
+    // Pistons lie flat and face each other; they slide outward when exploded.
+    parts.push({ id: 4, inner: true, call: { side: "r", at: [8, 15, Z + 3], spread: [0, 14, 0] }, draw: g => {
+      CYL.forEach(c => side(g, c.side, [0, 14, 0], () => {
+        g.anim = { type: "pistonY", cyl: c.n, dir: c.side };
+        dr.cylY(g, c.x, Z, c.side > 0 ? 9 : -15, 6, 3.6, COL.alu);
+        g.anim = null;
+      }));
+    } });
+
+    // One cylinder head and one cam cover on each side.
+    parts.push({ id: 3, call: { side: "r", at: [L - 4, 23, 20], spread: [0, 26, 0] }, draw: g => {
+      side(g, 1, [0, 26, 0], () => dr.box(g, 0, 16, 7, L, 7, 16, COL.alu));
+      side(g, -1, [0, 26, 0], () => dr.box(g, 0, -23, 7, L, 7, 16, COL.alu));
+    } });
+    parts.push({ id: 1, call: { side: "r", at: [L - 4, 26, 14], spread: [0, 40, 0] }, draw: g => {
+      side(g, 1, [0, 40, 0], () => dr.box(g, 1, 23, 9, L - 2, 3, 12, COL.red));
+      side(g, -1, [0, 40, 0], () => dr.box(g, 1, -26, 9, L - 2, 3, 12, COL.red));
+    } });
+    parts.push({ id: 2, dz: 16, call: { side: "l", at: [6, -21, 26], spread: [0, -26, 0] }, draw: g => {
+      CYL.forEach(c => side(g, c.side, [0, 26, 0], () => {
+        g.anim = { type: "spark", cyl: c.n };
+        dr.box(g, c.x - 2, c.side > 0 ? 17 : -21, 23, 4, 4, 3.5, COL.black);
+        g.anim = null;
+      }));
+    } });
+
+    // Timing belt at the front (it drives four camshafts, two per head).
+    parts.push({ id: 9, dx: -18, call: { side: "l", at: [-3, 0, 22] }, draw: g => dr.box(g, -3, -24, 7, 3, 48, 18, COL.black) });
+
+    // Intake manifold on top, between the heads.
+    parts.push({ id: 11, dz: 34, call: { side: "l", at: [4, -6, 27] }, draw: g => dr.box(g, 4, -6, 23, L - 8, 12, 5, COL.alu) });
+
+    // Top-mount intercooler (turbo versions): fed through the hood scoop.
+    if (nT) parts.push({ id: 13, dz: 52, call: { side: "r", at: [L - 4, 6, 34] }, draw: g => {
+      dr.box(g, 2, -10, 31, L - 4, 20, 3, COL.iron);
+      dr.box(g, 4, -8, 34, L - 8, 16, 0.6, COL.dark);
+    } });
+
+    // Exhaust manifold under the engine: unequal lengths give the rumble, equal lengths a smooth hum.
+    parts.push({ id: 8, dz: -20, call: { side: "l", at: [8, -18, 3] }, draw: g => {
+      const collector = unequal ? L * 0.78 : L * 0.5;
+      CYL.forEach(c => {
+        const y = c.side > 0 ? 0 : -18, w = 18;
+        dr.box(g, c.x - 1.5, y, 2 + (c.side > 0 ? 0 : 0.2), 3, w, 3, COL.dark);
+        const x0 = Math.min(c.x, collector), x1 = Math.max(c.x, collector);
+        dr.box(g, x0, c.side > 0 ? 1 : -2, 1, x1 - x0 + 1.5, 1.6, 2.4, COL.dark);
+      });
+      if (nT >= 1) dr.cyl(g, L + 5, 9, 6, 4.2, 10, COL.iron, "#ffc400");
+      if (nT === 2) dr.cyl(g, L + 5, -9, 6, 4.2, 10, COL.iron, "#ffc400");
+    } });
+
+    parts.push({ id: 10, dz: -32, call: { side: "r", at: [L + 14, -4, -2] }, draw: g => {
+      const ex = cfg.exhaust || "origine";
+      dr.box(g, L * 0.6, -5, -3, L + 4, 3, 3, COL.dark);
+      if (ex === "origine") dr.box(g, L, -8, -6, L * 0.5, 9, 9, COL.iron);
+      if (ex === "sport") dr.box(g, L * 1.1, -7, -5, L * 0.3, 7, 7, COL.alu);
+    } });
+
+    return parts;
+  }
+
+  function boxerNames(cfg, lang) {
+    const unequal = cfg.cyl !== "b4e", nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const en = lang === "en";
+    const names = en ? {
+      1: "Valve covers ×2 (one per side)", 2: "Ignition coils ×4", 3: "Cylinder heads ×2 (one per side)", 4: "Pistons and rods ×4, lying flat",
+      5: "Flat crankcase", 6: "Crankshaft, 5 main bearings", 7: "Oil pan",
+      8: `${unequal ? "Unequal-length" : "Equal-length"} exhaust manifold${nT === 2 ? " and 2 turbos" : nT === 1 ? " and turbo" : ""}`,
+      9: "Timing belt (4 camshafts)", 10: cfg.exhaust === "droit" ? "Straight-pipe exhaust" : cfg.exhaust === "sport" ? "Sport exhaust" : "Exhaust and muffler",
+      11: "Intake manifold",
+    } : {
+      1: "Couvre-culasses ×2 (un par côté)", 2: "Bobines d'allumage ×4", 3: "Culasses ×2 (une par côté)", 4: "Pistons et bielles ×4, à plat",
+      5: "Carter-cylindres à plat", 6: "Vilebrequin, 5 paliers", 7: "Carter d'huile",
+      8: `Collecteur à longueurs ${unequal ? "inégales" : "égales"}${nT === 2 ? " et 2 turbos" : nT === 1 ? " et turbo" : ""}`,
+      9: "Distribution par courroie (4 arbres à cames)", 10: cfg.exhaust === "droit" ? "Échappement droit" : cfg.exhaust === "sport" ? "Échappement sport" : "Échappement et silencieux",
+      11: "Collecteur d'admission",
+    };
+    if (nT) names[13] = en ? "Top-mount intercooler" : "Échangeur sur le dessus (intercooler)";
+    return names;
+  }
+
+  window.FiringOrderBoxer = { buildBoxer, boxerNames };
+})();

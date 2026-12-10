@@ -39,6 +39,11 @@
       const hot = since(m, a.cyl) < 50 && f.n[2] > 0.9;                           // flash on the crown
       return { pts: f.pts.map(p => [p[0], p[1], p[2] + dz]), n: f.n, col: hot ? FLASH : f.col };
     }
+    if (a.type === "pistonY") {                                                   // boxer: pistons move sideways
+      const dy = a.dir * 3.5 * (Math.cos((m.angle - (m.phases[a.cyl] || 0)) * DEG) - 1);
+      const hot = since(m, a.cyl) < 50 && f.n[1] * a.dir > 0.9;
+      return { pts: f.pts.map(p => [p[0], p[1] + dy, p[2]]), n: f.n, col: hot ? FLASH : f.col };
+    }
     if (a.type === "spin") {
       const t = m.angle * DEG;
       return { pts: f.pts.map(p => rotYZ(p, a.axis, t)), n: rotN(f.n, t), col: f.col };
@@ -97,6 +102,23 @@
         }
         put(out, Object.assign(face(a, c, ctr), { n: [-1, 0, 0] }));
         put(out, Object.assign(face(b, c, ctr), { n: [1, 0, 0] }));
+      },
+      // Outline in the (x, z) plane, extruded along y (boxer cylinders and pistons lie across the engine).
+      prismY(out, outline, y0, len, c) {
+        const a = outline.map(([x, z]) => [x, y0, z]), b = outline.map(([x, z]) => [x, y0 + len, z]);
+        const cx = outline.reduce((s, p) => s + p[0], 0) / outline.length, cz = outline.reduce((s, p) => s + p[1], 0) / outline.length;
+        const ctr = [cx, y0 + len / 2, cz];
+        for (let i = 0; i < outline.length; i++) {
+          const j = (i + 1) % outline.length;
+          put(out, face([a[i], a[j], b[j], b[i]], c, ctr, { soft: true }));
+        }
+        put(out, Object.assign(face(a, c, ctr), { n: [0, -1, 0] }));
+        put(out, Object.assign(face(b, c, ctr), { n: [0, 1, 0] }));
+      },
+      cylY(out, cx, cz, y0, len, r, c) {
+        const ring = [];
+        for (let i = 0; i < SEG; i++) { const a = i / SEG * 2 * Math.PI; ring.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]); }
+        drawer.prismY(out, ring, y0, len, c);
       },
       // Cylinder lying along x (shafts, pulleys).
       cylX(out, cy, cz, x0, len, r, c) {

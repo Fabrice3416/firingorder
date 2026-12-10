@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subaru EJ20 — Firing Order</title>
+<meta name="description" content="The Subaru EJ20 from the Impreza WRX, exploded piece by piece: cylinders lying flat and face to face, and where the famous boxer rumble comes from.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/ej20.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/ej20.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/ej20.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/ej20.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Subaru EJ20 — Firing Order">
+<meta property="og:description" content="The Subaru EJ20 from the Impreza WRX, exploded piece by piece: cylinders lying flat and face to face, and where the famous boxer rumble comes from.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/ej20.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=1bf31e02">
+</head>
+<body data-engine="ej20">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#engines" aria-current="page">Engines</a>
+    <a href="parts.html">The parts</a>
+    <a href="#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/ej20.html" hreflang="fr">FR</a><a href="ej20.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Engines</a> / Subaru / EJ20</div>
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>05</b> — Subaru · 1989 – 2020</div>
+    <h1 style="margin-top:14px">EJ20</h1>
+    <div class="sub">Flat-four boxer · 2.0 L · turbo</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">The heart of the Impreza WRX and STI and the turbo Legacy. Its four cylinders lie flat, face to face: the engine is low and compact, and its unequal-length headers give it a rumble everyone recognizes.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Spec sheet</span><span>EJ20</span></div>
+    <div class="row"><span>Layout</span><span>Flat-4 boxer, 16 valves</span></div>
+    <div class="row"><span>Displacement</span><span>1,994 cc</span></div>
+    <div class="row"><span>Bore × stroke</span><span>92 × 75 mm</span></div>
+    <div class="row"><span>Compression</span><span>8.0 : 1 (STI)</span></div>
+    <div class="row"><span>Power</span><span>up to 308 PS (Japanese STI)</span></div>
+    <div class="row"><span>Torque</span><span>up to 422 N·m</span></div>
+    <div class="row"><span>Firing order</span><span>1-3-2-4</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="View">
+      <button type="button" id="b-assembled" aria-pressed="false">Assembled</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
+      <button type="button" id="b-reset" hidden>Reset view</button>
+    </div>
+    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div class="stage-note" id="stage-note">Isometric view · stock Subaru EJ20</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Parts list — 10 assemblies</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Tachometer">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Engine speed</span><span id="rpm-read">0 rpm</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Start</button>
+        <button type="button" id="b-gas" class="btn ghost" disabled>Throttle <small>(hold · space)</small></button>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Steady speed</span><span id="target-read">850 rpm</span></label>
+      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Steady speed" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Reputation</div>
+  <h2 style="margin:10px 0 28px">Why rally fans love it</h2>
+  <div class="why">
+    <div><div class="k">01 — The layout</div><h3 style="margin:10px 0">Low and compact</h3><p>Flat cylinders keep the engine very low in the car: the center of gravity drops and the car is steadier in corners.</p></div>
+    <div><div class="k">02 — The sound</div><h3 style="margin:10px 0">The boxer rumble</h3><p>Its unequal-length headers make the exhaust gases arrive unevenly: hence that choppy burble you can recognize anywhere.</p></div>
+    <div><div class="k">03 — Rallying</div><h3 style="margin:10px 0">World champion</h3><p>In the Impreza, it won three World Rally Championship manufacturers' titles in a row, from 1995 to 1997.</p></div>
+  </div>
+</section>
+
+<section class="section" id="verdict" style="padding-top:0">
+  <div class="split">
+    <div>
+      <div class="eyebrow">The criticism</div>
+      <h2 style="margin:10px 0 24px">What people hold against it</h2>
+      <ol class="gripes">
+        <li><b>Pistons and ringlands</b><span>Push the boost too far or let it knock, and the ring grooves in the pistons can crack: the engine loses compression.</span></li>
+        <li><b>Head gaskets</b><span>Early turbo versions saw head gasket leaks, mostly after overheating or poor maintenance.</span></li>
+        <li><b>Oil leaks</b><span>Camshaft seals and valve cover gaskets often start to weep with age.</span></li>
+        <li><b>Hard to work on</b><span>With the heads lying on the sides, the spark plugs and many parts are hard to reach.</span></li>
+        <li><b>Thirsty</b><span>For a 2-liter, the turbo version drinks a lot, especially when you use it.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="eyebrow">History</div>
+      <h2 style="margin:10px 0 24px">Key moments</h2>
+      <ol class="timeline">
+        <li><span class="year">1989</span><p>First EJ20, in the Japanese Legacy RS/GT, with a turbo.</p></li>
+        <li><span class="year">1992</span><p>The Impreza WRX is launched: the engine becomes a star.</p></li>
+        <li><span class="year">1993</span><p>The Legacy gets a sequential twin-turbo version, one of the very few flat-fours with two turbos.</p></li>
+        <li><span class="year">1995 – 1997</span><p>Three World Rally Championship manufacturers' titles in a row, and Colin McRae's drivers' title in 1995.</p></li>
+        <li><span class="year">2001 – 2003</span><p>Drivers' titles for Richard Burns (2001) and Petter Solberg (2003).</p></li>
+        <li><span class="year">2008</span><p>Subaru leaves the World Rally Championship, in December.</p></li>
+        <li><span class="year">2020</span><p>A "WRX STI EJ20 Final Edition" marks the end of production in Japan, in March 2020.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="sources">Sources : <a href="https://en.wikipedia.org/wiki/Subaru_EJ_engine" rel="noopener">Wikipedia — Subaru EJ engine</a> · <a href="https://jalopnik.com/1945401/subaru-wrx-ej20-engine-pros-and-cons/" rel="noopener">Jalopnik — Why the EJ20 made the WRX a legend</a> · <a href="https://www.autosport.com/wrc/news/subaru-pulls-out-of-the-wrc-4426747/4426747/" rel="noopener">Autosport — Subaru pulls out of the WRC</a> · <a href="https://en.wikipedia.org/wiki/Subaru_World_Rally_Team" rel="noopener">Wikipedia — Subaru World Rally Team</a> · <a href="https://classicsworld.co.uk/news/iconic-ej20-engine-gets-the-axe/" rel="noopener">Classics World — EJ20 gets the axe</a></p>
+</section>
+
+<section class="section" id="sound" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">The sound, piece by piece</div><h2 style="margin-top:10px">Listen to the sources</h2></div>
+    <div class="eyebrow">Switch each source on or off</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Combustion"></button></div><div class="name">Combustion</div><p>Four combustions every two turns, in the order 1-3-2-4: twice on the same side, then on the other.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Intake"></button></div><div class="name">Intake</div><p>Air drawn in through the throttle. It gets louder when you press the pedal.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Valvetrain"></button></div><div class="name">Valvetrain</div><p>The valves snapping shut: the fine metallic ticking.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>A turbo whistling up to boost, then the blow-off when you lift.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Exhaust"></button></div><div class="name">Exhaust</div><p>The unequal-length pipes under the engine: they make the rumble.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="eyebrow">Lab</div>
+  <h2 style="margin:10px 0 28px">Modify the engine</h2>
+  <div class="mods">
+    <div class="mod"><label>Exhaust headers</label><div class="seg" data-mod="cyl"><button type="button" data-v="b4" aria-pressed="true">Unequal</button><button type="button" data-v="b4e">Equal</button></div></div>
+    <div class="mod"><label>Forced induction</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">None</button><button type="button" data-v="simple" aria-pressed="true">Turbo</button><button type="button" data-v="biseq">Seq. twin</button></div></div>
+    <div class="mod"><label>Exhaust</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+  </div>
+  <div class="lab-read" id="lab-read">Setup: flat-4 boxer, unequal-length headers · firing order 1-3-2-4 · single turbo · stock exhaust</div>
+</section>
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">What's next</div>
+    <h2 style="margin:12px 0 18px">Understand every part, one by one.</h2>
+    <p style="max-width:48ch">Connecting rod, head gasket, turbo: what they do, how they fail, and what they sound like when they break.</p>
+    <div class="actions"><a class="btn" href="parts.html">See the parts</a><a class="btn ghost-dark" href="index.html#suggest-engine">Suggest the next engine</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/iso.js?v=df5fb32d"></script>
+<script src="../assets/model-boxer.js?v=b6572d7b"></script>
+<script src="../assets/engine3d.js?v=5e297f90"></script>
+<script src="../assets/engine-audio.js?v=42952ab2"></script>
+<script src="../assets/page-engine.js?v=d4a27fc6"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+</body>
+</html>

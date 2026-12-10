@@ -47,6 +47,17 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
     },
+    "ej20": {
+      stock: { cyl: "b4", turbo: "simple", exhaust: "origine" },
+      model: window.FiringOrderBoxer && FiringOrderBoxer.buildBoxer, names: (c, l) => FiringOrderBoxer.boxerNames(c, l),
+      stockName: { fr: "Subaru EJ20 turbo d'origine", en: "Stock Subaru EJ20 turbo" },
+      modName: { fr: "Moteur modifié — ce n'est plus un EJ20 d'origine", en: "Modified engine — no longer a stock EJ20" },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Alu", 6: "Acier", 7: "Acier", 8: "Acier", 9: "—", 10: "Acier", 11: "Alu", 13: "Alu" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Alu", 6: "Steel", 7: "Steel", 8: "Steel", 9: "—", 10: "Steel", 11: "Alu", 13: "Alu" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur-inegal", 9: "distribution", 10: "echappement", 11: "admission", 13: "intercooler" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "unequal-headers", 9: "timing", 10: "exhaust", 11: "intake", 13: "intercooler" } },
+      tach: { max: 9000, red: 8000 }, limiter: 8000, iso: false,
+    },
     "ls3": {
       stock: { cyl: 8, turbo: "aucune", exhaust: "origine", ohv: true },
       model: null, names: (c, l) => FiringOrderIso.partNames(Object.assign({ ohv: true }, c), l),

@@ -25,6 +25,15 @@
         fires: seq.map((_, k) => k * 720 / (2 * n)), amp: seq.map(r => (r % 2 ? 1 : 0.94)), tau: seq.map(() => 0.62),
         rasp: 0.55, lope: 0.5, valves: false };
     }
+    if (cyl === "b4" || cyl === "b4e") {
+      // Flat-four boxer, firing order 1-3-2-4 (1 and 3 on one bank, 2 and 4 on the other).
+      // With unequal-length headers the pulses reach the collector unevenly: the famous boxer rumble.
+      const uneq = cyl === "b4";
+      return { label: en ? `flat-4 boxer, ${uneq ? "unequal" : "equal"}-length headers` : `4 à plat (boxer), collecteur ${uneq ? "inégal" : "égal"}`, order: "1-3-2-4",
+        fires: uneq ? [0, 166, 360, 552] : [0, 180, 360, 540],
+        amp: uneq ? [1.05, 0.74, 1.1, 0.8] : [1, 0.97, 1, 0.97],
+        tau: uneq ? [0.95, 1.35, 0.9, 1.4] : [1.05, 1.05, 1.05, 1.05], lope: uneq ? 0.25 : 0 };
+    }
     if (cyl === 4) {
       return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
