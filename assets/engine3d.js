@@ -1,0 +1,261 @@
+// Firing Order — real 3D view of the engine (Canvas 2D, no libraries).
+// Uses the same model as the flat drawing (FiringOrderIso.buildEngine), turned into polygons,
+// rotated freely, flat-shaded with the site's palette, and drawn back to front.
+(function () {
+  const { buildEngine, COL, INK } = window.FiringOrderIso;
+  const SEG = 20;                                   // sides of a cylinder
+  const RING = ["#ffc400", "#e3ad00", "#b88a00"];
+  const DEG = Math.PI / 180;
+  const ISO_YAW = 45 * DEG, ISO_PITCH = 35.26 * DEG; // same angle as the flat drawing
+  const LIGHT = norm([-0.4, 0.8, 0.45]);            // in view space: from the upper left, toward the viewer
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function norm(v) { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const avg = pts => pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length, s[2] + p[2] / pts.length], [0, 0, 0]);
+
+  // A face with its outward normal (oriented away from the shape's centre).
+  function face(pts, col, centre, opts) {
+    let n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
+    if (dot(n, sub(avg(pts), centre)) < 0) n = n.map(x => -x);
+    return Object.assign({ pts, col, n }, opts);
+  }
+
+  // Turn the shared engine model into polygon faces, part by part.
+  function collect(cfg) {
+    const drawer = {
+      box(out, x, y, z, w, d, h, c) {
+        const v = [[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z], [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]];
+        const ctr = [x + w / 2, y + d / 2, z + h / 2];
+        [[4, 5, 6, 7], [0, 1, 2, 3], [0, 1, 5, 4], [3, 2, 6, 7], [1, 2, 6, 5], [0, 3, 7, 4]]
+          .forEach(f => out.push(face(f.map(i => v[i]), c, ctr)));
+      },
+      cyl(out, cx, cy, z, r, h, c, ring) {
+        const ctr = [cx, cy, z + h / 2], bot = [], top = [];
+        for (let i = 0; i < SEG; i++) {
+          const a = i / SEG * 2 * Math.PI;
+          bot.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z]);
+          top.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z + h]);
+        }
+        for (let i = 0; i < SEG; i++) {
+          const j = (i + 1) % SEG;
+          out.push(face([bot[i], bot[j], top[j], top[i]], c, ctr, { soft: true }));
+        }
+        out.push(face(top, c, ctr)); out.push(face(bot, c, ctr));
+        if (ring) {
+          const rr = [];
+          for (let i = 0; i < SEG; i++) { const a = i / SEG * 2 * Math.PI; rr.push([cx + r * 0.55 * Math.cos(a), cy + r * 0.55 * Math.sin(a), z + h + 0.05]); }
+          out.push(Object.assign(face(rr, RING, ctr), { n: [0, 0, 1] }));
+        }
+      },
+    };
+    return buildEngine(drawer, cfg).map(p => {
+      const faces = []; p.draw(faces);
+      return { id: p.id, faces, off: [p.dx || 0, p.dy || 0, p.dz || 0], inner: !!p.inner, call: p.call };
+    });
+  }
+
+  function create(canvas, opts) {
+    const ctx = canvas.getContext("2d");
+    const state = {
+      yaw: ISO_YAW, pitch: ISO_PITCH, t: opts.exploded ? 1 : 0, target: opts.exploded ? 1 : 0,
+      highlight: null, hover: null, auto: !reduced, dirty: true, w: 0, h: 0, dpr: 1,
+    };
+    let parts = [], frames = null, centre = [0, 0, 0], radius = 1, drawn = [], raf = 0, anim = null;
+
+    function setConfig(cfg) {
+      parts = collect(cfg);
+      // Frame the model for any rotation: centre and radius, assembled and exploded.
+      // The view blends between the two as the parts spread out.
+      const frameOf = k => {
+        const pts = [];
+        parts.forEach(p => p.faces.forEach(f => f.pts.forEach(q => pts.push([q[0] + p.off[0] * k, q[1] + p.off[1] * k, q[2] + p.off[2] * k]))));
+        const lo = [0, 1, 2].map(i => Math.min(...pts.map(q => q[i]))), hi = [0, 1, 2].map(i => Math.max(...pts.map(q => q[i])));
+        const c = lo.map((v, i) => (v + hi[i]) / 2);
+        return { c, r: Math.max(...pts.map(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]))) };
+      };
+      frames = [frameOf(0), frameOf(1)];
+      request();
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      state.dpr = Math.min(2, window.devicePixelRatio || 1);
+      state.w = r.width; state.h = r.height;
+      canvas.width = Math.round(r.width * state.dpr); canvas.height = Math.round(r.height * state.dpr);
+      request();
+    }
+
+    // World → view: rotate around the vertical axis (yaw), then tilt (pitch).
+    function view(p) {
+      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      const x1 = p[0] * cy - p[1] * sy, y1 = p[0] * sy + p[1] * cy, z1 = p[2];
+      return [x1, -y1 * sp + z1 * cp, y1 * cp + z1 * sp]; // [right, up, toward the viewer]
+    }
+    function viewDir(n) {
+      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      const x1 = n[0] * cy - n[1] * sy, y1 = n[0] * sy + n[1] * cy, z1 = n[2];
+      return [x1, -y1 * sp + z1 * cp, y1 * cp + z1 * sp]; // [right, up, toward viewer]
+    }
+
+    function draw() {
+      raf = 0;
+      const { w, h, dpr } = state;
+      if (!w || !h) return;
+      const e0 = ease(state.t), [fa, fe] = frames;
+      centre = fa.c.map((v, i) => v + (fe.c[i] - v) * e0);
+      radius = fa.r + (fe.r - fa.r) * e0;
+      const margin = 20 + 50 * e0;
+      const scale = Math.max(1, Math.min((w - 2 * margin) / (2 * radius), (h - 20) / (2 * radius)));
+      const ox = w / 2, oy = h / 2;
+      const toScreen = v => [ox + v[0] * scale, oy - v[1] * scale];
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Build the list of visible faces with their depth.
+      const list = [], e = ease(state.t);
+      for (const p of parts) {
+        if (p.inner && e < 0.35) continue; // pistons and crank are hidden inside the block when assembled
+        const o = p.off.map(v => v * e);
+        for (const f of p.faces) {
+          const nv = viewDir(f.n);
+          if (nv[2] <= 0.0001) continue; // facing away
+          const vs = f.pts.map(q => view([q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]));
+          const depth = vs.reduce((s, v) => s + v[2], 0) / vs.length;
+          const b = dot(nv, LIGHT);
+          const col = f.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2];
+          list.push({ id: p.id, pts: vs.map(toScreen), depth, col, soft: f.soft });
+        }
+      }
+      list.sort((a, b) => a.depth - b.depth); // painter's order: farthest from the viewer first
+
+      drawn = [];
+      const focus = state.highlight ?? state.hover;
+      for (const f of list) {
+        const path = new Path2D();
+        f.pts.forEach((q, i) => i ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1]));
+        path.closePath();
+        ctx.globalAlpha = focus != null && f.id !== focus ? 0.18 : 1;
+        ctx.fillStyle = f.col; ctx.fill(path);
+        ctx.lineJoin = "round";
+        if (f.soft) { ctx.strokeStyle = f.col; ctx.lineWidth = 0.8; }
+        else { ctx.strokeStyle = INK; ctx.lineWidth = 1.3; }
+        ctx.stroke(path);
+        drawn.push({ id: f.id, path });
+      }
+      ctx.globalAlpha = 1;
+      if (state.t > 0.92) drawCallouts(scale, toScreen, focus);
+    }
+
+    // Numbered labels in two columns, joined to their part by a leader line.
+    function drawCallouts(scale, toScreen, focus) {
+      const items = parts.map(p => {
+        const a = p.call.at, q = toScreen(view([a[0] + p.off[0] - centre[0], a[1] + p.off[1] - centre[1], a[2] + p.off[2] - centre[2]]));
+        return { id: p.id, ax: q[0], ay: q[1] };
+      });
+      const mid = state.w / 2;
+      for (const side of ["l", "r"]) {
+        const col = items.filter(i => (side === "l") === (i.ax < mid)).sort((a, b) => a.ay - b.ay);
+        let last = -Infinity;
+        col.forEach(i => { i.side = side; i.ly = Math.max(i.ay, last + 34); last = i.ly; });
+        const over = last + 20 - state.h; if (over > 0) col.forEach(i => i.ly -= over);
+      }
+      ctx.font = "500 15px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const i of items) {
+        const x = i.side === "l" ? 26 : state.w - 26, ex = i.side === "l" ? 50 : state.w - 50;
+        ctx.globalAlpha = focus != null && i.id !== focus ? 0.3 : 1;
+        ctx.strokeStyle = INK; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(i.ax, i.ay); ctx.lineTo(ex, i.ly); ctx.lineTo(x, i.ly); ctx.stroke();
+        ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(i.ax, i.ay, 2.5, 0, 2 * Math.PI); ctx.fill();
+        ctx.fillStyle = i.id === focus ? "#ffc400" : "#e4e6e9";
+        ctx.fillRect(x - 14, i.ly - 14, 28, 28); ctx.lineWidth = 1.6; ctx.strokeRect(x - 14, i.ly - 14, 28, 28);
+        ctx.fillStyle = INK; ctx.fillText(String(i.id), x, i.ly + 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    function request() { if (!raf) raf = requestAnimationFrame(tick); }
+    function tick(now) {
+      raf = 0;
+      let again = false;
+      if (anim) {
+        const k = Math.min(1, (now - anim.start) / (reduced ? 1 : 900));
+        state.t = anim.from + (anim.to - anim.from) * k;
+        if (k < 1) again = true; else anim = null;
+      }
+      if (state.auto && !dragging) { state.yaw += 0.0025; again = true; }
+      draw();
+      if (again) request();
+    }
+
+    function setExploded(on) {
+      state.target = on ? 1 : 0;
+      anim = { from: state.t, to: state.target, start: performance.now() };
+      request();
+    }
+    function highlight(id) { state.highlight = id == null ? null : Number(id); request(); }
+    function resetView() { state.yaw = ISO_YAW; state.pitch = ISO_PITCH; request(); }
+    const stopAuto = () => { state.auto = false; };
+
+    function pick(x, y) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let i = drawn.length - 1; i >= 0; i--) if (ctx.isPointInPath(drawn[i].path, x, y)) return drawn[i].id;
+      return null;
+    }
+
+    // Pointer: drag to rotate, click a part to isolate it, hover to preview.
+    let dragging = false, sx = 0, sy = 0, moved = 0;
+    canvas.addEventListener("pointerdown", e => {
+      dragging = true; moved = 0; sx = e.clientX; sy = e.clientY; stopAuto();
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", e => {
+      const r = canvas.getBoundingClientRect();
+      if (dragging) {
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = e.clientX; sy = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+        state.yaw -= dx * 0.009;
+        state.pitch = Math.max(2 * DEG, Math.min(88 * DEG, state.pitch + dy * 0.007));
+        request();
+      } else if (e.pointerType === "mouse") {
+        const id = pick(e.clientX - r.left, e.clientY - r.top);
+        if (id !== state.hover) { state.hover = id; canvas.style.cursor = id != null ? "pointer" : ""; request(); opts.onHover && opts.onHover(id); }
+      }
+    });
+    const end = e => {
+      if (!dragging) return;
+      dragging = false;
+      if (moved < 5) {
+        const r = canvas.getBoundingClientRect();
+        const id = pick(e.clientX - r.left, e.clientY - r.top);
+        highlight(id === state.highlight ? null : id);
+        opts.onSelect && opts.onSelect(state.highlight);
+      }
+    };
+    canvas.addEventListener("pointerup", end);
+    canvas.addEventListener("pointercancel", () => { dragging = false; });
+    canvas.addEventListener("pointerleave", () => { if (state.hover != null) { state.hover = null; request(); opts.onHover && opts.onHover(null); } });
+
+    // Keyboard: arrows rotate, 0 resets, Escape clears the selection.
+    canvas.addEventListener("keydown", e => {
+      const k = e.key;
+      if (k === "ArrowLeft") state.yaw += 10 * DEG;
+      else if (k === "ArrowRight") state.yaw -= 10 * DEG;
+      else if (k === "ArrowUp") state.pitch = Math.min(88 * DEG, state.pitch + 8 * DEG);
+      else if (k === "ArrowDown") state.pitch = Math.max(2 * DEG, state.pitch - 8 * DEG);
+      else if (k === "0" || k === "Home") resetView();
+      else if (k === "Escape") { highlight(null); opts.onSelect && opts.onSelect(null); }
+      else return;
+      e.preventDefault(); stopAuto(); request();
+    });
+
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    setConfig(opts.cfg);
+    return { setConfig, setExploded, highlight, resetView, stopAuto };
+  }
+
+  window.FiringOrder3D = { create, supported: !!document.createElement("canvas").getContext && typeof Path2D === "function" };
+})();

@@ -52,8 +52,9 @@
 
   // Configurable engine, parts listed back to front.
   // cfg: { cyl: 4 | 6 | 8, turbo: "aucune" | "simple" | "biseq", exhaust: "origine" | "sport" | "droit" }
-  function buildEngine(s, cfg) {
-    const P = makeProjector(s);
+  // dr = drawer: { box(g, x, y, z, w, d, h, colors), cyl(g, cx, cy, z, r, h, colors, ring) }.
+  // The SVG view draws with it; the 3D view collects the same shapes as polygons.
+  function buildEngine(dr, cfg) {
     const cylN = cfg.cyl || 6, V = cylN === 8;
     const L = cylN === 4 ? 42 : V ? 46 : 60;     // length along the crank
     const W = V ? 30 : 20;                        // width across the engine
@@ -64,59 +65,59 @@
     const parts = [];
 
     parts.push({ id: 7, dz: -34, call: { side: "l", at: [6, W - 3, 3] },
-      draw: g => box(P, g, 4, 3, 0, L - 8, W - 6, 6, COL.dark) });
+      draw: g => dr.box(g, 4, 3, 0, L - 8, W - 6, 6, COL.dark) });
 
     const throws = perBank;
     const tp = (L - 6) / throws;
-    parts.push({ id: 6, dz: -17, call: { side: "r", at: [L - 4, W / 2, 14] }, draw: g => {
-      for (let i = 0; i <= throws; i++) box(P, g, 2 + i * tp, W / 2 - 1.5, 9, 2.6, 3, 3, COL.alu);
-      for (let i = 0; i < throws; i++) box(P, g, 4.6 + i * tp, W / 2 - 3, 7, tp - 2.6, 6, 7, COL.iron);
+    parts.push({ id: 6, dz: -17, inner: true, call: { side: "r", at: [L - 4, W / 2, 14] }, draw: g => {
+      for (let i = 0; i <= throws; i++) dr.box(g, 2 + i * tp, W / 2 - 1.5, 9, 2.6, 3, 3, COL.alu);
+      for (let i = 0; i < throws; i++) dr.box(g, 4.6 + i * tp, W / 2 - 3, 7, tp - 2.6, 6, 7, COL.iron);
     } });
 
     parts.push({ id: 5, call: { side: "l", at: [2, W, 20] },
-      draw: g => box(P, g, 0, 0, 6, L, W, 22, COL.iron) });
+      draw: g => dr.box(g, 0, 0, 6, L, W, 22, COL.iron) });
 
     parts.push({ id: 4, dz: 16, inner: true, call: { side: "l", at: [6, rows[rows.length - 1], 28] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) cyl(P, s, g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
+        for (let i = 0; i < perBank; i++) dr.cyl(g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
       });
     } });
 
     parts.push({ id: 3, dz: 34, call: { side: "r", at: [L - 5, W / 2, 36] }, draw: g => {
-      banks.forEach(([y, w]) => box(P, g, 0, y, 28, L, w, 8, COL.alu));
-      if (V) box(P, g, 4, 12, 30, L - 8, W - 24, 7, COL.dark); // intake in the valley
+      banks.forEach(([y, w]) => dr.box(g, 0, y, 28, L, w, 8, COL.alu));
+      if (V) dr.box(g, 4, 12, 30, L - 8, W - 24, 7, COL.dark); // intake in the valley
     } });
 
     parts.push({ id: 9, dx: 22, call: { side: "r", at: [L + 3, W / 2, 30] },
-      draw: g => box(P, g, L, 2, 8, 3, W - 4, 28, COL.black) });
+      draw: g => dr.box(g, L, 2, 8, 3, W - 4, 28, COL.black) });
 
     // Exhaust line: pipe + silencer, shape set by cfg.exhaust
     parts.push({ id: 10, dy: 44, dz: -6, call: { side: "l", at: [4, W + 13, 6] }, draw: g => {
       const ex = cfg.exhaust || "origine";
-      box(P, g, 2, W + 11, 4, L - 4, 3, 3, COL.dark);
-      if (ex === "origine") box(P, g, L * 0.3, W + 8, 1, L * 0.42, 9, 9, COL.iron);
-      if (ex === "sport") box(P, g, L * 0.45, W + 9, 2, L * 0.24, 7, 7, COL.alu);
-      cyl(P, s, g, 3, W + 12.5, 7, 2.2, 1.5, COL.black);
+      dr.box(g, 2, W + 11, 4, L - 4, 3, 3, COL.dark);
+      if (ex === "origine") dr.box(g, L * 0.3, W + 8, 1, L * 0.42, 9, 9, COL.iron);
+      if (ex === "sport") dr.box(g, L * 0.45, W + 9, 2, L * 0.24, 7, 7, COL.alu);
+      dr.cyl(g, 3, W + 12.5, 7, 2.2, 1.5, COL.black);
     } });
 
     const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
-      box(P, g, 6, W, 20, L - 12, 3, 5, COL.dark);
-      if (nT === 2) { cyl(P, s, g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); cyl(P, s, g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
-      if (nT === 1) cyl(P, s, g, L * 0.5, W + 9, 9, 5.8, 12, COL.iron, "#ffc400");
+      dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
+      if (nT === 2) { dr.cyl(g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
+      if (nT === 1) dr.cyl(g, L * 0.5, W + 9, 9, 5.8, 12, COL.iron, "#ffc400");
     } });
 
     parts.push({ id: 1, dz: 54, call: { side: "r", at: [L - 10, W / 2, 40] }, draw: g => {
-      banks.forEach(([y, w]) => box(P, g, 2, y + 2, 36, L - 4, w - 4, 4, COL.red));
+      banks.forEach(([y, w]) => dr.box(g, 2, y + 2, 36, L - 4, w - 4, 4, COL.red));
     } });
 
     parts.push({ id: 2, dz: 70, call: { side: "l", at: [6, rows[0], 43.5] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) box(P, g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
+        for (let i = 0; i < perBank; i++) dr.box(g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
       });
     } });
 
-    return { P, parts };
+    return parts;
   }
 
   // Names of each numbered part for a configuration (used by the page's legend).
@@ -150,8 +151,9 @@
 
   function renderEngine(svgHost, opts) {
     const s = (opts && opts.scale) || 7;
-    const model = buildEngine(s, (opts && opts.cfg) || { cyl: 6, turbo: "biseq", exhaust: "origine" });
-    const P = model.P;
+    const P = makeProjector(s);
+    const drawer = { box: (g, ...a) => box(P, g, ...a), cyl: (g, ...a) => cyl(P, s, g, ...a) };
+    const model = { parts: buildEngine(drawer, (opts && opts.cfg) || { cyl: 6, turbo: "biseq", exhaust: "origine" }) };
     const svg = el("svg", { xmlns: NS, role: "img", "aria-label": (opts && opts.label) || "Engine" });
     svgHost.appendChild(svg);
     const root = el("g", {}, svg);
@@ -232,5 +234,5 @@
     } };
   }
 
-  window.FiringOrderIso = { renderEngine, partNames };
+  window.FiringOrderIso = { renderEngine, partNames, buildEngine, COL, INK };
 })();

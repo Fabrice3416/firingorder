@@ -7,8 +7,10 @@
       gloss: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
       partsPage: "pieces.html",
       label: "Moteur en vue éclatée, pièces numérotées",
-      stock: "Vue isométrique · Toyota 2JZ-GTE d'origine",
-      modified: "Vue isométrique · moteur modifié — ce n'est plus un 2JZ-GTE d'origine",
+      stock: "Toyota 2JZ-GTE d'origine",
+      modified: "Moteur modifié — ce n'est plus un 2JZ-GTE d'origine",
+      hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
+      hint2d: "Vue isométrique",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e) => `Configuration : ${L.label} · ordre d'allumage ${L.order} · ${t} · ${e}`,
@@ -18,8 +20,10 @@
       gloss: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" },
       partsPage: "parts.html",
       label: "Engine in exploded view, numbered parts",
-      stock: "Isometric view · stock Toyota 2JZ-GTE",
-      modified: "Isometric view · modified engine — no longer a stock 2JZ-GTE",
+      stock: "Stock Toyota 2JZ-GTE",
+      modified: "Modified engine — no longer a stock 2JZ-GTE",
+      hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
+      hint2d: "Isometric view",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e) => `Setup: ${L.label} · firing order ${L.order} · ${t} · ${e}`,
@@ -27,15 +31,28 @@
   }[LANG];
   const $ = id => document.getElementById(id);
 
-  // ---- Drawing: redrawn whenever the configuration changes ----
+  // ---- Drawing: a real 3D view, or the flat drawing if the browser can't do it ----
   const host = $("engine");
   const cfg = { cyl: 6, turbo: "biseq", exhaust: "origine" };
+  const use3d = window.FiringOrder3D && FiringOrder3D.supported;
   let exploded = true, view;
+  const markLegend = id => document.querySelectorAll("#parts li").forEach(li => li.classList.toggle("active", li.dataset.id == id));
+
+  if (use3d) {
+    host.innerHTML = `<canvas class="engine3d" tabindex="0" role="img" aria-label="${T.label}"></canvas>`;
+    view = FiringOrder3D.create(host.querySelector("canvas"), { cfg, exploded, onSelect: markLegend, onHover: id => markLegend(id) });
+    $("b-reset").hidden = false;
+    $("b-reset").onclick = () => view.resetView();
+  }
+
   const drawEngine = () => {
-    host.innerHTML = "";
-    view = FiringOrderIso.renderEngine(host, { scale: 7, exploded: true, cfg, label: T.label });
-    view.svg.style.height = "100%";
-    view.setMode(exploded);
+    if (use3d) view.setConfig(cfg);
+    else {
+      host.innerHTML = "";
+      view = FiringOrderIso.renderEngine(host, { scale: 7, exploded: true, cfg, label: T.label });
+      view.svg.style.height = "100%";
+      view.setMode(exploded);
+    }
     const names = FiringOrderIso.partNames(cfg, LANG), list = $("parts");
     list.innerHTML = Object.keys(names).map(id =>
       `<li data-id="${id}"><span class="num">${id}</span><a href="${T.partsPage}#${T.gloss[id]}">${names[id]}</a><span class="mat">${T.mats[id]}</span></li>`).join("");
@@ -44,12 +61,17 @@
       li.onmouseleave = () => view.highlight(null);
     });
     const stock = cfg.cyl === 6 && cfg.turbo === "biseq" && cfg.exhaust === "origine";
-    $("stage-note").textContent = stock ? T.stock : T.modified;
+    $("stage-note").textContent = (use3d ? T.hint3d : T.hint2d) + " · " + (stock ? T.stock : T.modified);
   };
   drawEngine();
   const bA = $("b-assembled"), bE = $("b-exploded");
-  bA.onclick = () => { exploded = false; view.setMode(false); bA.setAttribute("aria-pressed", "true"); bE.setAttribute("aria-pressed", "false"); };
-  bE.onclick = () => { exploded = true; view.setMode(true); bE.setAttribute("aria-pressed", "true"); bA.setAttribute("aria-pressed", "false"); };
+  const setExploded = on => {
+    exploded = on;
+    use3d ? view.setExploded(on) : view.setMode(on);
+    bA.setAttribute("aria-pressed", String(!on)); bE.setAttribute("aria-pressed", String(on));
+  };
+  bA.onclick = () => setExploded(false);
+  bE.onclick = () => setExploded(true);
 
   // ---- Tachometer: 0–8,000 rpm over 240 degrees, red zone from 6,800 ----
   const MAX = 8000, A0 = -120, A1 = 120, CX = 120, CY = 120;

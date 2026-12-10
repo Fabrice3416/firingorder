@@ -331,3 +331,12 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
 @media (prefers-reduced-motion: reduce) {
   .part, .inner, .callouts { transition: none !important; }
 }
+
+/* 3D engine view */
+.engine3d { display: block; width: 100%; height: 100%; min-height: 420px; touch-action: pan-y; cursor: grab; }
+.engine3d:active { cursor: grabbing; }
+.engine3d:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; box-shadow: none; }
+.stage-tools button[hidden] { display: none; }
+.parts li.active { background: var(--accent); }
+.parts li.active .num { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 900px) { .engine3d { min-height: 360px; } }
