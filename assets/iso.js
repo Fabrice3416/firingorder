@@ -1,0 +1,224 @@
+// Firing Order — flat isometric engine drawing (SVG, no libraries).
+// World units: x along the crank, y across the engine, z up.
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const C = Math.cos(Math.PI / 6);
+  const INK = "#111316";
+
+  const COL = {
+    iron:  ["#cfd3d8", "#a4aab2", "#7a8089"],
+    alu:   ["#f1f3f5", "#c6cbd1", "#9aa1a9"],
+    red:   ["#ffd23f", "#f0b400", "#b88a00"],
+    black: ["#474b51", "#2b2e33", "#1a1c1f"],
+    dark:  ["#8a9098", "#676d75", "#4f545b"],
+  };
+
+  function makeProjector(s) {
+    return (x, y, z) => [(x - y) * C * s, (x + y) * 0.5 * s - z * s];
+  }
+
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function poly(P, pts, fill, g) {
+    el("polygon", {
+      points: pts.map(p => P(...p).map(v => v.toFixed(1)).join(",")).join(" "),
+      fill, stroke: INK, "stroke-width": 1.4, "stroke-linejoin": "round",
+    }, g);
+  }
+
+  // Box: top, front-left (y+d face), front-right (x+w face).
+  function box(P, g, x, y, z, w, d, h, c) {
+    poly(P, [[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c[0], g);
+    poly(P, [[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], c[1], g);
+    poly(P, [[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], c[2], g);
+  }
+
+  // Vertical cylinder seen in isometric.
+  function cyl(P, s, g, cx, cy, z, r, h, c, ring) {
+    const rx = r * Math.SQRT2 * C * s, ry = r * Math.SQRT2 * 0.5 * s;
+    const [bx, by] = P(cx, cy, z), [tx, ty] = P(cx, cy, z + h);
+    el("path", {
+      d: `M${bx - rx},${by} A${rx},${ry} 0 0 0 ${bx + rx},${by} L${tx + rx},${ty} A${rx},${ry} 0 0 1 ${tx - rx},${ty} Z`,
+      fill: c[1], stroke: INK, "stroke-width": 1.4,
+    }, g);
+    el("ellipse", { cx: tx, cy: ty, rx, ry, fill: c[0], stroke: INK, "stroke-width": 1.4 }, g);
+    if (ring) el("ellipse", { cx: tx, cy: ty, rx: rx * 0.55, ry: ry * 0.55, fill: ring, stroke: INK, "stroke-width": 1.4 }, g);
+  }
+
+  // Configurable engine, parts listed back to front.
+  // cfg: { cyl: 4 | 6 | 8, turbo: "aucune" | "simple" | "biseq", exhaust: "origine" | "sport" | "droit" }
+  function buildEngine(s, cfg) {
+    const P = makeProjector(s);
+    const cylN = cfg.cyl || 6, V = cylN === 8;
+    const L = cylN === 4 ? 42 : V ? 46 : 60;     // length along the crank
+    const W = V ? 30 : 20;                        // width across the engine
+    const perBank = V ? cylN / 2 : cylN;
+    const step = (L - 12) / Math.max(1, perBank - 1);
+    const rows = V ? [7, W - 7] : [W / 2];        // piston rows (one per bank)
+    const banks = V ? [[0, 12], [W - 12, 12]] : [[0, W]]; // [y, width] of each head
+    const parts = [];
+
+    parts.push({ id: 7, dz: -34, call: { side: "l", at: [6, W - 3, 3] },
+      draw: g => box(P, g, 4, 3, 0, L - 8, W - 6, 6, COL.dark) });
+
+    const throws = perBank;
+    const tp = (L - 6) / throws;
+    parts.push({ id: 6, dz: -17, call: { side: "r", at: [L - 4, W / 2, 14] }, draw: g => {
+      for (let i = 0; i <= throws; i++) box(P, g, 2 + i * tp, W / 2 - 1.5, 9, 2.6, 3, 3, COL.alu);
+      for (let i = 0; i < throws; i++) box(P, g, 4.6 + i * tp, W / 2 - 3, 7, tp - 2.6, 6, 7, COL.iron);
+    } });
+
+    parts.push({ id: 5, call: { side: "l", at: [2, W, 20] },
+      draw: g => box(P, g, 0, 0, 6, L, W, 22, COL.iron) });
+
+    parts.push({ id: 4, dz: 16, inner: true, call: { side: "l", at: [6, rows[rows.length - 1], 28] }, draw: g => {
+      rows.forEach((y, r) => {
+        for (let i = 0; i < perBank; i++) cyl(P, s, g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
+      });
+    } });
+
+    parts.push({ id: 3, dz: 34, call: { side: "r", at: [L - 5, W / 2, 36] }, draw: g => {
+      banks.forEach(([y, w]) => box(P, g, 0, y, 28, L, w, 8, COL.alu));
+      if (V) box(P, g, 4, 12, 30, L - 8, W - 24, 7, COL.dark); // intake in the valley
+    } });
+
+    parts.push({ id: 9, dx: 22, call: { side: "r", at: [L + 3, W / 2, 30] },
+      draw: g => box(P, g, L, 2, 8, 3, W - 4, 28, COL.black) });
+
+    // Exhaust line: pipe + silencer, shape set by cfg.exhaust
+    parts.push({ id: 10, dy: 44, dz: -6, call: { side: "l", at: [4, W + 13, 6] }, draw: g => {
+      const ex = cfg.exhaust || "origine";
+      box(P, g, 2, W + 11, 4, L - 4, 3, 3, COL.dark);
+      if (ex === "origine") box(P, g, L * 0.3, W + 8, 1, L * 0.42, 9, 9, COL.iron);
+      if (ex === "sport") box(P, g, L * 0.45, W + 9, 2, L * 0.24, 7, 7, COL.alu);
+      cyl(P, s, g, 3, W + 12.5, 7, 2.2, 1.5, COL.black);
+    } });
+
+    const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
+      box(P, g, 6, W, 20, L - 12, 3, 5, COL.dark);
+      if (nT === 2) { cyl(P, s, g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); cyl(P, s, g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
+      if (nT === 1) cyl(P, s, g, L * 0.5, W + 9, 9, 5.8, 12, COL.iron, "#ffc400");
+    } });
+
+    parts.push({ id: 1, dz: 54, call: { side: "r", at: [L - 10, W / 2, 40] }, draw: g => {
+      banks.forEach(([y, w]) => box(P, g, 2, y + 2, 36, L - 4, w - 4, 4, COL.red));
+    } });
+
+    parts.push({ id: 2, dz: 70, call: { side: "l", at: [6, rows[0], 43.5] }, draw: g => {
+      rows.forEach((y, r) => {
+        for (let i = 0; i < perBank; i++) box(P, g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
+      });
+    } });
+
+    return { P, parts };
+  }
+
+  // Names of each numbered part for a configuration (used by the page's legend).
+  function partNames(cfg) {
+    const n = cfg.cyl || 6, nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    return {
+      1: n === 8 ? "Couvre-culasses ×2" : "Couvre-culasse",
+      2: `Bobines d'allumage ×${n}`,
+      3: n === 8 ? "Culasses ×2 et admission" : `Culasse ${n * 4} soupapes`,
+      4: `Pistons et bielles ×${n}`,
+      5: n === 8 ? "Bloc moteur en V" : "Bloc moteur",
+      6: `Vilebrequin, ${n === 8 ? 5 : n + 1} paliers`,
+      7: "Carter d'huile",
+      8: nT === 2 ? "Collecteur et 2 turbos" : nT === 1 ? "Collecteur et 1 turbo" : "Collecteur d'échappement",
+      9: "Distribution par courroie",
+      10: cfg.exhaust === "droit" ? "Échappement droit" : cfg.exhaust === "sport" ? "Échappement sport" : "Échappement et silencieux",
+    };
+  }
+
+  function renderEngine(svgHost, opts) {
+    const s = (opts && opts.scale) || 7;
+    const model = buildEngine(s, (opts && opts.cfg) || { cyl: 6, turbo: "biseq", exhaust: "origine" });
+    const P = model.P;
+    const svg = el("svg", { xmlns: NS, role: "img", "aria-label": (opts && opts.label) || "Engine" });
+    svgHost.appendChild(svg);
+    const root = el("g", {}, svg);
+    const partGroups = [];
+
+    for (const part of model.parts) {
+      const g = el("g", { class: part.inner ? "part inner" : "part", "data-id": part.id }, root);
+      part.draw(g);
+      const [ox, oy] = P(part.dx || 0, part.dy || 0, part.dz || 0);
+      const [zx, zy] = P(0, 0, 0);
+      partGroups.push({ g, part, off: [ox - zx, oy - zy] });
+    }
+
+    // Callouts (shown when exploded).
+    const calls = el("g", { class: "callouts" }, svg);
+    let minX = Infinity, maxX = -Infinity;
+    const anchors = [];
+    for (const pg of partGroups) {
+      const c = pg.part.call;
+      if (!c) continue;
+      let [ax, ay] = P(...c.at);
+      ax += pg.off[0]; ay += pg.off[1];
+      anchors.push({ id: pg.part.id, side: c.side, ax, ay });
+      minX = Math.min(minX, ax); maxX = Math.max(maxX, ax);
+    }
+
+    const setMode = exploded => {
+      svg.classList.toggle("exploded", exploded);
+      svg.classList.toggle("assembled", !exploded);
+      for (const pg of partGroups) {
+        pg.g.style.transform = exploded ? `translate(${pg.off[0]}px, ${pg.off[1]}px)` : "translate(0,0)";
+      }
+    };
+
+    // Fit viewBox to the exploded state + callout columns.
+    let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+    for (const pg of partGroups) {
+      const b = pg.g.getBBox();
+      for (const [dx, dy] of [[0, 0], pg.off]) {
+        bx0 = Math.min(bx0, b.x + dx); by0 = Math.min(by0, b.y + dy);
+        bx1 = Math.max(bx1, b.x + b.width + dx); by1 = Math.max(by1, b.y + b.height + dy);
+      }
+    }
+    const bb = { x: bx0, y: by0, width: bx1 - bx0, height: by1 - by0 };
+    let lx = bb.x - 40, rx = bb.x + bb.width + 40;
+    // Labels sit in a column on each side; push them apart so none overlap.
+    for (const side of ["l", "r"]) {
+      let last = -Infinity;
+      anchors.filter(a => a.side === side).sort((p, q) => p.ay - q.ay).forEach(a => {
+        a.ly = Math.max(a.ay, last + 42); last = a.ly;
+      });
+    }
+    for (const a of anchors) {
+      const tx = a.side === "r" ? rx : lx;
+      const ex = a.side === "r" ? tx - 24 : tx + 24; // elbow before the label
+      el("polyline", { points: `${a.ax},${a.ay} ${ex},${a.ay} ${tx},${a.ly}`, fill: "none", stroke: INK, "stroke-width": 1.2 }, calls);
+      el("circle", { cx: a.ax, cy: a.ay, r: 3, fill: INK }, calls);
+      const cx = a.side === "r" ? tx + 18 : tx - 18;
+      el("rect", { x: cx - 17, y: a.ly - 17, width: 34, height: 34, fill: "#e4e6e9", stroke: INK, "stroke-width": 1.6, "data-call": a.id }, calls);
+      const t = el("text", { x: cx, y: a.ly + 7, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace", "font-size": 19, "font-weight": 500, fill: INK }, calls);
+      t.textContent = a.id;
+    }
+    const pad = 20;
+    if (opts && opts.fit === "assembled") {
+      // Frame only the assembled engine (used where it never explodes).
+      const a = root.getBBox();
+      svg.setAttribute("viewBox", `${(a.x - pad).toFixed(0)} ${(a.y - pad).toFixed(0)} ${(a.width + pad * 2).toFixed(0)} ${(a.height + pad * 2).toFixed(0)}`);
+    } else {
+      const vx = lx - 30 - pad, vw = (rx + 30 + pad) - vx;
+      const bottom = Math.max(bb.y + bb.height, ...anchors.map(a => a.ly + 20));
+      const top = Math.min(bb.y, ...anchors.map(a => a.ly - 20));
+      svg.setAttribute("viewBox", `${vx.toFixed(0)} ${(top - pad).toFixed(0)} ${vw.toFixed(0)} ${(bottom - top + pad * 2).toFixed(0)}`);
+    }
+
+    setMode(!!(opts && opts.exploded));
+    return { svg, setMode, highlight: id => {
+      calls.querySelectorAll("rect").forEach(r => r.setAttribute("fill", r.dataset.call == id ? "#ffc400" : "#e4e6e9"));
+    } };
+  }
+
+  window.FiringOrderIso = { renderEngine, partNames };
+})();

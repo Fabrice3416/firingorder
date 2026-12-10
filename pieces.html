@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les pièces du moteur, expliquées simplement — Firing Order</title>
+<meta name="description" content="Bielle, vilebrequin, joint de culasse, turbo… Chaque pièce d'un moteur expliquée simplement, avec un dessin et une comparaison de tous les jours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav">
+    <a href="index.html#moteurs">Moteurs</a>
+    <a href="pieces.html" aria-current="page">Les pièces</a>
+    <a href="index.html#son">Le son</a>
+  </nav>
+  <div class="lang"><a href="pieces.html" aria-current="true">FR</a><a href="#">EN</a></div>
+</header>
+
+<section class="hero" style="grid-template-columns:1.3fr 1fr">
+  <div>
+    <div class="eyebrow"><b>●</b> Les pièces, sans jargon</div>
+    <h1 style="margin-top:18px">Le moteur, expliqué à <em>tout le monde.</em></h1>
+    <p class="lead" style="max-width:46ch">Pas besoin d'être mécanicien. Pour chaque pièce : à quoi elle sert, pourquoi on ne peut pas s'en passer, ce qui arrive quand elle lâche, et le bruit qu'elle fait en bonne santé comme en panne.</p>
+  </div>
+  <nav class="toc" aria-label="Sommaire">
+    <div class="toc-group"><span>Le principe</span><a href="#quatre-temps">Les 4 temps</a><a href="#mots">Les mots à connaître</a></div>
+    <div class="toc-group"><span>Le bas moteur</span><a href="#bloc">Bloc</a><a href="#piston">Piston</a><a href="#segments">Segments</a><a href="#bielle">Bielle</a><a href="#vilebrequin">Vilebrequin</a><a href="#volant">Volant moteur</a><a href="#carter">Carter d'huile</a></div>
+    <div class="toc-group"><span>Le haut moteur</span><a href="#culasse">Culasse</a><a href="#joint-culasse">Joint de culasse</a><a href="#soupapes">Soupapes</a><a href="#arbre-a-cames">Arbre à cames</a><a href="#distribution">Distribution</a><a href="#couvre-culasse">Couvre-culasse</a></div>
+    <div class="toc-group"><span>Allumer</span><a href="#bougie">Bougie</a><a href="#bobine">Bobine</a><a href="#injecteur">Injecteur</a></div>
+    <div class="toc-group"><span>Respirer</span><a href="#admission">Admission</a><a href="#collecteur">Collecteur</a><a href="#turbo">Turbo</a><a href="#intercooler">Intercooler</a><a href="#echappement">Échappement</a></div>
+  </nav>
+</section>
+<div class="ruler"></div>
+
+<!-- ============ THE PRINCIPLE ============ -->
+<section class="section" id="quatre-temps">
+  <div class="eyebrow">Le principe en 30 secondes</div>
+  <h2 style="margin:10px 0 14px">Aspirer, comprimer, exploser, expulser</h2>
+  <p style="max-width:62ch;font-size:18px">Un moteur de voiture, c'est une série de petites explosions enfermées. Chacune pousse un piston vers le bas, et ce mouvement finit par faire tourner les roues. Chaque cylindre répète sans arrêt le même cycle de 4 étapes, qu'on appelle les « 4 temps ».</p>
+  <div class="strokes">
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M44 34 L58 20 M116 34 L102 20" stroke="#111316" stroke-width="3"/>
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 54 M48 54 L68 54" stroke="#111316" stroke-width="3"/>
+        <path d="M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <g fill="#111316"><circle cx="66" cy="72" r="2.5"/><circle cx="80" cy="88" r="2.5"/><circle cx="62" cy="100" r="2.5"/><circle cx="92" cy="80" r="2.5"/><circle cx="78" cy="110" r="2.5"/></g>
+        <path d="M30 24 L46 38" stroke="#111316" stroke-width="3"/>
+        <rect x="42" y="128" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 158 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 110 L140 150 M132 140 L140 152 L148 140" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>1 · Admission</b>Le piston descend et aspire de l'air mélangé à de l'essence, par une soupape ouverte.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <rect x="42" y="66" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <g fill="#111316"><circle cx="56" cy="56" r="2.5"/><circle cx="70" cy="58" r="2.5"/><circle cx="84" cy="55" r="2.5"/><circle cx="98" cy="58" r="2.5"/><circle cx="108" cy="54" r="2.5"/></g>
+        <path d="M80 96 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 150 L140 110 M132 120 L140 108 L148 120" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>2 · Compression</b>Les soupapes se ferment. Le piston remonte et serre le mélange dans un tout petit espace.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <path d="M80 26 L80 44" stroke="#111316" stroke-width="5"/>
+        <path d="M80 50 L90 60 L104 56 L96 72 L110 82 L92 84 L88 100 L78 86 L62 96 L66 80 L50 74 L66 64 L60 52 Z" fill="#ffc400" stroke="#111316" stroke-width="2.5"/>
+        <rect x="42" y="118" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 148 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 110 L140 150 M132 140 L140 152 L148 140" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>3 · Combustion</b>La bougie fait une étincelle. Le mélange explose et pousse violemment le piston vers le bas. C'est le seul temps qui produit de la force.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M102 40 L116 26" stroke="#111316" stroke-width="3"/>
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 54 M92 54 L112 54" stroke="#111316" stroke-width="3"/>
+        <g fill="#7a8089"><circle cx="70" cy="62" r="5"/><circle cx="90" cy="70" r="4"/><circle cx="118" cy="22" r="5"/><circle cx="130" cy="14" r="4"/></g>
+        <rect x="42" y="72" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 102 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 150 L140 110 M132 120 L140 108 L148 120" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>4 · Échappement</b>Une autre soupape s'ouvre. Le piston remonte et chasse les gaz brûlés vers le pot d'échappement.</figcaption>
+    </figure>
+  </div>
+  <p class="note">Ces 4 temps prennent <b>deux tours de moteur</b>. À 3 000 tr/min, chaque cylindre explose donc 25 fois par seconde. Avec 6 cylindres, ça fait 150 explosions par seconde : c'est ce « bourdonnement » rapide que vous entendez.</p>
+</section>
+
+<section class="section" id="mots" style="padding-top:0">
+  <div class="eyebrow">Vocabulaire</div>
+  <h2 style="margin:10px 0 24px">Les mots qu'on entend partout</h2>
+  <dl class="words">
+    <div><dt>Cylindrée</dt><dd>Le volume total d'air que tous les cylindres peuvent aspirer. « 3,0 L » veut dire 3 litres. Plus c'est grand, plus le moteur peut brûler de carburant à chaque tour.</dd></div>
+    <div><dt>tr/min</dt><dd>Tours par minute : la vitesse à laquelle tourne le moteur. Au ralenti, environ 800. À fond, 7 000 ou plus sur une sportive.</dd></div>
+    <div><dt>Ordre d'allumage</dt><dd>L'ordre dans lequel les cylindres explosent, par exemple 1-5-3-6-2-4. Il équilibre le moteur et donne son rythme, donc son son.</dd></div>
+    <div><dt>Puissance (ch)</dt><dd>La capacité à aller vite. Les chevaux disent jusqu'où et à quelle vitesse le moteur peut emmener la voiture.</dd></div>
+    <div><dt>Couple (N·m)</dt><dd>La force de rotation, celle qui vous colle au siège dès qu'on accélère. Beaucoup de couple, c'est un moteur qui « pousse » sans devoir monter haut dans les tours.</dd></div>
+    <div><dt>Rupteur</dt><dd>La limite électronique de régime. Quand on l'atteint, le moteur coupe l'allumage une fraction de seconde pour ne pas casser : c'est le « brrap-brrap » qu'on entend.</dd></div>
+  </dl>
+</section>
+
+<!-- ============ BOTTOM END ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Famille 1</span><h2>Le bas moteur</h2><p>Les pièces qui transforment les explosions en rotation.</p></div>
+
+  <article class="entry" id="bloc">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="30" width="92" height="66" fill="#a4aab2" stroke="#111316" stroke-width="3"/><g fill="#e4e6e9" stroke="#111316" stroke-width="3"><ellipse cx="32" cy="46" rx="11" ry="8"/><ellipse cx="52" cy="46" rx="11" ry="8"/><ellipse cx="72" cy="46" rx="11" ry="8"/><ellipse cx="92" cy="46" rx="11" ry="8"/></g></svg>
+    <div>
+      <h3>Bloc moteur et cylindres</h3>
+      <p class="one">La grosse pièce de métal qui forme le corps du moteur. Elle est percée de tubes, les <b>cylindres</b>, dans lesquels les pistons montent et descendent.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le squelette du moteur : tout vient se fixer dessus.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Il tient tout ensemble et encaisse la force de chaque explosion. Il contient aussi les conduits de l'huile et du liquide de refroidissement.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Une fissure, souvent après un gel sans antigel ou une grosse surchauffe, fait fuir l'huile ou le liquide de refroidissement. Le moteur chauffe, perd ses liquides et finit par se bloquer.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Pas de moteur du tout : c'est la pièce sur laquelle tout le reste se monte.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un bloc ne fait pas de bruit à lui seul. Sa panne se voit (fuites, surchauffe) plus qu'elle ne s'entend.</dd></div>
+      </dl>
+      
+    </div>
+  </article>
+
+  <article class="entry" id="piston">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 26 H90 V86 H30 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M30 36 H90 M30 44 H90 M30 52 H90" stroke="#111316" stroke-width="2.5"/><circle cx="60" cy="70" r="8" fill="#e4e6e9" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Piston</h3>
+      <p class="one">Un « bouchon » de métal qui coulisse dans le cylindre. L'explosion le pousse violemment vers le bas.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le piston d'une seringue : il glisse dans un tube parfaitement ajusté.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>C'est lui qui reçoit la poussée de l'explosion. Sans lui, l'énergie de la combustion ne servirait à rien.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Fendu ou percé, souvent après une surchauffe, il laisse fuir la pression : le moteur perd de la puissance, fume et peut casser.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le cylindre resterait ouvert : impossible de comprimer quoi que ce soit, ce cylindre ne produirait plus rien.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Usé, il tape contre la paroi du cylindre, surtout à froid : un tapotement sec qui s'atténue quand le moteur chauffe.</dd></div>
+      </dl>
+      <div class="listen" data-part="piston"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="segments">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#111316" stroke-width="5"><ellipse cx="60" cy="40" rx="38" ry="12"/><ellipse cx="60" cy="60" rx="38" ry="12"/></g><ellipse cx="60" cy="80" rx="38" ry="12" fill="none" stroke="#ffc400" stroke-width="7"/><ellipse cx="60" cy="80" rx="38" ry="12" fill="none" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Segments</h3>
+      <p class="one">Des anneaux fins posés autour du piston, qui rendent le piston étanche dans son cylindre.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le petit joint en caoutchouc au bout du piston de seringue, celui qui fait que rien ne fuit.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Sans étanchéité, la compression fuit et l'explosion perd sa force. Ils raclent aussi l'huile des parois pour qu'elle ne brûle pas.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Le cylindre comprime mal : ralenti irrégulier, perte de puissance, consommation d'huile et fumée bleue à l'échappement.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Presque aucune compression dans ce cylindre, et de l'huile qui brûle en continu.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un cylindre qui comprime mal donne un ralenti « boiteux » : une explosion plus faible que les autres à chaque cycle.</dd></div>
+      </dl>
+      <div class="listen" data-part="segments"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="bielle">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M52 30 L44 84 M68 30 L76 84" stroke="#111316" stroke-width="3"/><circle cx="60" cy="26" r="11" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="26" r="4" fill="#e4e6e9" stroke="#111316" stroke-width="2"/><circle cx="60" cy="90" r="20" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="90" r="10" fill="#ffc400" stroke="#111316" stroke-width="2.5"/></svg>
+    <div>
+      <h3>Bielle</h3>
+      <p class="one">La tige qui relie le piston au vilebrequin. Elle transforme le va-et-vient du piston en mouvement qui fait tourner.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Votre jambe sur un vélo : la cuisse monte et descend, et le pied fait tourner la pédale.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>C'est le seul lien entre le piston et le vilebrequin : toute la force de l'explosion passe par elle.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Si elle manque d'huile, son coussinet s'use, elle prend du jeu et cogne : on dit qu'on « coule une bielle ». Si elle casse, elle peut traverser le bloc et détruire le moteur.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le piston monterait et descendrait sans rien entraîner : aucune rotation, la voiture n'avancerait pas.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Le fameux cognement sourd et régulier qui accélère avec le régime.</dd></div>
+      </dl>
+      <div class="listen" data-part="bielle"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="vilebrequin">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M6 60 H22 V36 H38 V60 H50 V84 H66 V60 H78 V36 H94 V60 H114" fill="none" stroke="#111316" stroke-width="7" stroke-linejoin="round"/><path d="M6 60 H22 V36 H38 V60 H50 V84 H66 V60 H78 V36 H94 V60 H114" fill="none" stroke="#c6cbd1" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div>
+      <h3>Vilebrequin</h3>
+      <p class="one">L'axe coudé en bas du moteur. Les bielles le font tourner, et cette rotation part vers la boîte de vitesses puis vers les roues.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le pédalier d'un vélo, avec un « coude » pour chaque cylindre.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Il additionne les poussées de tous les pistons et les transforme en une seule rotation, la seule chose que la boîte de vitesses sait utiliser.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Des paliers usés ou un vilebrequin rayé donnent des cognements graves et une baisse de la pression d'huile, jusqu'à la casse moteur.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Les pistons n'auraient rien à faire tourner : aucun mouvement utile.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Des paliers usés font un grondement grave, un cognement plus lourd que celui d'une bielle, surtout à l'accélération.</dd></div>
+      </dl>
+      <div class="listen" data-part="vilebrequin"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="volant">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#a4aab2" stroke="#111316" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="none" stroke="#111316" stroke-width="6" stroke-dasharray="3 4"/><circle cx="60" cy="60" r="12" fill="#e4e6e9" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Volant moteur</h3>
+      <p class="one">Un disque lourd fixé au bout du vilebrequin. L'embrayage vient s'appuyer dessus.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Une toupie lourde : une fois lancée, elle continue de tourner régulièrement.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Entre deux explosions, le moteur ralentirait brusquement : le volant garde son élan et lisse la rotation. Il porte aussi la couronne sur laquelle s'engrène le démarreur.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Un volant « bimasse » usé claque au ralenti et transmet des vibrations dans toute la voiture.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le moteur tournerait par à-coups et calerait facilement. Impossible de démarrer ou d'embrayer.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Usé, il fait une « ferraille » métallique au ralenti, qui disparaît quand on accélère.</dd></div>
+      </dl>
+      <div class="listen" data-part="volant"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="carter">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 40 H110 L96 88 H24 Z" fill="#7a8089" stroke="#111316" stroke-width="3"/><path d="M26 70 Q60 62 94 70 L90 84 H30 Z" fill="#ffc400" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Carter d'huile</h3>
+      <p class="one">Le bac sous le moteur qui sert de réservoir d'huile. Une pompe y aspire l'huile et l'envoie partout où des pièces frottent.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Sans huile, c'est comme frotter deux limes l'une contre l'autre à toute vitesse.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>L'huile empêche les pièces de métal de se toucher directement et évacue une partie de la chaleur. Le carter est sa réserve.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Percé, ou avec un bouchon desserré, il se vide : la pression d'huile chute, le voyant s'allume, et quelques minutes suffisent pour casser le moteur.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Plus d'huile du tout : les pièces frottent, chauffent et se soudent entre elles. Le moteur « serre » très vite.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Quand l'huile manque, les soupapes se mettent à claquer, puis le bas du moteur commence à cogner.</dd></div>
+      </dl>
+      <div class="listen" data-part="carter"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ TOP END ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Famille 2</span><h2>Le haut moteur</h2><p>Les pièces qui ouvrent et ferment le moteur au bon moment.</p></div>
+
+  <article class="entry" id="culasse">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="38" width="100" height="40" fill="#f1f3f5" stroke="#111316" stroke-width="3"/><g fill="#111316"><circle cx="28" cy="58" r="4"/><circle cx="48" cy="58" r="4"/><circle cx="72" cy="58" r="4"/><circle cx="92" cy="58" r="4"/></g><path d="M10 78 H110" stroke="#ffc400" stroke-width="5"/></svg>
+    <div>
+      <h3>Culasse</h3>
+      <p class="one">Le « couvercle » vissé sur le bloc, qui ferme le haut des cylindres. Elle porte les soupapes, les arbres à cames et les bougies.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le couvercle d'une cocotte-minute : il ferme la chambre où tout se passe.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Elle ferme la chambre de combustion pour que l'explosion pousse le piston au lieu de s'échapper, et elle porte tout ce qui fait respirer le moteur.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Voilée ou fissurée après une surchauffe, elle ne serre plus bien le joint : fuites, perte de compression, nouvelles surchauffes.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Les cylindres seraient ouverts vers le haut : aucune compression, le moteur ne démarrerait pas.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une fissure provoque des ratés : une explosion manque de temps en temps et le moteur tourne de façon irrégulière.</dd></div>
+      </dl>
+      <div class="listen" data-part="culasse"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="joint-culasse">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="40" width="104" height="40" fill="#ffc400" stroke="#111316" stroke-width="3"/><g fill="#e4e6e9" stroke="#111316" stroke-width="2.5"><circle cx="28" cy="60" r="11"/><circle cx="52" cy="60" r="11"/><circle cx="76" cy="60" r="11"/><circle cx="100" cy="60" r="7"/></g><g fill="#111316"><circle cx="16" cy="48" r="2"/><circle cx="16" cy="72" r="2"/><circle cx="64" cy="48" r="2"/><circle cx="64" cy="72" r="2"/></g></svg>
+    <div>
+      <h3>Joint de culasse</h3>
+      <p class="one">Une fine plaque posée entre le bloc et la culasse, qui sépare les gaz, l'huile et le liquide de refroidissement.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le joint en caoutchouc d'un bocal de confiture : fin, invisible, mais sans lui tout fuit.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Le bloc et la culasse sont deux pièces de métal rigides : sans joint, il resterait toujours un petit espace par où tout s'échapperait.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Le moteur surchauffe, de la fumée blanche sort de l'échappement, et une « mayonnaise » apparaît sous le bouchon d'huile. La réparation coûte cher, car il faut démonter la culasse.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Gaz, huile et liquide de refroidissement passeraient d'un circuit à l'autre : pas de compression, et un moteur qui se noie.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un joint « claqué » donne des ratés sur un cylindre, parfois avec un souffle ou un gargouillement.</dd></div>
+      </dl>
+      <div class="listen" data-part="joint-culasse"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="soupapes">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12 L60 80" stroke="#111316" stroke-width="7"/><path d="M60 12 L60 80" stroke="#c6cbd1" stroke-width="3"/><path d="M28 98 Q60 74 92 98 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M48 34 H72" stroke="#ffc400" stroke-width="6"/></svg>
+    <div>
+      <h3>Soupapes</h3>
+      <p class="one">Des petites portes en forme de champignon. Celles d'<b>admission</b> laissent entrer l'air, celles d'<b>échappement</b> laissent sortir les gaz brûlés.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Les portes d'entrée et de sortie d'une salle : chacune s'ouvre à son tour, jamais au mauvais moment.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Il faut ouvrir le cylindre pour faire entrer l'air, le fermer pour comprimer, puis le rouvrir pour évacuer. Sans portes, pas de cycle.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Brûlée ou tordue, elle ne ferme plus : le cylindre perd sa compression, ratés et perte de puissance. Si elle touche le piston, le moteur peut casser.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le cylindre serait un trou ouvert : ni aspiration, ni compression. Le moteur ne tournerait pas.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Avec trop de jeu, elles font un tic-tic-tic rapide et métallique en haut du moteur, qui suit le régime.</dd></div>
+      </dl>
+      <div class="listen" data-part="soupapes"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="arbre-a-cames">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 60 H116" stroke="#111316" stroke-width="7"/><g fill="#c6cbd1" stroke="#111316" stroke-width="3"><path d="M22 48 Q30 30 38 48 Q38 72 30 72 Q22 72 22 48 Z"/><path d="M52 48 Q60 30 68 48 Q68 72 60 72 Q52 72 52 48 Z"/><path d="M82 48 Q90 30 98 48 Q98 72 90 72 Q82 72 82 48 Z"/></g></svg>
+    <div>
+      <h3>Arbre à cames</h3>
+      <p class="one">Un axe muni de bosses, les <b>cames</b>. En tournant, chaque bosse appuie sur une soupape et l'ouvre au bon moment.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le cylindre d'une boîte à musique : ses picots pincent chaque note exactement au bon moment.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Ce sont les cames qui décident quand et combien de temps les soupapes s'ouvrent : toute la respiration du moteur en dépend.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Une came usée ouvre mal sa soupape : ce cylindre respire moins, d'où des ratés et une perte de puissance, souvent avec un claquement.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Les soupapes resteraient fermées : le moteur ne pourrait ni aspirer ni rejeter, il ne démarrerait pas.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une came usée ajoute un claquement en haut du moteur et un rythme irrégulier.</dd></div>
+      </dl>
+      <div class="listen" data-part="arbre-a-cames"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="distribution">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="36" cy="30" r="16" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="84" cy="30" r="16" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="94" r="10" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M20 30 L50 94 M100 30 L70 94 M36 14 H84" fill="none" stroke="#111316" stroke-width="5"/><path d="M20 30 L50 94 M100 30 L70 94 M36 14 H84" fill="none" stroke="#ffc400" stroke-width="2"/></svg>
+    <div>
+      <h3>Distribution (courroie ou chaîne)</h3>
+      <p class="one">La courroie, ou la chaîne, qui relie le vilebrequin aux arbres à cames.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le chef d'orchestre du moteur : tout le monde doit jouer en mesure.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Les soupapes doivent s'ouvrir exactement au bon moment par rapport aux pistons. La distribution garde tout synchronisé.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Usée ou détendue, elle siffle ou saute une dent, et le moteur tourne mal. Si elle casse, le moteur s'arrête net, et sur beaucoup de moteurs les pistons tapent les soupapes : c'est pour ça qu'on la change au kilométrage prévu.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Les arbres à cames ne tourneraient pas : soupapes immobiles, le moteur ne pourrait pas démarrer.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une courroie fatiguée siffle ou couine, surtout au démarrage et à l'accélération. Une chaîne détendue fait un bruit de ferraille.</dd></div>
+      </dl>
+      <div class="listen" data-part="distribution"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="couvre-culasse">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 74 L18 46 H102 L110 74 Z" fill="#ffc400" stroke="#111316" stroke-width="3"/><path d="M10 74 H110" stroke="#111316" stroke-width="3"/><rect x="52" y="34" width="16" height="12" fill="#2b2e33" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Couvre-culasse</h3>
+      <p class="one">Le capot qui coiffe le haut de la culasse. C'est la pièce qu'on voit en ouvrant le capot.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le couvercle d'une boîte de montre : il cache un mécanisme fin et le protège.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>L'huile gicle en permanence autour des arbres à cames : il la garde à l'intérieur et protège le mécanisme de la poussière.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Son joint qui fuit laisse couler de l'huile sur le moteur chaud : odeur d'huile brûlée, parfois de la fumée sous le capot.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>L'huile serait projetée dans tout le compartiment moteur, et le niveau baisserait jusqu'à la casse.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Il ne fait pas de bruit en lui-même. Une fuite se sent (odeur) et se voit (traces d'huile).</dd></div>
+      </dl>
+      
+    </div>
+  </article>
+</section>
+
+<!-- ============ IGNITION & FUEL ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Famille 3</span><h2>Allumer</h2><p>Les pièces qui apportent l'essence et l'étincelle.</p></div>
+
+  <article class="entry" id="bougie">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="52" y="6" width="16" height="30" fill="#f1f3f5" stroke="#111316" stroke-width="3"/><path d="M44 36 H76 V52 H44 Z" fill="#7a8089" stroke="#111316" stroke-width="3"/><path d="M50 52 H70 V84 H50 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M50 60 H70 M50 68 H70 M50 76 H70" stroke="#111316" stroke-width="2"/><path d="M60 84 V96 M54 102 L60 96 L66 104 L58 110" fill="none" stroke="#111316" stroke-width="3"/><path d="M70 104 L80 100 L76 110 Z" fill="#ffc400" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Bougie d'allumage</h3>
+      <p class="one">Elle produit l'étincelle qui enflamme le mélange d'air et d'essence dans le cylindre.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>La pierre d'un briquet, qui fait des dizaines d'étincelles par seconde.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Dans un moteur essence, le mélange ne s'enflamme pas tout seul : il faut une étincelle à chaque explosion, au bon moment. (Les diesels n'en ont pas : leur air est si comprimé qu'il enflamme le gazole tout seul.)</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Usée ou encrassée, elle fait des ratés : le moteur tremble, perd de la puissance et consomme plus.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Pas d'étincelle : ce cylindre n'explose plus et le moteur tourne avec un cylindre de moins.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un raté d'allumage, c'est un « trou » dans le rythme du moteur : un battement qui manque, très net au ralenti.</dd></div>
+      </dl>
+      <div class="listen" data-part="bougie"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="bobine">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="14" width="52" height="34" fill="#2b2e33" stroke="#111316" stroke-width="3"/><rect x="50" y="48" width="20" height="48" fill="#474b51" stroke="#111316" stroke-width="3"/><path d="M28 66 L40 58 L36 70 L48 64" fill="none" stroke="#ffc400" stroke-width="4"/><path d="M92 66 L80 58 L84 70 L72 64" fill="none" stroke="#ffc400" stroke-width="4"/></svg>
+    <div>
+      <h3>Bobine d'allumage</h3>
+      <p class="one">Elle transforme les 12 volts de la batterie en plusieurs dizaines de milliers de volts pour la bougie.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Un arc qu'on tend lentement puis qu'on relâche d'un coup : toute l'énergie part en un éclair.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>12 volts, c'est bien trop peu pour faire jaillir une étincelle dans un cylindre sous pression.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Une bobine faible fait des ratés surtout à l'accélération, quand il faut le plus de tension. Le voyant moteur s'allume souvent.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Sa bougie ne reçoit plus de courant : ce cylindre est mort.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Des ratés qui apparaissent quand on accélère : le moteur hoquette et manque de punch.</dd></div>
+      </dl>
+      <div class="listen" data-part="bobine"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="injecteur">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="48" y="8" width="24" height="40" fill="#474b51" stroke="#111316" stroke-width="3"/><path d="M52 48 H68 L64 74 H56 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><g fill="#ffc400" stroke="#111316" stroke-width="1.5"><circle cx="60" cy="84" r="3"/><circle cx="52" cy="92" r="3"/><circle cx="68" cy="92" r="3"/><circle cx="46" cy="102" r="3"/><circle cx="60" cy="100" r="3"/><circle cx="74" cy="102" r="3"/><circle cx="40" cy="112" r="2.5"/><circle cx="80" cy="112" r="2.5"/></g></svg>
+    <div>
+      <h3>Injecteur</h3>
+      <p class="one">Une petite buse commandée par l'électronique, qui pulvérise l'essence en gouttelettes très fines.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Un vaporisateur de parfum : un nuage fin brûle bien mieux qu'une grosse goutte.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>L'air seul ne brûle pas : il faut la bonne dose de carburant à chaque cycle, finement pulvérisée.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Encrassé, il injecte mal : ralenti instable, ratés, consommation en hausse. S'il fuit, il peut noyer le cylindre.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Ce cylindre ne reçoit plus d'essence : plus aucune explosion de ce côté.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un ralenti instable, avec un cylindre plus faible que les autres et quelques ratés.</dd></div>
+      </dl>
+      <div class="listen" data-part="injecteur"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ BREATHING ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Famille 4</span><h2>Respirer</h2><p>Le chemin de l'air, de l'entrée jusqu'au bout du pot d'échappement.</p></div>
+
+  <article class="entry" id="admission">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 44 H112 M8 76 H112" stroke="#111316" stroke-width="3"/><rect x="8" y="44" width="104" height="32" fill="#f1f3f5"/><path d="M8 44 H112 M8 76 H112" stroke="#111316" stroke-width="3"/><ellipse cx="66" cy="60" rx="5" ry="15" fill="#ffc400" stroke="#111316" stroke-width="3" transform="rotate(35 66 60)"/><path d="M16 60 H40 M32 54 L40 60 L32 66" fill="none" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Admission et papillon</h3>
+      <p class="one">Le conduit par lequel le moteur aspire son air. Le <b>papillon</b> est une trappe qui s'ouvre quand vous appuyez sur l'accélérateur.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Respirer par la bouche : plus on ouvre grand, plus on fait entrer d'air, et plus on peut fournir d'effort.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Pour brûler de l'essence, il faut de l'oxygène. En dosant l'air, le papillon permet à l'accélérateur de commander la puissance.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Une durite fendue crée une « prise d'air » : de l'air non mesuré entre, le ralenti devient instable et le moteur siffle.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Sans conduit ni filtre, le moteur aspirerait poussière et saletés. Sans papillon, impossible de doser sa puissance.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une prise d'air siffle de façon aiguë et continue, surtout au ralenti.</dd></div>
+      </dl>
+      <div class="listen" data-part="admission"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="collecteur">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#111316" stroke-width="9" stroke-linecap="round"><path d="M18 14 Q18 70 60 96"/><path d="M46 14 Q46 70 60 96"/><path d="M74 14 Q74 70 60 96"/><path d="M102 14 Q102 70 60 96"/></g><g fill="none" stroke="#7a8089" stroke-width="5" stroke-linecap="round"><path d="M18 14 Q18 70 60 96"/><path d="M46 14 Q46 70 60 96"/><path d="M74 14 Q74 70 60 96"/><path d="M102 14 Q102 70 60 96"/></g><path d="M60 96 V114" stroke="#111316" stroke-width="11"/></svg>
+    <div>
+      <h3>Collecteur d'échappement</h3>
+      <p class="one">Les tubes qui récupèrent les gaz brûlés à la sortie de chaque cylindre et les réunissent en un seul conduit.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Plusieurs ruisseaux qui se rejoignent en une rivière.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Il évacue les gaz de chaque cylindre sans freiner le moteur. Sur un moteur turbo, c'est aussi lui qui amène les gaz à la turbine. Sa forme change beaucoup le son du moteur.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Fissuré par la chaleur, il fuit : tic-tic à froid, odeur de gaz d'échappement, et moins de pression pour le turbo.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Les gaz sortiraient directement sous le capot : bruit énorme, chaleur et gaz toxiques.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une fuite donne un « tic-tic » sec au rythme des explosions, plus fort à froid.</dd></div>
+      </dl>
+      <div class="listen" data-part="collecteur"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="turbo">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 22 A38 38 0 1 1 22 60 L40 60 A20 20 0 1 0 60 40 Z" fill="#a4aab2" stroke="#111316" stroke-width="3"/><circle cx="60" cy="60" r="14" fill="#ffc400" stroke="#111316" stroke-width="3"/><g stroke="#111316" stroke-width="2.5"><path d="M60 46 V74 M46 60 H74 M50 50 L70 70 M70 50 L50 70"/></g><path d="M22 60 V100 H40 V60" fill="#a4aab2" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Turbo</h3>
+      <p class="one">Une turbine que les gaz d'échappement font tourner très vite. Elle entraîne un ventilateur qui souffle plus d'air dans le moteur.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Un moulin à vent soufflé par le pot d'échappement, qui fait tourner un ventilateur dirigé vers l'entrée du moteur.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Plus d'air permet de brûler plus d'essence : plus de puissance pour la même cylindrée. Le « pschitt » au lever de pied, c'est la soupape de décharge qui relâche l'air en trop.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Roulements usés : il hurle comme une sirène, fume parce qu'il brûle de l'huile, et ne pousse plus. S'il se désintègre, des morceaux peuvent entrer dans le moteur.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le moteur fonctionne quand même, mais comme un moteur sans turbo : beaucoup moins de puissance.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un turbo fatigué hurle, une sirène aiguë qui monte avec la pression, et le moteur manque de souffle.</dd></div>
+      </dl>
+      <div class="listen" data-part="turbo"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="intercooler">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="26" width="92" height="68" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><g stroke="#111316" stroke-width="2"><path d="M14 36 H106 M14 46 H106 M14 56 H106 M14 66 H106 M14 76 H106 M14 86 H106"/></g><rect x="4" y="40" width="10" height="40" fill="#7a8089" stroke="#111316" stroke-width="3"/><rect x="106" y="40" width="10" height="40" fill="#7a8089" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Intercooler</h3>
+      <p class="one">Un radiateur placé entre le turbo et le moteur, qui refroidit l'air que le turbo vient de comprimer.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Un verre d'eau fraîche après l'effort : un air froid est plus dense, il contient plus d'oxygène.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>En comprimant l'air, le turbo le chauffe. Un air chaud contient moins d'oxygène et favorise le cliquetis, qui abîme les pistons.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Percé, ou avec une durite déboîtée, il laisse s'échapper la pression du turbo : grosse perte de puissance et sifflement.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le moteur marche, mais avec un air plus chaud : moins de puissance et plus de risque de cliquetis.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une fuite de pression fait un souffle aigu à l'accélération, et la poussée du turbo disparaît.</dd></div>
+      </dl>
+      <div class="listen" data-part="intercooler"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="echappement">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 66 H30" stroke="#111316" stroke-width="9"/><path d="M4 66 H30" stroke="#7a8089" stroke-width="5"/><rect x="30" y="46" width="56" height="40" rx="0" fill="#a4aab2" stroke="#111316" stroke-width="3"/><path d="M44 46 V86 M58 46 V86 M72 46 V86" stroke="#111316" stroke-width="2" stroke-dasharray="4 4"/><path d="M86 66 H112" stroke="#111316" stroke-width="9"/><path d="M86 66 H112" stroke="#7a8089" stroke-width="5"/><ellipse cx="112" cy="66" rx="3" ry="7" fill="#2b2e33" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Ligne d'échappement et silencieux</h3>
+      <p class="one">Les tubes qui emmènent les gaz jusqu'à l'arrière. En chemin, le <b>catalyseur</b> les dépollue et le <b>silencieux</b> réduit le bruit.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Le silencieux est une boîte avec des chicanes : le son s'y cogne et perd sa force, comme dans une pièce remplie de mousse.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Les gaz brûlés sont chauds et toxiques : il faut les emmener loin de l'habitacle, les dépolluer et ramener le bruit à un niveau autorisé.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Un pot percé fait un bruit de tracteur, peut laisser entrer des gaz dans l'habitacle et fait échouer le contrôle technique.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Un bruit assourdissant, des gaz toxiques sous la voiture et une pollution maximale. Interdit sur la route.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Un trou dans la ligne donne un bruit plus fort, plus rauque et « crachotant ».</dd></div>
+      </dl>
+      <div class="listen" data-part="echappement"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+</section>
+
+<section class="band">
+  <div>
+    <div class="eyebrow">Passer à la pratique</div>
+    <h2 style="margin:12px 0 18px">Voir toutes ces pièces dans un vrai moteur.</h2>
+    <p style="max-width:44ch">Ouvrez le 2JZ-GTE, faites-le éclater pièce par pièce, et écoutez ce que chacune ajoute au son.</p>
+    <a class="btn" href="2jz-gte.html" style="margin-top:12px">Ouvrir le 2JZ-GTE</a>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — un projet dev-dynamics</span>
+  <span>Maquette v0.1</span>
+</footer>
+<script src="assets/engine-audio.js"></script>
+<script>
+  // Each part: how the engine sounds healthy, then with this part failing.
+  // rpm = steady speed; rev = blip the throttle; valves = include the valvetrain source.
+  const SOUNDS = {
+    piston:        { rpm: 1000, valves: true, fault: { knock: 0.22, tick: 2 } },
+    segments:      { rpm: 900, fault: { weak: { k: 2, f: 0.3 } } },
+    bielle:        { rpm: 1800, rev: true, fault: { knock: 0.75 } },
+    vilebrequin:   { rpm: 1500, rev: true, fault: { knock: 0.5, rattle: 0.15 } },
+    volant:        { rpm: 850, fault: { rattle: 0.6 } },
+    carter:        { rpm: 1300, valves: true, fault: { tick: 4, knock: 0.3 } },
+    culasse:       { rpm: 1000, fault: { miss: { k: 3, p: 0.4 } } },
+    "joint-culasse": { rpm: 900, fault: { miss: { k: 1, p: 0.55 }, hiss: 0.25 } },
+    soupapes:      { rpm: 1500, valves: true, fault: { tick: 5 } },
+    "arbre-a-cames": { rpm: 1200, valves: true, fault: { tick: 3, miss: { k: 4, p: 0.3 } } },
+    distribution:  { rpm: 1400, rev: true, fault: { squeal: 1 } },
+    bougie:        { rpm: 850, fault: { miss: { k: 2, p: 0.85 } } },
+    bobine:        { rpm: 1200, rev: true, fault: { miss: { k: 5, p: 0.9 } } },
+    injecteur:     { rpm: 900, fault: { weak: { k: 0, f: 0.45 }, miss: { k: 0, p: 0.25 } } },
+    admission:     { rpm: 950, fault: { hiss: 0.9 } },
+    collecteur:    { rpm: 1000, fault: { exhaustLeak: 0.8 } },
+    turbo:         { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
+    intercooler:   { rpm: 2000, rev: true, fault: { hiss: 1.2, noBoost: true } },
+    echappement:   { rpm: 1100, rev: true, fault: { exhaustLeak: 1 }, faultExhaust: "droit" },
+  };
+  const engine = new FiringOrderAudio.EngineAudio();
+  let current = null, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const reset = () => document.querySelectorAll(".play").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.textContent.replace("■", "▶"); });
+  const stop = () => { clear(); engine.gas = false; engine.stop(); current = null; reset(); };
+
+  document.querySelectorAll(".listen .play").forEach(btn => btn.onclick = async () => {
+    const id = btn.closest(".listen").dataset.part, mode = btn.dataset.mode, key = id + mode;
+    if (current === key) { stop(); return; }
+    clear(); reset(); current = key;
+    btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
+    const S = SOUNDS[id], broken = mode === "panne";
+    engine.setCylinders(6); engine.setTurbo("biseq");
+    engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
+    engine.setEnabled("distribution", !!S.valves);
+    engine.setFaults(broken ? S.fault : {});
+    engine.target = S.rpm;
+    if (!engine.running) { engine.rpm = S.rpm * 0.6; await engine.start(); }
+    if (S.rev) {
+      timers.push(setTimeout(() => { engine.gas = true; }, 1500));
+      timers.push(setTimeout(() => { engine.gas = false; }, 2700));
+    }
+    timers.push(setTimeout(stop, 6500));
+  });
+</script>
+</body>
+</html>

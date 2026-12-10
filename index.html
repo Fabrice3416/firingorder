@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing Order — Comprendre les moteurs mythiques</title>
+<meta name="description" content="Ouvrez les moteurs mythiques pièce par pièce, écoutez d'où vient leur son, et modifiez-les pour comprendre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav">
+    <a href="#moteurs" aria-current="page">Moteurs</a>
+    <a href="pieces.html">Les pièces</a>
+    <a href="#son">Le son</a>
+  </nav>
+  <div class="lang"><a href="index.html" aria-current="true">FR</a><a href="#">EN</a></div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow"><b>●</b> Atlas interactif des moteurs</div>
+    <h1 style="margin-top:18px">Chaque moteur a sa <em>voix.</em></h1>
+    <p class="lead">Ouvrez les moteurs mythiques pièce par pièce, écoutez d'où vient leur son, puis modifiez-les pour comprendre ce qui les rend uniques.</p>
+    <div class="order" id="order">
+      <span>1</span><span>5</span><span>3</span><span>6</span><span>2</span><span>4</span>
+    </div>
+    <div class="order-caption">Ordre d'allumage — Toyota 2JZ-GTE</div>
+    <div class="actions">
+      <a class="btn" href="2jz-gte.html">Ouvrir le 2JZ-GTE</a>
+      <a class="btn ghost" href="#moteurs">Voir les moteurs</a>
+    </div>
+  </div>
+  <div id="hero-engine"></div>
+</section>
+<div class="ruler"></div>
+
+<section class="section" id="moteurs">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Le catalogue — 06 moteurs</div>
+      <h2 style="margin-top:10px">Les moteurs</h2>
+    </div>
+    <div class="eyebrow">Mis à jour en continu</div>
+  </div>
+
+  <div class="catalog">
+    <a class="fiche" href="2jz-gte.html">
+      <div class="top"><span>01</span><span class="tag live">Disponible</span></div>
+      <div><div class="maker">Toyota</div><h3>2JZ-GTE</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><rect x="2" y="14" width="196" height="28" fill="none" stroke="#141414" stroke-width="2"/><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><circle cx="22" cy="28" r="9"/><circle cx="53" cy="28" r="9"/><circle cx="84" cy="28" r="9"/><circle cx="115" cy="28" r="9"/><circle cx="146" cy="28" r="9"/><circle cx="177" cy="28" r="9"/></g></svg>
+      <dl><dt>Architecture</dt><dd>6 en ligne</dd><dt>Cylindrée</dt><dd>2 997 cm³</dd><dt>Suralim.</dt><dd>Biturbo</dd><dt>Allumage</dt><dd>1-5-3-6-2-4</dd></dl>
+    </a>
+    <a class="fiche" href="#">
+      <div class="top"><span>02</span><span class="tag">Bientôt</span></div>
+      <div><div class="maker">Nissan</div><h3>RB26DETT</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><rect x="2" y="14" width="196" height="28" fill="none" stroke="#141414" stroke-width="2"/><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><circle cx="22" cy="28" r="9"/><circle cx="53" cy="28" r="9"/><circle cx="84" cy="28" r="9"/><circle cx="115" cy="28" r="9"/><circle cx="146" cy="28" r="9"/><circle cx="177" cy="28" r="9"/></g></svg>
+      <dl><dt>Architecture</dt><dd>6 en ligne</dd><dt>Cylindrée</dt><dd>2 568 cm³</dd><dt>Suralim.</dt><dd>Biturbo</dd><dt>Allumage</dt><dd>1-5-3-6-2-4</dd></dl>
+    </a>
+    <a class="fiche" href="#">
+      <div class="top"><span>03</span><span class="tag">Bientôt</span></div>
+      <div><div class="maker">Mazda</div><h3>13B-REW</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><ellipse cx="62" cy="28" rx="40" ry="25"/><ellipse cx="138" cy="28" rx="40" ry="25"/><path d="M62 9 L82 40 L42 40 Z"/><path d="M138 9 L158 40 L118 40 Z"/></g></svg>
+      <dl><dt>Architecture</dt><dd>Rotatif 2 rotors</dd><dt>Cylindrée</dt><dd>1 308 cm³</dd><dt>Suralim.</dt><dd>Biturbo</dd><dt>Allumage</dt><dd>Rotor 1 · 2</dd></dl>
+    </a>
+    <a class="fiche" href="#">
+      <div class="top"><span>04</span><span class="tag">Bientôt</span></div>
+      <div><div class="maker">General Motors</div><h3>LS3</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><rect x="2" y="2" width="196" height="52" fill="none" stroke="#141414" stroke-width="2"/><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><circle cx="30" cy="16" r="9"/><circle cx="74" cy="16" r="9"/><circle cx="118" cy="16" r="9"/><circle cx="162" cy="16" r="9"/><circle cx="44" cy="40" r="9"/><circle cx="88" cy="40" r="9"/><circle cx="132" cy="40" r="9"/><circle cx="176" cy="40" r="9"/></g></svg>
+      <dl><dt>Architecture</dt><dd>V8</dd><dt>Cylindrée</dt><dd>6 162 cm³</dd><dt>Suralim.</dt><dd>Atmosphérique</dd><dt>Allumage</dt><dd>1-8-7-2-6-5-4-3</dd></dl>
+    </a>
+    <a class="fiche" href="#">
+      <div class="top"><span>05</span><span class="tag">Bientôt</span></div>
+      <div><div class="maker">Subaru</div><h3>EJ20</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><line x1="100" y1="2" x2="100" y2="54" stroke="#141414" stroke-width="2"/><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><rect x="14" y="6" width="62" height="18"/><rect x="14" y="32" width="62" height="18"/><rect x="124" y="6" width="62" height="18"/><rect x="124" y="32" width="62" height="18"/></g></svg>
+      <dl><dt>Architecture</dt><dd>4 à plat (boxer)</dd><dt>Cylindrée</dt><dd>1 994 cm³</dd><dt>Suralim.</dt><dd>Turbo</dd><dt>Allumage</dt><dd>1-3-2-4</dd></dl>
+    </a>
+    <a class="fiche" href="#">
+      <div class="top"><span>06</span><span class="tag">Bientôt</span></div>
+      <div><div class="maker">Honda</div><h3>B18C</h3></div>
+      <svg class="glyph" viewBox="0 0 200 56" aria-hidden="true"><rect x="2" y="14" width="196" height="28" fill="none" stroke="#141414" stroke-width="2"/><g fill="#e4e6e9" stroke="#141414" stroke-width="2"><circle cx="34" cy="28" r="9"/><circle cx="78" cy="28" r="9"/><circle cx="122" cy="28" r="9"/><circle cx="166" cy="28" r="9"/></g></svg>
+      <dl><dt>Architecture</dt><dd>4 en ligne</dd><dt>Cylindrée</dt><dd>1 797 cm³</dd><dt>Suralim.</dt><dd>Atmo · VTEC</dd><dt>Allumage</dt><dd>1-3-4-2</dd></dl>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="comprendre" style="padding-top:8px">
+  <div class="eyebrow">Méthode</div>
+  <h2 style="margin:10px 0 28px">Trois façons de comprendre</h2>
+  <div class="ways">
+    <div class="way">
+      <div class="n">01</div>
+      <h3 style="margin-top:14px">Éclater</h3>
+      <p>Chaque pièce s'écarte et porte son numéro, comme dans un manuel d'atelier. Survolez-la pour savoir à quoi elle sert et en quoi elle est faite.</p>
+    </div>
+    <div class="way">
+      <div class="n">02</div>
+      <h3 style="margin-top:14px">Écouter</h3>
+      <p>Isolez les explosions, les soupapes, la distribution, le turbo, l'échappement. Vous entendez enfin ce qui compose la voix d'un moteur.</p>
+    </div>
+    <div class="way">
+      <div class="n">03</div>
+      <h3 style="margin-top:14px">Modifier</h3>
+      <p>Retirez deux cylindres, enlevez le turbo, changez l'échappement. Le moteur se redessine et sa voix change devant vous.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="son">
+  <div>
+    <div class="eyebrow">Le son</div>
+    <h2 style="margin:12px 0 18px">Un 6 en ligne ne chante pas comme un V8.</h2>
+    <p style="max-width:44ch">L'ordre d'allumage, le nombre de cylindres et la forme de l'échappement décident de la voix d'un moteur. Ici, vous les entendez séparément.</p>
+    <a class="btn" href="2jz-gte.html#son" style="margin-top:12px">Écouter le 2JZ-GTE</a>
+  </div>
+  <svg viewBox="0 0 520 220" aria-label="Rythme des explosions : 6 en ligne contre V8">
+    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#e4e6e9">
+      <text x="0" y="40">6 EN LIGNE</text>
+      <text x="0" y="150">V8 CROSSPLANE</text>
+    </g>
+    <line x1="0" y1="90" x2="520" y2="90" stroke="#50555c"/>
+    <line x1="0" y1="200" x2="520" y2="200" stroke="#50555c"/>
+    <g fill="#ffc400">
+      <rect x="10" y="56" width="22" height="34"/><rect x="95" y="56" width="22" height="34"/><rect x="180" y="56" width="22" height="34"/><rect x="265" y="56" width="22" height="34"/><rect x="350" y="56" width="22" height="34"/><rect x="435" y="56" width="22" height="34"/>
+    </g>
+    <g fill="#e4e6e9">
+      <rect x="10" y="166" width="18" height="34"/><rect x="74" y="172" width="18" height="28"/><rect x="138" y="160" width="18" height="40"/><rect x="202" y="176" width="18" height="24"/><rect x="266" y="166" width="18" height="34"/><rect x="330" y="160" width="18" height="40"/><rect x="394" y="172" width="18" height="28"/><rect x="458" y="166" width="18" height="34"/>
+    </g>
+  </svg>
+</section>
+
+<footer>
+  <span>Firing Order — un projet dev-dynamics</span>
+  <span>Maquette v0.1</span>
+</footer>
+
+<script src="assets/iso.js"></script>
+<script>
+  FiringOrderIso.renderEngine(document.getElementById("hero-engine"), { scale: 7, exploded: false, fit: "assembled", label: "Moteur 6 cylindres en ligne biturbo" });
+  // Fire the order strip in sequence.
+  const cells = document.querySelectorAll("#order span");
+  let i = 0;
+  setInterval(() => { cells.forEach(c => c.classList.remove("on")); cells[i % cells.length].classList.add("on"); i++; }, 420);
+</script>
+</body>
+</html>

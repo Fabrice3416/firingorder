@@ -1,0 +1,337 @@
+// Firing Order — engine sound synthesised live in the browser (Web Audio, no samples).
+// Five sources, each on its own gain and analyser:
+//   combustion pulses (worklet, firing order + per-cylinder character)
+//   valvetrain ticks (worklet, two valve events per cylinder per cycle)
+//   intake (filtered noise following throttle and rpm)
+//   turbos (whistle + air, spool lag, blow-off when the throttle closes)
+//   exhaust (the combustion pulses through a resonant pipe model)
+(function () {
+  // ---- Worklet: runs on the audio thread -------------------------------------------------
+  const WORKLET = `
+  class EngineCore extends AudioWorkletProcessor {
+    static get parameterDescriptors() {
+      return [
+        { name: "rpm", defaultValue: 850, minValue: 0, maxValue: 12000, automationRate: "k-rate" },
+        { name: "load", defaultValue: 0.2, minValue: 0, maxValue: 1, automationRate: "k-rate" },
+        { name: "cut", defaultValue: 0, minValue: 0, maxValue: 1, automationRate: "k-rate" },
+      ];
+    }
+    constructor() {
+      super();
+      this.phase = 0;
+      this.pulses = [];
+      this.ticks = [];
+      this.cfg = null;
+      this.port.onmessage = e => { this.cfg = e.data; };
+    }
+    crossed(prev, now, a) {
+      return now >= prev ? (a > prev && a <= now) : (a > prev || a <= now);
+    }
+    process(_in, outputs, p) {
+      const comb = outputs[0][0], valve = outputs[1][0];
+      if (!this.cfg) return true;
+      const rpm = p.rpm[0], load = p.load[0], cut = p.cut[0] > 0.5;
+      const step = rpm / 60 * 360 / sampleRate;
+      const { fires, amp, tau, valves } = this.cfg;
+      const f = this.cfg.faults || {};
+      const tScale = Math.max(0.45, 1 - rpm / 14000);
+      for (let i = 0; i < comb.length; i++) {
+        const prev = this.phase;
+        this.phase = (this.phase + step) % 720;
+        for (let k = 0; k < fires.length; k++) {
+          if (this.crossed(prev, this.phase, fires[k])) {
+            if (cut && Math.random() < 0.7) continue; // rev limiter: skipped combustions
+            if (f.miss && f.miss.k === k && Math.random() < f.miss.p) continue; // misfire on one cylinder
+            let a = amp[k] * (0.82 + 0.36 * Math.random()) * (0.35 + 0.65 * load);
+            if (f.weak && f.weak.k === k) a *= f.weak.f; // lost compression: a weak cylinder
+            this.pulses.push({ t: 0, a, tau: tau[k] * tScale * 0.0022 });
+          }
+        }
+        for (let k = 0; k < valves.length; k++) {
+          if (this.crossed(prev, this.phase, valves[k])) this.ticks.push({ t: 0, a: (0.5 + 0.5 * Math.random()) * (f.tick || 1) });
+        }
+        // Worn bearing / rod knock: a deep thump once per crank turn.
+        if (f.knock && (this.crossed(prev, this.phase, 90) || this.crossed(prev, this.phase, 450))) {
+          this.pulses.push({ t: 0, a: f.knock * (0.8 + 0.4 * Math.random()), tau: 0.006 });
+        }
+        let c = 0;
+        for (let j = this.pulses.length - 1; j >= 0; j--) {
+          const q = this.pulses[j], x = q.t / q.tau;
+          // pressure bump + a little turbulent noise
+          c += q.a * (x * Math.exp(1 - x) + 0.22 * (Math.random() * 2 - 1) * Math.exp(-x * 0.7));
+          q.t += 1 / sampleRate;
+          if (q.t > 0.04) this.pulses.splice(j, 1);
+        }
+        let v = 0;
+        for (let j = this.ticks.length - 1; j >= 0; j--) {
+          const q = this.ticks[j];
+          v += q.a * (Math.random() * 2 - 1) * Math.exp(-q.t / 0.0006);
+          q.t += 1 / sampleRate;
+          if (q.t > 0.006) this.ticks.splice(j, 1);
+        }
+        comb[i] = c * 0.5;
+        valve[i] = v * 0.35;
+      }
+      return true;
+    }
+  }
+  registerProcessor("engine-core", EngineCore);`;
+
+  // ---- Engine layouts ---------------------------------------------------------------------
+  // fires: crank angle (0–720°) of each combustion, in firing order.
+  // amp/tau: per-cylinder loudness and pulse length, which gives each layout its character.
+  function layout(cyl) {
+    if (cyl === 4) {
+      return { label: "4 en ligne", order: "1-3-4-2",
+        fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
+    }
+    if (cyl === 8) {
+      // Cross-plane V8, 1-8-7-2-6-5-4-3. Odd cylinders on the left bank, even on the right:
+      // the banks fire L R L R R L R L, an uneven pattern per pipe that makes the burble.
+      const order = [1, 8, 7, 2, 6, 5, 4, 3];
+      return { label: "V8 cross-plane", order: order.join("-"),
+        fires: order.map((_, k) => k * 90),
+        amp: order.map(c => (c % 2 ? 0.82 : 1.05)),
+        tau: order.map(c => (c % 2 ? 1.45 : 1.0)) };
+    }
+    return { label: "6 en ligne", order: "1-5-3-6-2-4",
+      fires: [0, 120, 240, 360, 480, 600], amp: [1, 0.97, 1, 0.98, 1, 0.96], tau: [0.85, 0.85, 0.85, 0.85, 0.85, 0.85] };
+  }
+
+  const EXHAUST = {
+    origine: { cut: 1400, peak: 190, q: 1.4, gain: 6, drive: 1.5, level: 0.55 },
+    sport:   { cut: 2600, peak: 150, q: 3.0, gain: 10, drive: 2.6, level: 0.6 },
+    droit:   { cut: 5200, peak: 120, q: 5.0, gain: 12, drive: 3.4, level: 0.5 },
+  };
+  const TURBO = {
+    aucune: null,
+    simple: { spoolFrom: 3200, spoolSpan: 2200, lag: 0.7, pitch: [1800, 7200], units: 1 },
+    biseq:  { spoolFrom: 1600, spoolSpan: 2400, lag: 0.35, pitch: [2400, 8400], units: 2, second: 4000 },
+  };
+
+  function makeNoise(ctx) {
+    const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.start();
+    return s;
+  }
+  function shaper(ctx, drive) {
+    const w = ctx.createWaveShaper(), n = 1024, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(x * drive) / Math.tanh(drive); }
+    w.curve = c; return w;
+  }
+
+  class EngineAudio {
+    constructor() {
+      this.ctx = null; this.running = false;
+      this.rpm = 850; this.target = 850; this.idle = 850; this.redline = 6800; this.limiter = 7000;
+      this.throttle = 0; this.gas = false; this.boost = 0; this.boost2 = 0; this.cut = false;
+      this.cyl = 6; this.turboMode = "biseq"; this.exhaustMode = "origine";
+      this.faults = {};
+      this.enabled = { explosions: true, admission: true, distribution: false, turbos: true, echappement: true };
+      this.analysers = {};
+      this.listeners = [];
+    }
+    onTick(fn) { this.listeners.push(fn); }
+
+    async start() {
+      if (!this.ctx) await this.build();
+      await this.ctx.resume();
+      this.running = true;
+      this.master.gain.setTargetAtTime(0.9, this.ctx.currentTime, 0.15);
+      if (!this.looping) { this.looping = true; this.last = 0; this.loop(); }
+    }
+    stop() {
+      if (!this.ctx) return;
+      this.running = false;
+      this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.12);
+      setTimeout(() => { if (!this.running) this.ctx.suspend(); }, 600);
+    }
+
+    async build() {
+      const ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const url = URL.createObjectURL(new Blob([WORKLET], { type: "application/javascript" }));
+      await ctx.audioWorklet.addModule(url);
+      this.core = new AudioWorkletNode(ctx, "engine-core", { numberOfInputs: 0, numberOfOutputs: 2, outputChannelCount: [1, 1] });
+
+      this.master = ctx.createGain(); this.master.gain.value = 0;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.15;
+      this.master.connect(comp).connect(ctx.destination);
+
+      const bus = name => {
+        const g = ctx.createGain(), a = ctx.createAnalyser();
+        a.fftSize = 1024; g.connect(a); a.connect(this.master);
+        this.analysers[name] = a; return g;
+      };
+
+      // Pressure pulses are one-sided: remove the DC offset before anything else.
+      const dc = ctx.createBiquadFilter(); dc.type = "highpass"; dc.frequency.value = 28; dc.Q.value = 0.7;
+      this.core.connect(dc, 0);
+
+      // A — combustion, heard close to the block (dry, low-passed)
+      this.gExplosions = bus("explosions");
+      const blockLp = ctx.createBiquadFilter(); blockLp.type = "lowpass"; blockLp.frequency.value = 900;
+      dc.connect(blockLp).connect(this.gExplosions);
+
+      // C — valvetrain ticks
+      this.gDistribution = bus("distribution");
+      const valveHp = ctx.createBiquadFilter(); valveHp.type = "highpass"; valveHp.frequency.value = 2200;
+      this.core.connect(valveHp, 1).connect(this.gDistribution);
+
+      // E — exhaust: same pulses through drive + pipe resonance + muffler
+      this.gExhaust = bus("echappement");
+      this.exDrive = shaper(ctx, 1.5);
+      this.exPeak = ctx.createBiquadFilter(); this.exPeak.type = "peaking";
+      this.exLp = ctx.createBiquadFilter(); this.exLp.type = "lowpass";
+      this.exLevel = ctx.createGain();
+      dc.connect(this.exDrive); this.exDrive.connect(this.exPeak).connect(this.exLp).connect(this.exLevel).connect(this.gExhaust);
+
+      // B — intake: noise through a moving band-pass
+      this.gIntake = bus("admission");
+      this.inBp = ctx.createBiquadFilter(); this.inBp.type = "bandpass"; this.inBp.Q.value = 1.2;
+      this.inLevel = ctx.createGain(); this.inLevel.gain.value = 0;
+      makeNoise(ctx).connect(this.inBp).connect(this.inLevel).connect(this.gIntake);
+
+      // D — turbos: two whistles + air, and a blow-off valve
+      this.gTurbo = bus("turbos");
+      this.whistles = [0, 1].map(() => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; g.gain.value = 0; o.connect(g).connect(this.gTurbo); o.start();
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 14;
+        const ga = ctx.createGain(); ga.gain.value = 0;
+        makeNoise(ctx).connect(bp).connect(ga).connect(this.gTurbo);
+        return { o, g, bp, ga };
+      });
+      this.bov = ctx.createGain(); this.bov.gain.value = 0;
+      const bovBp = ctx.createBiquadFilter(); bovBp.type = "bandpass"; bovBp.frequency.value = 2600; bovBp.Q.value = 0.9;
+      makeNoise(ctx).connect(bovBp).connect(this.bov).connect(this.gTurbo);
+
+      // Fault noises, on their own bus
+      const faultBus = ctx.createGain(); faultBus.connect(this.master);
+      const noisy = (type, freq, q) => {
+        const bp = ctx.createBiquadFilter(); bp.type = type; bp.frequency.value = freq; bp.Q.value = q;
+        const g = ctx.createGain(); g.gain.value = 0; makeNoise(ctx).connect(bp).connect(g).connect(faultBus); return { bp, g };
+      };
+      const tone = type => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; g.gain.value = 0; o.connect(g).connect(faultBus); o.start(); return { o, g }; };
+      this.fx = {
+        squeal: tone("sawtooth"),
+        rattle: noisy("bandpass", 1100, 3),
+        hiss: noisy("bandpass", 4200, 1.5),
+        whine: tone("sine"),
+      };
+      const sqf = ctx.createBiquadFilter(); sqf.type = "bandpass"; sqf.frequency.value = 3000; sqf.Q.value = 6;
+      this.fx.squeal.g.disconnect(); this.fx.squeal.g.connect(sqf).connect(faultBus);
+      const leakHp = ctx.createBiquadFilter(); leakHp.type = "highpass"; leakHp.frequency.value = 1400;
+      this.fx.leak = ctx.createGain(); this.fx.leak.gain.value = 0;
+      dc.connect(leakHp).connect(this.fx.leak).connect(faultBus);
+
+      this.setCylinders(this.cyl); this.setExhaust(this.exhaustMode); this.applyEnabled();
+    }
+
+    setCylinders(n) {
+      this.cyl = n;
+      const L = layout(n);
+      // two valve closures per cylinder per 720° cycle
+      const valves = [];
+      L.fires.forEach(a => { valves.push((a + 250) % 720, (a + 470) % 720); });
+      this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves };
+      this.postCfg();
+      return L;
+    }
+    postCfg() {
+      if (this.core && this.layoutMsg) this.core.port.postMessage({ ...this.layoutMsg, faults: this.faults });
+    }
+    // Simulated faults, used by the parts page to let people hear what a broken part sounds like.
+    // { miss:{k,p}, weak:{k,f}, knock, tick, squeal, rattle, hiss, whine, exhaustLeak, noBoost }
+    setFaults(f) { this.faults = f || {}; this.postCfg(); }
+    setExhaust(mode) {
+      this.exhaustMode = mode;
+      if (!this.ctx) return;
+      const e = EXHAUST[mode], t = this.ctx.currentTime;
+      this.exLp.frequency.setTargetAtTime(e.cut, t, 0.05);
+      this.exPeak.frequency.setTargetAtTime(e.peak, t, 0.05);
+      this.exPeak.Q.setTargetAtTime(e.q, t, 0.05);
+      this.exPeak.gain.setTargetAtTime(e.gain, t, 0.05);
+      this.exLevel.gain.setTargetAtTime(e.level, t, 0.05);
+      const s = shaper(this.ctx, e.drive); this.exDrive.curve = s.curve;
+    }
+    setTurbo(mode) { this.turboMode = mode; }
+    setEnabled(name, on) { this.enabled[name] = on; this.applyEnabled(); }
+    applyEnabled() {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime, e = this.enabled;
+      this.gExplosions.gain.setTargetAtTime(e.explosions ? 0.9 : 0, t, 0.05);
+      this.gIntake.gain.setTargetAtTime(e.admission ? 1 : 0, t, 0.05);
+      this.gDistribution.gain.setTargetAtTime(e.distribution ? 1 : 0, t, 0.05);
+      this.gTurbo.gain.setTargetAtTime(e.turbos ? 1 : 0, t, 0.05);
+      this.gExhaust.gain.setTargetAtTime(e.echappement ? 1 : 0, t, 0.05);
+    }
+
+    // Control loop: rpm inertia, throttle, boost, rev limiter, blow-off.
+    loop() {
+      if (!this.running) { this.looping = false; return; }
+      const now = performance.now(), dt = Math.min(0.05, ((now - (this.last || now)) / 1000)); this.last = now;
+      const goal = this.gas ? this.limiter + 200 : this.target;
+      const rising = goal > this.rpm + 30;
+      const rate = rising ? (this.gas ? 5200 : 2600) : 2400;
+      this.rpm += Math.sign(goal - this.rpm) * Math.min(Math.abs(goal - this.rpm), rate * dt);
+      this.cut = this.rpm >= this.limiter;
+      if (this.cut) this.rpm = this.limiter - 120 * Math.random(); // bounce on the limiter
+      const thr = this.gas ? 1 : rising ? 0.75 : Math.min(0.35, 0.12 + (this.target - this.idle) / 20000);
+      const closing = thr < this.throttle - 0.3;
+      this.throttle += (thr - this.throttle) * Math.min(1, dt * 8);
+
+      // turbo spool
+      const T = TURBO[this.turboMode];
+      let b1 = 0, b2 = 0;
+      if (T) {
+        const spool = Math.max(0, Math.min(1, (this.rpm - T.spoolFrom) / T.spoolSpan)) * this.throttle;
+        b1 = this.faults.noBoost ? Math.min(spool, 0.15) : spool;
+        b2 = T.units === 2 ? Math.max(0, Math.min(1, (this.rpm - T.second) / 1200)) * this.throttle : 0;
+      }
+      const k = T ? Math.min(1, dt / T.lag) : 1;
+      if (closing && this.boost > 0.35 && T) this.blowOff(this.boost);
+      this.boost += (b1 - this.boost) * (closing ? 1 : k);
+      this.boost2 += (b2 - this.boost2) * (closing ? 1 : k);
+
+      const t = this.ctx.currentTime, r = this.rpm;
+      this.core.parameters.get("rpm").setTargetAtTime(r, t, 0.02);
+      this.core.parameters.get("load").setTargetAtTime(Math.min(1, this.throttle * 0.8 + this.boost * 0.4), t, 0.03);
+      this.core.parameters.get("cut").setValueAtTime(this.cut ? 1 : 0, t);
+      this.inBp.frequency.setTargetAtTime(220 + r * 0.12 + this.throttle * 500, t, 0.03);
+      this.inLevel.gain.setTargetAtTime(0.02 + 0.22 * this.throttle * (0.3 + r / 7000), t, 0.03);
+      const P = T ? T.pitch : [0, 0];
+      [this.boost, this.boost2].forEach((b, i) => {
+        const w = this.whistles[i], f = P[0] + (P[1] - P[0]) * b * (0.6 + 0.4 * r / 7000) * (i ? 1.18 : 1);
+        w.o.frequency.setTargetAtTime(Math.max(200, f), t, 0.05);
+        w.bp.frequency.setTargetAtTime(Math.max(200, f * 0.5), t, 0.05);
+        w.g.gain.setTargetAtTime(b * 0.035, t, 0.05);
+        w.ga.gain.setTargetAtTime(b * 0.35, t, 0.05);
+      });
+
+      // fault noises
+      const F = this.faults, fx = this.fx;
+      fx.squeal.o.frequency.setTargetAtTime(2600 + r * 0.25 + 120 * Math.sin(now / 90), t, 0.02);
+      fx.squeal.g.gain.setTargetAtTime((F.squeal || 0) * 0.12 * (0.6 + 0.4 * Math.abs(Math.sin(now / 400))), t, 0.03);
+      fx.rattle.g.gain.setTargetAtTime(F.rattle && Math.random() < 0.55 ? F.rattle * 0.5 * (1.4 - r / 7000) : 0, t, 0.004);
+      fx.hiss.g.gain.setTargetAtTime((F.hiss || 0) * 0.25 * (0.4 + this.throttle + this.boost), t, 0.05);
+      fx.whine.o.frequency.setTargetAtTime(3800 + this.boost * 5200 + 40 * Math.sin(now / 50), t, 0.05);
+      fx.whine.g.gain.setTargetAtTime((F.whine || 0) * 0.06 * (0.25 + this.boost), t, 0.05);
+      fx.leak.gain.setTargetAtTime((F.exhaustLeak || 0) * 1.2, t, 0.05);
+
+      if (!document.hidden) this.listeners.forEach(fn => fn(this));
+      // Keep the engine responsive even when the tab is in the background (no rAF there).
+      if (document.hidden) setTimeout(() => this.loop(), 30);
+      else requestAnimationFrame(() => this.loop());
+    }
+    blowOff(amount) {
+      const t = this.ctx.currentTime, g = this.bov.gain;
+      g.cancelScheduledValues(t); g.setValueAtTime(0, t);
+      g.linearRampToValueAtTime(0.5 * amount, t + 0.02);
+      g.setTargetAtTime(0, t + 0.05, 0.14);
+    }
+  }
+
+  window.FiringOrderAudio = { EngineAudio, layout };
+})();
