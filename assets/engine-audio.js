@@ -13,8 +13,18 @@
   // ---- Engine layouts ---------------------------------------------------------------------
   // fires: crank angle (0–720°) of each combustion, in firing order.
   // amp/tau: per-cylinder loudness and pulse length, which gives each layout its character.
+  // cyl: 4, 6 or 8 cylinders, or "r2" / "r3" / "r4" for a rotary with that many rotors.
   function layout(cyl, lang) {
     const en = lang === "en";
+    if (typeof cyl === "string" && cyl[0] === "r") {
+      // Wankel rotary: each rotor fires once per turn of the eccentric shaft, so n rotors give
+      // 2n combustions per 720 degrees. No valves at all. Sharp, raspy pulses and a lumpy idle.
+      const n = Number(cyl.slice(1));
+      const seq = []; for (let k = 0; k < 2 * n; k++) seq.push(k % n + 1);
+      return { label: en ? `${n}-rotor rotary` : `rotatif ${n} rotors`, order: seq.slice(0, n).map(r => "R" + r).join("-"),
+        fires: seq.map((_, k) => k * 720 / (2 * n)), amp: seq.map(r => (r % 2 ? 1 : 0.94)), tau: seq.map(() => 0.62),
+        rasp: 0.55, lope: 0.5, valves: false };
+    }
     if (cyl === 4) {
       return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
@@ -167,8 +177,8 @@
       const L = layout(n);
       // two valve closures per cylinder per 720° cycle
       const valves = [];
-      L.fires.forEach(a => { valves.push((a + 250) % 720, (a + 470) % 720); });
-      this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves };
+      if (L.valves !== false) L.fires.forEach(a => { valves.push((a + 250) % 720, (a + 470) % 720); });
+      this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves, rasp: L.rasp, lope: L.lope };
       this.postCfg();
       return L;
     }

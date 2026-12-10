@@ -22,15 +22,18 @@
     if (dot(n, sub(avg(pts), centre)) < 0) n = n.map(x => -x);
     return Object.assign({ pts, col, n }, opts);
   }
+  // Push faces, tagging them with the shape's own explode shift (out.spread), if the model set one.
+  const put = (out, f) => { f.spread = out.spread || [0, 0, 0]; out.push(f); return f; };
 
-  // Turn the shared engine model into polygon faces, part by part.
-  function collect(cfg) {
+  // Turn an engine model into polygon faces, part by part.
+  // model(drawer, cfg) returns parts; default is the piston engine of FiringOrderIso.
+  function collect(cfg, model) {
     const drawer = {
       box(out, x, y, z, w, d, h, c) {
         const v = [[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z], [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]];
         const ctr = [x + w / 2, y + d / 2, z + h / 2];
         [[4, 5, 6, 7], [0, 1, 2, 3], [0, 1, 5, 4], [3, 2, 6, 7], [1, 2, 6, 5], [0, 3, 7, 4]]
-          .forEach(f => out.push(face(f.map(i => v[i]), c, ctr)));
+          .forEach(f => put(out, face(f.map(i => v[i]), c, ctr)));
       },
       cyl(out, cx, cy, z, r, h, c, ring) {
         const ctr = [cx, cy, z + h / 2], bot = [], top = [];
@@ -41,17 +44,35 @@
         }
         for (let i = 0; i < SEG; i++) {
           const j = (i + 1) % SEG;
-          out.push(face([bot[i], bot[j], top[j], top[i]], c, ctr, { soft: true }));
+          put(out, face([bot[i], bot[j], top[j], top[i]], c, ctr, { soft: true }));
         }
-        out.push(face(top, c, ctr)); out.push(face(bot, c, ctr));
+        put(out, face(top, c, ctr)); put(out, face(bot, c, ctr));
         if (ring) {
           const rr = [];
           for (let i = 0; i < SEG; i++) { const a = i / SEG * 2 * Math.PI; rr.push([cx + r * 0.55 * Math.cos(a), cy + r * 0.55 * Math.sin(a), z + h + 0.05]); }
-          out.push(Object.assign(face(rr, RING, ctr), { n: [0, 0, 1] }));
+          put(out, Object.assign(face(rr, RING, ctr), { n: [0, 0, 1] }));
         }
       },
+      // Outline in the (y, z) plane, extruded along x from x0 over len (housings, rotors).
+      prismX(out, outline, x0, len, c) {
+        const a = outline.map(([y, z]) => [x0, y, z]), b = outline.map(([y, z]) => [x0 + len, y, z]);
+        const cy = outline.reduce((s, p) => s + p[0], 0) / outline.length, cz = outline.reduce((s, p) => s + p[1], 0) / outline.length;
+        const ctr = [x0 + len / 2, cy, cz];
+        for (let i = 0; i < outline.length; i++) {
+          const j = (i + 1) % outline.length;
+          put(out, face([a[i], a[j], b[j], b[i]], c, ctr, { soft: true }));
+        }
+        put(out, Object.assign(face(a, c, ctr), { n: [-1, 0, 0] }));
+        put(out, Object.assign(face(b, c, ctr), { n: [1, 0, 0] }));
+      },
+      // Cylinder lying along x (shafts, pulleys).
+      cylX(out, cy, cz, x0, len, r, c) {
+        const ring = [];
+        for (let i = 0; i < SEG; i++) { const a = i / SEG * 2 * Math.PI; ring.push([cy + r * Math.cos(a), cz + r * Math.sin(a)]); }
+        drawer.prismX(out, ring, x0, len, c);
+      },
     };
-    return buildEngine(drawer, cfg).map(p => {
+    return (model || buildEngine)(drawer, cfg).map(p => {
       const faces = []; p.draw(faces);
       return { id: p.id, faces, off: [p.dx || 0, p.dy || 0, p.dz || 0], inner: !!p.inner, call: p.call };
     });
@@ -66,12 +87,12 @@
     let parts = [], frames = null, centre = [0, 0, 0], radius = 1, drawn = [], raf = 0, anim = null;
 
     function setConfig(cfg) {
-      parts = collect(cfg);
+      parts = collect(cfg, opts.model);
       // Frame the model for any rotation: centre and radius, assembled and exploded.
       // The view blends between the two as the parts spread out.
       const frameOf = k => {
         const pts = [];
-        parts.forEach(p => p.faces.forEach(f => f.pts.forEach(q => pts.push([q[0] + p.off[0] * k, q[1] + p.off[1] * k, q[2] + p.off[2] * k]))));
+        parts.forEach(p => p.faces.forEach(f => f.pts.forEach(q => pts.push([0, 1, 2].map(i => q[i] + (p.off[i] + f.spread[i]) * k)))));
         const lo = [0, 1, 2].map(i => Math.min(...pts.map(q => q[i]))), hi = [0, 1, 2].map(i => Math.max(...pts.map(q => q[i])));
         const c = lo.map((v, i) => (v + hi[i]) / 2);
         return { c, r: Math.max(...pts.map(q => Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2]))) };
@@ -103,7 +124,7 @@
     function draw() {
       raf = 0;
       const { w, h, dpr } = state;
-      if (!w || !h) return;
+      if (!w || !h || !frames) return;
       const e0 = ease(state.t), [fa, fe] = frames;
       centre = fa.c.map((v, i) => v + (fe.c[i] - v) * e0);
       radius = fa.r + (fe.r - fa.r) * e0;
@@ -118,10 +139,10 @@
       const list = [], e = ease(state.t);
       for (const p of parts) {
         if (p.inner && e < 0.35) continue; // pistons and crank are hidden inside the block when assembled
-        const o = p.off.map(v => v * e);
         for (const f of p.faces) {
           const nv = viewDir(f.n);
           if (nv[2] <= 0.0001) continue; // facing away
+          const o = [0, 1, 2].map(k => (p.off[k] + f.spread[k]) * e);
           const vs = f.pts.map(q => view([q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]));
           const depth = vs.reduce((s, v) => s + v[2], 0) / vs.length;
           const b = dot(nv, LIGHT);
@@ -152,7 +173,8 @@
     // Numbered labels in two columns, joined to their part by a leader line.
     function drawCallouts(scale, toScreen, focus) {
       const items = parts.map(p => {
-        const a = p.call.at, q = toScreen(view([a[0] + p.off[0] - centre[0], a[1] + p.off[1] - centre[1], a[2] + p.off[2] - centre[2]]));
+        const a = p.call.at, sh = p.call.spread || [0, 0, 0];
+        const q = toScreen(view([0, 1, 2].map(i => a[i] + p.off[i] + sh[i] - centre[i])));
         return { id: p.id, ax: q[0], ay: q[1] };
       });
       const mid = state.w / 2;

@@ -340,3 +340,5 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
 .parts li.active { background: var(--accent); }
 .parts li.active .num { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 @media (max-width: 900px) { .engine3d { min-height: 360px; } }
+.switch:disabled { opacity: .35; cursor: not-allowed; }
+.stage-fallback { padding: 40px; font-family: var(--mono); }

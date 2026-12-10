@@ -5,9 +5,10 @@ An interactive atlas of famous car engines: exploded views, a live synthesized e
 - `index.html`: sends each visitor to `fr/` or `en/` based on the browser language
 - `fr/` and `en/`: the same three pages in French and English
   - home page and engine catalogue (`index.html`)
-  - Toyota 2JZ-GTE: exploded view, live sound, lab (`2jz-gte.html`)
+  - Toyota 2JZ-GTE and Mazda 13B-REW (rotary): 3D view, live sound, lab (`2jz-gte.html`, `13b-rew.html`)
   - every engine part explained for beginners, with its sound healthy and failing (`fr/pieces.html`, `en/parts.html`)
-- `assets/iso.js`: flat isometric engine drawings (SVG, no libraries)
+- `assets/iso.js`: piston engine model and flat isometric drawing (SVG); `assets/model-rotary.js`: Wankel rotary model
+- `assets/engine3d.js`: real 3D view (Canvas 2D, no libraries); `assets/page-engine.js`: engine page logic, one profile per engine
 - `assets/engine-audio.js` and `assets/engine-worklet.js`: engine sound synthesized with the Web Audio API (no audio files), including simulated faults
 - `assets/consent.js`, `assets/config.js`: consent banner and public settings
 - `api/suggest.php`: "suggest an engine" form endpoint (PHP)

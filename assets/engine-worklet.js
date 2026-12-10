@@ -34,7 +34,9 @@
           if (this.crossed(prev, this.phase, fires[k])) {
             if (cut && Math.random() < 0.7) continue; // rev limiter: skipped combustions
             if (f.miss && f.miss.k === k && Math.random() < f.miss.p) continue; // misfire on one cylinder
-            let a = amp[k] * (0.82 + 0.36 * Math.random()) * (0.35 + 0.65 * load);
+            // Random spread between combustions; a rotary "lopes" at idle (port overlap), so it spreads more there.
+            const jit = 0.36 + (this.cfg.lope || 0) * Math.max(0, Math.min(1, (2200 - rpm) / 1400));
+            let a = amp[k] * (1 - jit / 2 + jit * Math.random()) * (0.35 + 0.65 * load);
             if (f.weak && f.weak.k === k) a *= f.weak.f; // lost compression: a weak cylinder
             this.pulses.push({ t: 0, a, tau: tau[k] * tScale * 0.0022 });
           }
@@ -50,7 +52,7 @@
         for (let j = this.pulses.length - 1; j >= 0; j--) {
           const q = this.pulses[j], x = q.t / q.tau;
           // pressure bump + a little turbulent noise
-          c += q.a * (x * Math.exp(1 - x) + 0.22 * (Math.random() * 2 - 1) * Math.exp(-x * 0.7));
+          c += q.a * (x * Math.exp(1 - x) + (this.cfg.rasp ?? 0.22) * (Math.random() * 2 - 1) * Math.exp(-x * 0.7));
           q.t += 1 / sampleRate;
           if (q.t > 0.04) this.pulses.splice(j, 1);
         }

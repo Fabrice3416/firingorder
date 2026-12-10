@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazda 13B-REW — Firing Order</title>
+<meta name="description" content="The Mazda 13B-REW, the RX-7's rotary engine, exploded piece by piece: how its rotors turn, why it revs so high, and where its unique sound comes from.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/13b-rew.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/13b-rew.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/13b-rew.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/13b-rew.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Mazda 13B-REW — Firing Order">
+<meta property="og:description" content="The Mazda 13B-REW, the RX-7's rotary engine, exploded piece by piece: how its rotors turn, why it revs so high, and where its unique sound comes from.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/13b-rew.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-engine="13b">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#engines" aria-current="page">Engines</a>
+    <a href="parts.html">The parts</a>
+    <a href="#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/13b-rew.html" hreflang="fr">FR</a><a href="13b-rew.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Engines</a> / Mazda / 13B-REW</div>
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>03</b> — Mazda · 1992 – 2002</div>
+    <h1 style="margin-top:14px">13B-REW</h1>
+    <div class="sub">Twin-rotor rotary · 1.3 L · sequential twin-turbo</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">The heart of the third-generation RX-7. No pistons, no valves: two triangular rotors spin inside housings shaped like a rounded figure eight. Compact, light, and able to rev very high.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Spec sheet</span><span>13B-REW</span></div>
+    <div class="row"><span>Layout</span><span>Rotary, 2 rotors</span></div>
+    <div class="row"><span>Displacement</span><span>1,308 cc (2 × 654)</span></div>
+    <div class="row"><span>Radius × eccentricity</span><span>105 × 15 mm</span></div>
+    <div class="row"><span>Compression</span><span>9.0 : 1</span></div>
+    <div class="row"><span>Power</span><span>255 to 280 PS (Japan)</span></div>
+    <div class="row"><span>Torque</span><span>294 to 314 N·m</span></div>
+    <div class="row"><span>Rotor order</span><span>R1 – R2</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="View">
+      <button type="button" id="b-assembled" aria-pressed="false">Assembled</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
+      <button type="button" id="b-reset" hidden>Reset view</button>
+    </div>
+    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div class="stage-note" id="stage-note">Isometric view · stock Mazda 13B-REW</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Parts list — 12 assemblies</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Tachometer">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Engine speed</span><span id="rpm-read">0 rpm</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Start</button>
+        <button type="button" id="b-gas" class="btn ghost" disabled>Throttle <small>(hold · space)</small></button>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Steady speed</span><span id="target-read">850 rpm</span></label>
+      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Steady speed" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Reputation</div>
+  <h2 style="margin:10px 0 28px">Why it fascinates (and why it scares people)</h2>
+  <div class="why">
+    <div><div class="k">01 — Compactness</div><h3 style="margin:10px 0">Tiny and very light</h3><p>With 1.3 liters it makes as much power as the 2JZ's 3-liter six, in a far smaller and lighter engine. It can sit very low and far back in the car.</p></div>
+    <div><div class="k">02 — Smoothness</div><h3 style="margin:10px 0">It spins instead of shaking</h3><p>No pistons stopping and starting every turn: the rotors keep spinning. The engine is very smooth and climbs past 8,000 rpm with ease.</p></div>
+    <div><div class="k">03 — The weak spot</div><h3 style="margin:10px 0">Apex seals</h3><p>The thin blades at the tips of each rotor wear out, especially if the engine overheats or runs short of oil. A 13B needs serious maintenance and a proper warm-up before you push it.</p></div>
+  </div>
+</section>
+
+<section class="section" id="sound" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">The sound, piece by piece</div><h2 style="margin-top:10px">Listen to the sources</h2></div>
+    <div class="eyebrow">Switch each source on or off</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Combustion"></button></div><div class="name">Combustion</div><p>One combustion per rotor on every turn of the shaft: a fast, sharp rhythm.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Intake"></button></div><div class="name">Intake</div><p>Air comes in through ports in the side housings, with no valves at all.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Valvetrain: none on a rotary" disabled></button></div><div class="name">Valvetrain</div><p><b>None.</b> No valves and no camshaft: a rotary has nothing to tick. That's also why it revs so high.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>The whistle that rises with boost, then the blow-off when you lift.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Exhaust"></button></div><div class="name">Exhaust</div><p>The gases burst out through a port in the housing: the famous raspy "brap".</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="eyebrow">Lab</div>
+  <h2 style="margin:10px 0 28px">Modify the engine</h2>
+  <div class="mods">
+    <div class="mod"><label>Number of rotors</label><div class="seg" data-mod="cyl"><button type="button" data-v="r2" aria-pressed="true">2</button><button type="button" data-v="r3">3</button><button type="button" data-v="r4">4</button></div></div>
+    <div class="mod"><label>Forced induction</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">None</button><button type="button" data-v="simple">Single</button><button type="button" data-v="biseq" aria-pressed="true">Seq. twin</button></div></div>
+    <div class="mod"><label>Exhaust</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+  </div>
+  <div class="lab-read" id="lab-read">Setup: 2-rotor rotary · rotor order R1-R2 · sequential twin-turbo · stock exhaust</div>
+</section>
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">What's next</div>
+    <h2 style="margin:12px 0 18px">Understand every part, one by one.</h2>
+    <p style="max-width:48ch">Connecting rod, head gasket, turbo: what they do, how they fail, and what they sound like when they break.</p>
+    <div class="actions"><a class="btn" href="parts.html">See the parts</a><a class="btn ghost-dark" href="index.html#suggest-engine">Suggest the next engine</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/iso.js"></script>
+<script src="../assets/model-rotary.js"></script>
+<script src="../assets/engine3d.js"></script>
+<script src="../assets/engine-audio.js"></script>
+<script src="../assets/page-engine.js"></script>
+<script src="../assets/consent.js"></script>
+</body>
+</html>

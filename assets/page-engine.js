@@ -1,67 +1,88 @@
-// Firing Order — engine page: drawing, tachometer, live sound, lab. Language from <html lang>.
+// Firing Order — engine page: 3D view, tachometer, live sound, lab.
+// The engine comes from <body data-engine="…">, the language from <html lang>.
 (function () {
   const LANG = document.documentElement.lang === "en" ? "en" : "fr";
   const T = {
     fr: {
-      mats: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier" },
-      gloss: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
-      partsPage: "pieces.html",
-      label: "Moteur en vue éclatée, pièces numérotées",
-      stock: "Toyota 2JZ-GTE d'origine",
-      modified: "Moteur modifié — ce n'est plus un 2JZ-GTE d'origine",
+      partsPage: "pieces.html", label: "Moteur en vue éclatée, pièces numérotées",
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
-      hint2d: "Vue isométrique",
+      hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
-      setup: (L, t, e) => `Configuration : ${L.label} · ordre d'allumage ${L.order} · ${t} · ${e}`,
+      setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
-      mats: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Steel", 8: "Cast iron", 9: "—", 10: "Steel" },
-      gloss: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" },
-      partsPage: "parts.html",
-      label: "Engine in exploded view, numbered parts",
-      stock: "Stock Toyota 2JZ-GTE",
-      modified: "Modified engine — no longer a stock 2JZ-GTE",
+      partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
-      hint2d: "Isometric view",
+      hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
-      setup: (L, t, e) => `Setup: ${L.label} · firing order ${L.order} · ${t} · ${e}`,
+      setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
+
+  // One profile per engine: model, stock setup, part names and links, tachometer and rev limiter.
+  const PROFILES = {
+    "2jz": {
+      stock: { cyl: 6, turbo: "biseq", exhaust: "origine" },
+      model: null, names: (c, l) => FiringOrderIso.partNames(c, l),
+      stockName: { fr: "Toyota 2JZ-GTE d'origine", en: "Stock Toyota 2JZ-GTE" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 2JZ-GTE d'origine", en: "Modified engine — no longer a stock 2JZ-GTE" },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Steel", 8: "Cast iron", 9: "—", 10: "Steel" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
+      tach: { max: 8000, red: 6800 }, limiter: 7000, iso: true,
+    },
+    "13b": {
+      stock: { cyl: "r2", turbo: "biseq", exhaust: "origine" },
+      model: window.FiringOrderRotary && FiringOrderRotary.buildRotary, names: (c, l) => FiringOrderRotary.rotaryNames(c, l),
+      stockName: { fr: "Mazda 13B-REW d'origine", en: "Stock Mazda 13B-REW" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 13B-REW d'origine", en: "Modified engine — no longer a stock 13B-REW" },
+      mats: { fr: { 1: "Acier", 2: "Fonte", 3: "Alu chromé", 4: "Fonte", 5: "Fonte", 6: "Fonte", 7: "Acier forgé", 8: "Acier", 9: "Alu", 10: "Fonte", 11: "—", 12: "Acier" },
+              en: { 1: "Steel", 2: "Cast iron", 3: "Chromed alu", 4: "Cast iron", 5: "Cast iron", 6: "Cast iron", 7: "Forged steel", 8: "Steel", 9: "Alu", 10: "Cast iron", 11: "—", 12: "Steel" } },
+      gloss: { fr: { 1: "arbre-excentrique", 2: "carters-lateraux", 3: "carter-rotor", 4: "rotor", 5: "carters-lateraux", 6: "carters-lateraux", 7: "arbre-excentrique", 8: "carter", 9: "admission", 10: "turbo", 11: "bougie", 12: "echappement" },
+               en: { 1: "eccentric-shaft", 2: "side-housings", 3: "rotor-housing", 4: "rotor", 5: "side-housings", 6: "side-housings", 7: "eccentric-shaft", 8: "oil-pan", 9: "intake", 10: "turbo", 11: "spark-plug", 12: "exhaust" } },
+      tach: { max: 10000, red: 8000 }, limiter: 8200, iso: false, rotary: true,
+    },
+  };
+  const P = PROFILES[document.body.dataset.engine] || PROFILES["2jz"];
   const $ = id => document.getElementById(id);
+  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust;
 
   // ---- Drawing: a real 3D view, or the flat drawing if the browser can't do it ----
   const host = $("engine");
-  const cfg = { cyl: 6, turbo: "biseq", exhaust: "origine" };
+  const cfg = Object.assign({}, P.stock);
   const use3d = window.FiringOrder3D && FiringOrder3D.supported;
-  let exploded = true, view;
+  let exploded = true, view = { highlight() {}, setMode() {}, setExploded() {} };
   const markLegend = id => document.querySelectorAll("#parts li").forEach(li => li.classList.toggle("active", li.dataset.id == id));
 
   if (use3d) {
     host.innerHTML = `<canvas class="engine3d" tabindex="0" role="img" aria-label="${T.label}"></canvas>`;
-    view = FiringOrder3D.create(host.querySelector("canvas"), { cfg, exploded, onSelect: markLegend, onHover: id => markLegend(id) });
+    view = FiringOrder3D.create(host.querySelector("canvas"), { cfg, exploded, model: P.model, onSelect: markLegend, onHover: markLegend });
     $("b-reset").hidden = false;
     $("b-reset").onclick = () => view.resetView();
+  } else if (!P.iso) {
+    host.innerHTML = `<p class="stage-fallback">${T.no3d}</p>`;
   }
 
   const drawEngine = () => {
     if (use3d) view.setConfig(cfg);
-    else {
+    else if (P.iso) {
       host.innerHTML = "";
       view = FiringOrderIso.renderEngine(host, { scale: 7, exploded: true, cfg, label: T.label });
       view.svg.style.height = "100%";
       view.setMode(exploded);
     }
-    const names = FiringOrderIso.partNames(cfg, LANG), list = $("parts");
+    const names = P.names(cfg, LANG), list = $("parts");
     list.innerHTML = Object.keys(names).map(id =>
-      `<li data-id="${id}"><span class="num">${id}</span><a href="${T.partsPage}#${T.gloss[id]}">${names[id]}</a><span class="mat">${T.mats[id]}</span></li>`).join("");
+      `<li data-id="${id}"><span class="num">${id}</span><a href="${T.partsPage}#${P.gloss[LANG][id]}">${names[id]}</a><span class="mat">${P.mats[LANG][id]}</span></li>`).join("");
     list.querySelectorAll("li").forEach(li => {
       li.onmouseenter = () => view.highlight(li.dataset.id);
       li.onmouseleave = () => view.highlight(null);
     });
-    const stock = cfg.cyl === 6 && cfg.turbo === "biseq" && cfg.exhaust === "origine";
-    $("stage-note").textContent = (use3d ? T.hint3d : T.hint2d) + " · " + (stock ? T.stock : T.modified);
+    $("parts-title").textContent = $("parts-title").textContent.replace(/\d+/, Object.keys(names).length);
+    $("stage-note").textContent = (use3d ? T.hint3d : T.hint2d) + " · " + (same(cfg, P.stock) ? P.stockName[LANG] : P.modName[LANG]);
   };
   drawEngine();
   const bA = $("b-assembled"), bE = $("b-exploded");
@@ -73,8 +94,8 @@
   bA.onclick = () => setExploded(false);
   bE.onclick = () => setExploded(true);
 
-  // ---- Tachometer: 0–8,000 rpm over 240 degrees, red zone from 6,800 ----
-  const MAX = 8000, A0 = -120, A1 = 120, CX = 120, CY = 120;
+  // ---- Tachometer: 0 to max over 240 degrees, red zone from the redline ----
+  const MAX = P.tach.max, A0 = -120, A1 = 120, CX = 120, CY = 120;
   const ang = r => A0 + (A1 - A0) * r / MAX;
   const pt = (deg, rad) => [CX + rad * Math.sin(deg * Math.PI / 180), CY - rad * Math.cos(deg * Math.PI / 180)];
   const ticks = $("ticks"), labels = $("labels");
@@ -83,7 +104,7 @@
     ticks.insertAdjacentHTML("beforeend", `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${major ? 2 : 1}"/>`);
     if (major) { const [lx, ly] = pt(ang(r), 74); labels.insertAdjacentHTML("beforeend", `<text x="${lx}" y="${ly + 4}">${r / 1000}</text>`); }
   }
-  const [rx0, ry0] = pt(ang(6800), 95), [rx1, ry1] = pt(ang(MAX), 95);
+  const [rx0, ry0] = pt(ang(P.tach.red), 95), [rx1, ry1] = pt(ang(MAX), 95);
   $("redzone").setAttribute("d", `M${rx0} ${ry0} A95 95 0 0 1 ${rx1} ${ry1}`);
   const needle = $("needle"), rpm = $("rpm"), read = $("rpm-read");
   const setNeedle = v => {
@@ -95,6 +116,8 @@
 
   // ---- Sound ----
   const engine = new FiringOrderAudio.EngineAudio();
+  engine.limiter = P.limiter; engine.redline = P.tach.red;
+  engine.setCylinders(cfg.cyl); engine.setTurbo(cfg.turbo); engine.setExhaust(cfg.exhaust);
   const bStart = $("b-start"), bGas = $("b-gas"), targetRead = $("target-read");
   bStart.onclick = async () => {
     if (engine.running) {
@@ -115,6 +138,7 @@
 
   // Source switches
   document.querySelectorAll(".switch[data-src]").forEach(sw => sw.onclick = () => {
+    if (sw.disabled) return;
     const on = sw.getAttribute("aria-pressed") !== "true";
     sw.setAttribute("aria-pressed", on); sw.classList.toggle("on", on);
     engine.setEnabled(sw.dataset.src, on);
@@ -144,12 +168,13 @@
   // ---- Lab ----
   const updateLab = () => {
     const L = FiringOrderAudio.layout(engine.cyl, LANG);
-    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode]);
+    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary);
   };
+  updateLab();
   document.querySelectorAll(".seg[data-mod]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
     seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
-    const v = b.dataset.v, m = seg.dataset.mod;
-    if (m === "cyl") { engine.setCylinders(Number(v)); cfg.cyl = Number(v); }
+    const v = /^\d+$/.test(b.dataset.v) ? Number(b.dataset.v) : b.dataset.v, m = seg.dataset.mod;
+    if (m === "cyl") { engine.setCylinders(v); cfg.cyl = v; }
     if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
     if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
     updateLab(); drawEngine();
