@@ -5,18 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les pièces du moteur, expliquées simplement — Firing Order</title>
 <meta name="description" content="Bielle, vilebrequin, joint de culasse, turbo… Chaque pièce d'un moteur expliquée simplement, avec un dessin et une comparaison de tous les jours.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.com/fr/pieces.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.com/fr/pieces.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.com/en/parts.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.com/en/parts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Les pièces du moteur, expliquées simplement — Firing Order">
+<meta property="og:description" content="Bielle, vilebrequin, joint de culasse, turbo… Chaque pièce d'un moteur expliquée simplement, avec un dessin et une comparaison de tous les jours.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.com/fr/pieces.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.com/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — chaque moteur a sa voix">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="alternate" hreflang="fr" href="../fr/pieces.html">
-<link rel="alternate" hreflang="en" href="../en/parts.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <header class="bar">
   <a class="mark" href="index.html">Firing<span>/</span>Order</a>
-  <nav class="nav">
+  <nav class="nav" aria-label="Navigation principale">
     <a href="index.html#moteurs">Moteurs</a>
     <a href="pieces.html" aria-current="page">Les pièces</a>
     <a href="index.html#son">Le son</a>
@@ -24,7 +43,7 @@
   <div class="lang"><a href="pieces.html" aria-current="true" hreflang="fr">FR</a><a href="../en/parts.html" hreflang="en">EN</a></div>
 </header>
 
-<section class="hero" style="grid-template-columns:1.3fr 1fr">
+<section class="hero hero-parts">
   <div>
     <div class="eyebrow"><b>●</b> Les pièces, sans jargon</div>
     <h1 style="margin-top:18px">Le moteur, expliqué à <em>tout le monde.</em></h1>
@@ -473,63 +492,17 @@
     <div class="eyebrow">Passer à la pratique</div>
     <h2 style="margin:12px 0 18px">Voir toutes ces pièces dans un vrai moteur.</h2>
     <p style="max-width:44ch">Ouvrez le 2JZ-GTE, faites-le éclater pièce par pièce, et écoutez ce que chacune ajoute au son.</p>
-    <a class="btn" href="2jz-gte.html" style="margin-top:12px">Ouvrir le 2JZ-GTE</a>
+    <div class="actions"><a class="btn" href="2jz-gte.html">Ouvrir le 2JZ-GTE</a><a class="btn ghost-dark" href="index.html#proposer">Proposer un moteur</a></div>
   </div>
 </section>
 
 <footer>
   <span>Firing Order — un projet dev-dynamics</span>
-  <span>Maquette v0.1</span>
+  <nav class="foot-links" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
 </footer>
+<script src="../assets/config.js"></script>
 <script src="../assets/engine-audio.js"></script>
-<script>
-  // Each part: how the engine sounds healthy, then with this part failing.
-  // rpm = steady speed; rev = blip the throttle; valves = include the valvetrain source.
-  const SOUNDS = {
-    piston:        { rpm: 1000, valves: true, fault: { knock: 0.22, tick: 2 } },
-    segments:      { rpm: 900, fault: { weak: { k: 2, f: 0.3 } } },
-    bielle:        { rpm: 1800, rev: true, fault: { knock: 0.75 } },
-    vilebrequin:   { rpm: 1500, rev: true, fault: { knock: 0.5, rattle: 0.15 } },
-    volant:        { rpm: 850, fault: { rattle: 0.6 } },
-    carter:        { rpm: 1300, valves: true, fault: { tick: 4, knock: 0.3 } },
-    culasse:       { rpm: 1000, fault: { miss: { k: 3, p: 0.4 } } },
-    "joint-culasse": { rpm: 900, fault: { miss: { k: 1, p: 0.55 }, hiss: 0.25 } },
-    soupapes:      { rpm: 1500, valves: true, fault: { tick: 5 } },
-    "arbre-a-cames": { rpm: 1200, valves: true, fault: { tick: 3, miss: { k: 4, p: 0.3 } } },
-    distribution:  { rpm: 1400, rev: true, fault: { squeal: 1 } },
-    bougie:        { rpm: 850, fault: { miss: { k: 2, p: 0.85 } } },
-    bobine:        { rpm: 1200, rev: true, fault: { miss: { k: 5, p: 0.9 } } },
-    injecteur:     { rpm: 900, fault: { weak: { k: 0, f: 0.45 }, miss: { k: 0, p: 0.25 } } },
-    admission:     { rpm: 950, fault: { hiss: 0.9 } },
-    collecteur:    { rpm: 1000, fault: { exhaustLeak: 0.8 } },
-    turbo:         { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
-    intercooler:   { rpm: 2000, rev: true, fault: { hiss: 1.2, noBoost: true } },
-    echappement:   { rpm: 1100, rev: true, fault: { exhaustLeak: 1 }, faultExhaust: "droit" },
-  };
-  const engine = new FiringOrderAudio.EngineAudio();
-  let current = null, timers = [];
-  const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  const reset = () => document.querySelectorAll(".play").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.textContent.replace("■", "▶"); });
-  const stop = () => { clear(); engine.gas = false; engine.stop(); current = null; reset(); };
-
-  document.querySelectorAll(".listen .play").forEach(btn => btn.onclick = async () => {
-    const id = btn.closest(".listen").dataset.part, mode = btn.dataset.mode, key = id + mode;
-    if (current === key) { stop(); return; }
-    clear(); reset(); current = key;
-    btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
-    const S = SOUNDS[id], broken = mode === "panne";
-    engine.setCylinders(6); engine.setTurbo("biseq");
-    engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
-    engine.setEnabled("distribution", !!S.valves);
-    engine.setFaults(broken ? S.fault : {});
-    engine.target = S.rpm;
-    if (!engine.running) { engine.rpm = S.rpm * 0.6; await engine.start(); }
-    if (S.rev) {
-      timers.push(setTimeout(() => { engine.gas = true; }, 1500));
-      timers.push(setTimeout(() => { engine.gas = false; }, 2700));
-    }
-    timers.push(setTimeout(stop, 6500));
-  });
-</script>
+<script src="../assets/page-parts.js"></script>
+<script src="../assets/consent.js"></script>
 </body>
 </html>

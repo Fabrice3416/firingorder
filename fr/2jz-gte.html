@@ -5,18 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toyota 2JZ-GTE — Firing Order</title>
 <meta name="description" content="Le Toyota 2JZ-GTE éclaté pièce par pièce : fonctionnement, fiabilité et origine de son son.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.com/fr/2jz-gte.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.com/fr/2jz-gte.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.com/en/2jz-gte.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.com/en/2jz-gte.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Toyota 2JZ-GTE — Firing Order">
+<meta property="og:description" content="Le Toyota 2JZ-GTE éclaté pièce par pièce : fonctionnement, fiabilité et origine de son son.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.com/fr/2jz-gte.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.com/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — chaque moteur a sa voix">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="alternate" hreflang="fr" href="../fr/2jz-gte.html">
-<link rel="alternate" hreflang="en" href="../en/2jz-gte.html">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
 <header class="bar">
   <a class="mark" href="index.html">Firing<span>/</span>Order</a>
-  <nav class="nav">
+  <nav class="nav" aria-label="Navigation principale">
     <a href="index.html#moteurs" aria-current="page">Moteurs</a>
     <a href="pieces.html">Les pièces</a>
     <a href="#son">Le son</a>
@@ -58,7 +77,7 @@
     <h4 id="parts-title">Nomenclature — 10 ensembles</h4>
     <ul class="parts" id="parts"></ul>
     <div class="tacho">
-      <svg viewBox="0 0 240 132" aria-label="Compte-tours">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Compte-tours">
         <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
         <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
         <g id="ticks" stroke="#141414"></g>
@@ -93,11 +112,11 @@
     <div class="eyebrow">Activez ou coupez chaque source</div>
   </div>
   <div class="sources">
-    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Explosions"></button></div><div class="name">Explosions</div><p>Une combustion par cylindre tous les deux tours, dans l'ordre d'allumage : le grondement de base.</p><canvas class="wave" data-scope="explosions" width="240" height="72"></canvas></div>
-    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Admission"></button></div><div class="name">Admission</div><p>L'air aspiré par le papillon. Il souffle plus fort quand on appuie.</p><canvas class="wave" data-scope="admission" width="240" height="72"></canvas></div>
-    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Distribution"></button></div><div class="name">Distribution</div><p>Les soupapes qui se referment : le cliquetis métallique fin.</p><canvas class="wave" data-scope="distribution" width="240" height="72"></canvas></div>
-    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>Le sifflement qui monte avec la pression, puis la décharge au lever de pied.</p><canvas class="wave" data-scope="turbos" width="240" height="72"></canvas></div>
-    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Échappement"></button></div><div class="name">Échappement</div><p>Les mêmes explosions, transformées par les tubes et le silencieux.</p><canvas class="wave" data-scope="echappement" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Explosions"></button></div><div class="name">Explosions</div><p>Une combustion par cylindre tous les deux tours, dans l'ordre d'allumage : le grondement de base.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Admission"></button></div><div class="name">Admission</div><p>L'air aspiré par le papillon. Il souffle plus fort quand on appuie.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Distribution"></button></div><div class="name">Distribution</div><p>Les soupapes qui se referment : le cliquetis métallique fin.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>Le sifflement qui monte avec la pression, puis la décharge au lever de pied.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Échappement"></button></div><div class="name">Échappement</div><p>Les mêmes explosions, transformées par les tubes et le silencieux.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
   </div>
 </section>
 
@@ -112,129 +131,24 @@
   <div class="lab-read" id="lab-read">Configuration : 6 en ligne · ordre d'allumage 1-5-3-6-2-4 · biturbo séquentiel · échappement d'origine</div>
 </section>
 
+<section class="band cta">
+  <div>
+    <div class="eyebrow">Et maintenant</div>
+    <h2 style="margin:12px 0 18px">Comprendre chaque pièce, une par une.</h2>
+    <p style="max-width:48ch">Bielle, joint de culasse, turbo : ce qu'elles font, comment elles lâchent, et le bruit qu'elles font en panne.</p>
+    <div class="actions"><a class="btn" href="pieces.html">Voir les pièces</a><a class="btn ghost-dark" href="index.html#proposer">Proposer le prochain moteur</a></div>
+  </div>
+</section>
+
 <footer>
   <span>Firing Order — un projet dev-dynamics</span>
-  <span>Maquette v0.1 · chiffres à vérifier</span>
+  <nav class="foot-links" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
 </footer>
 
+<script src="../assets/config.js"></script>
 <script src="../assets/iso.js"></script>
 <script src="../assets/engine-audio.js"></script>
-<script>
-  // ---- Drawing: redrawn whenever the configuration changes ----
-  const MATS = { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier" };
-  const GLOSS = { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" };
-  const host = document.getElementById("engine");
-  const cfg = { cyl: 6, turbo: "biseq", exhaust: "origine" };
-  let exploded = true, view;
-  const drawEngine = () => {
-    host.innerHTML = "";
-    view = FiringOrderIso.renderEngine(host, { scale: 7, exploded: true, cfg, label: "Moteur en vue éclatée" });
-    view.svg.style.height = "100%";
-    view.setMode(exploded);
-    const names = FiringOrderIso.partNames(cfg, "fr"), list = document.getElementById("parts");
-    list.innerHTML = Object.keys(names).map(id =>
-      `<li data-id="${id}"><span class="num">${id}</span><a href="pieces.html#${GLOSS[id]}">${names[id]}</a><span class="mat">${MATS[id]}</span></li>`).join("");
-    list.querySelectorAll("li").forEach(li => {
-      li.onmouseenter = () => view.highlight(li.dataset.id);
-      li.onmouseleave = () => view.highlight(null);
-    });
-    const stock = cfg.cyl === 6 && cfg.turbo === "biseq" && cfg.exhaust === "origine";
-    document.getElementById("stage-note").textContent = stock
-      ? "Vue isométrique · Toyota 2JZ-GTE d'origine"
-      : "Vue isométrique · moteur modifié — ce n'est plus un 2JZ-GTE d'origine";
-  };
-  drawEngine();
-  const bA = document.getElementById("b-assembled"), bE = document.getElementById("b-exploded");
-  bA.onclick = () => { exploded = false; view.setMode(false); bA.setAttribute("aria-pressed", "true"); bE.setAttribute("aria-pressed", "false"); };
-  bE.onclick = () => { exploded = true; view.setMode(true); bE.setAttribute("aria-pressed", "true"); bA.setAttribute("aria-pressed", "false"); };
-
-  // Tachometer: 0–8 000 rpm over 240°, red zone from 6 800.
-  const MAX = 8000, A0 = -120, A1 = 120, CX = 120, CY = 120;
-  const ang = r => A0 + (A1 - A0) * r / MAX;
-  const pt = (deg, rad) => [CX + rad * Math.sin(deg * Math.PI / 180), CY - rad * Math.cos(deg * Math.PI / 180)];
-  const ticks = document.getElementById("ticks"), labels = document.getElementById("labels");
-  for (let r = 0; r <= MAX; r += 500) {
-    const major = r % 1000 === 0, [x1, y1] = pt(ang(r), 100), [x2, y2] = pt(ang(r), major ? 86 : 93);
-    ticks.insertAdjacentHTML("beforeend", `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${major ? 2 : 1}"/>`);
-    if (major) { const [lx, ly] = pt(ang(r), 74); labels.insertAdjacentHTML("beforeend", `<text x="${lx}" y="${ly + 4}">${r / 1000}</text>`); }
-  }
-  const [rx0, ry0] = pt(ang(6800), 95), [rx1, ry1] = pt(ang(MAX), 95);
-  document.getElementById("redzone").setAttribute("d", `M${rx0} ${ry0} A95 95 0 0 1 ${rx1} ${ry1}`);
-  const needle = document.getElementById("needle"), rpm = document.getElementById("rpm"), read = document.getElementById("rpm-read");
-  const fmt = v => Math.round(v / 10) * 10;
-  const setNeedle = v => {
-    const [x, y] = pt(ang(v), 86);
-    needle.setAttribute("x2", x); needle.setAttribute("y2", y);
-    read.textContent = fmt(v).toLocaleString("fr-FR") + " tr/min";
-  };
-  setNeedle(0);
-
-  // ---- Sound ----
-  const engine = new FiringOrderAudio.EngineAudio();
-  const bStart = document.getElementById("b-start"), bGas = document.getElementById("b-gas");
-  const targetRead = document.getElementById("target-read");
-
-  bStart.onclick = async () => {
-    if (engine.running) {
-      engine.stop(); bStart.textContent = "Démarrer"; bGas.disabled = true; rpm.disabled = true;
-      let v = engine.rpm; const fall = () => { v = Math.max(0, v - 160); setNeedle(v); if (v > 0 && !engine.running) requestAnimationFrame(fall); }; fall();
-      return;
-    }
-    engine.rpm = 300; // cranking, then settles at idle
-    await engine.start();
-    bStart.textContent = "Couper"; bGas.disabled = false; rpm.disabled = false;
-  };
-  const gas = on => { if (!engine.running) return; engine.gas = on; bGas.setAttribute("aria-pressed", on ? "true" : "false"); };
-  bGas.addEventListener("pointerdown", e => { e.preventDefault(); gas(true); });
-  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => bGas.addEventListener(ev, () => gas(false)));
-  addEventListener("keydown", e => { if (e.code === "Space" && engine.running && !e.repeat) { e.preventDefault(); gas(true); } });
-  addEventListener("keyup", e => { if (e.code === "Space") gas(false); });
-  rpm.oninput = () => { engine.target = Number(rpm.value); targetRead.textContent = Number(rpm.value).toLocaleString("fr-FR") + " tr/min"; };
-
-  // Source switches
-  document.querySelectorAll(".switch[data-src]").forEach(sw => sw.onclick = () => {
-    const on = sw.getAttribute("aria-pressed") !== "true";
-    sw.setAttribute("aria-pressed", on); sw.classList.toggle("on", on);
-    engine.setEnabled(sw.dataset.src, on);
-  });
-
-  // Live oscilloscope per source
-  const scopes = [...document.querySelectorAll("canvas[data-scope]")];
-  const buf = new Float32Array(1024);
-  engine.onTick(e => {
-    setNeedle(e.rpm);
-    scopes.forEach(c => {
-      const a = e.analysers[c.dataset.scope], g = c.getContext("2d"), W = c.width, H = c.height;
-      g.clearRect(0, 0, W, H);
-      g.strokeStyle = "#bfc4ca"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
-      if (!a) return;
-      a.getFloatTimeDomainData(buf);
-      const on = e.enabled[c.dataset.scope];
-      g.strokeStyle = on ? "#111316" : "#9aa0a8"; g.lineWidth = 2; g.beginPath();
-      for (let i = 0; i < W; i++) {
-        const v = buf[Math.floor(i / W * buf.length)] * (c.dataset.scope === "distribution" || c.dataset.scope === "turbos" ? 6 : 2.2);
-        const y = H / 2 - Math.max(-1, Math.min(1, v)) * (H / 2 - 3);
-        i ? g.lineTo(i, y) : g.moveTo(i, y);
-      }
-      g.stroke();
-    });
-  });
-
-  // Laboratory
-  const labRead = document.getElementById("lab-read");
-  const names = { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" };
-  const updateLab = () => {
-    const L = FiringOrderAudio.layout(engine.cyl, "fr");
-    labRead.textContent = `Configuration : ${L.label} · ordre d'allumage ${L.order} · ${names[engine.turboMode]} · ${names[engine.exhaustMode]}`;
-  };
-  document.querySelectorAll(".seg[data-mod]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
-    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true");
-    const v = b.dataset.v, m = seg.dataset.mod;
-    if (m === "cyl") { engine.setCylinders(Number(v)); cfg.cyl = Number(v); }
-    if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
-    if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
-    updateLab(); drawEngine();
-  }));
-</script>
+<script src="../assets/page-2jz.js"></script>
+<script src="../assets/consent.js"></script>
 </body>
 </html>

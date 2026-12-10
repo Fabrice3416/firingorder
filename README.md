@@ -8,8 +8,25 @@ An interactive atlas of famous car engines: exploded views, a live synthesized e
   - Toyota 2JZ-GTE: exploded view, live sound, lab (`2jz-gte.html`)
   - every engine part explained for beginners, with its sound healthy and failing (`fr/pieces.html`, `en/parts.html`)
 - `assets/iso.js`: flat isometric engine drawings (SVG, no libraries)
-- `assets/engine-audio.js`: engine sound synthesized with the Web Audio API (no audio files), including simulated faults
+- `assets/engine-audio.js` and `assets/engine-worklet.js`: engine sound synthesized with the Web Audio API (no audio files), including simulated faults
+- `assets/consent.js`, `assets/config.js`: consent banner and public settings
+- `api/suggest.php`: "suggest an engine" form endpoint (PHP)
 
 Static site: no build step and no server code. Open `index.html`, or upload the folder to any web host.
 
 Status: mockup v0.1, in French and English. Spec figures still to be checked.
+
+## Before going live
+
+1. Upload the folder to the subdomain on Hostinger (e.g. `firingorder.dev-dynamics.com`) and turn on the free SSL certificate.
+   If the subdomain is different, replace `https://firingorder.dev-dynamics.com` in the HTML pages, `sitemap.xml` and `robots.txt`.
+2. Copy `api/config.example.php` to `api/config.php` on the server and fill it in. Never commit `config.php`.
+3. Fill in the parts marked "à compléter" / "to be completed" in the privacy and legal pages.
+4. To measure the audience, set `analytics` in `assets/config.js` and add the tool's host to the CSP in `.htaccess`.
+
+## Launch checklist
+
+Legal and security: privacy policy, legal notice and terms, no secrets in the front end (form settings in a server-side file outside git), HTTPS forced with security headers and a strict Content-Security-Policy, consent banner gating audience measurement.
+SEO and sharing: titles and descriptions, canonical and hreflang links, Open Graph images (`assets/og-fr.png`, `assets/og-en.png`), favicon set, `sitemap.xml` and `robots.txt`, text alternatives on drawings.
+Speed and mobile: optimized images, compression and caching in `.htaccess`, WCAG AA contrast, mobile navigation, custom `404.html`.
+Quality and conversion: internal links checked, form validated in the browser and on the server, anti-spam (honeypot, minimum fill time, rate limit), audience measurement hook, clear call to action on every page.

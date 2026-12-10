@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://firingorder.dev-dynamics.com/sitemap.xml

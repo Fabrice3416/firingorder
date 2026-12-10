@@ -1,0 +1,54 @@
+// Firing Order — parts page: play each part healthy, then failing.
+(function () {
+  // rpm = steady speed; rev = blip the throttle; valves = include the valvetrain source.
+  const SOUNDS = {
+    piston:          { rpm: 1000, valves: true, fault: { knock: 0.22, tick: 2 } },
+    segments:        { rpm: 900, fault: { weak: { k: 2, f: 0.3 } } },
+    bielle:          { rpm: 1800, rev: true, fault: { knock: 0.75 } },
+    vilebrequin:     { rpm: 1500, rev: true, fault: { knock: 0.5, rattle: 0.15 } },
+    volant:          { rpm: 850, fault: { rattle: 0.6 } },
+    carter:          { rpm: 1300, valves: true, fault: { tick: 4, knock: 0.3 } },
+    culasse:         { rpm: 1000, fault: { miss: { k: 3, p: 0.4 } } },
+    "joint-culasse": { rpm: 900, fault: { miss: { k: 1, p: 0.55 }, hiss: 0.25 } },
+    soupapes:        { rpm: 1500, valves: true, fault: { tick: 5 } },
+    "arbre-a-cames": { rpm: 1200, valves: true, fault: { tick: 3, miss: { k: 4, p: 0.3 } } },
+    distribution:    { rpm: 1400, rev: true, fault: { squeal: 1 } },
+    bougie:          { rpm: 850, fault: { miss: { k: 2, p: 0.85 } } },
+    bobine:          { rpm: 1200, rev: true, fault: { miss: { k: 5, p: 0.9 } } },
+    injecteur:       { rpm: 900, fault: { weak: { k: 0, f: 0.45 }, miss: { k: 0, p: 0.25 } } },
+    admission:       { rpm: 950, fault: { hiss: 0.9 } },
+    collecteur:      { rpm: 1000, fault: { exhaustLeak: 0.8 } },
+    turbo:           { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
+    intercooler:     { rpm: 2000, rev: true, fault: { hiss: 1.2, noBoost: true } },
+    echappement:     { rpm: 1100, rev: true, fault: { exhaustLeak: 1 }, faultExhaust: "droit" },
+  };
+  // English page ids → the same sounds
+  const EN = { rings: "segments", "connecting-rod": "bielle", crankshaft: "vilebrequin", flywheel: "volant", "oil-pan": "carter",
+    "cylinder-head": "culasse", "head-gasket": "joint-culasse", valves: "soupapes", camshaft: "arbre-a-cames", timing: "distribution",
+    "spark-plug": "bougie", coil: "bobine", injector: "injecteur", intake: "admission", manifold: "collecteur", exhaust: "echappement" };
+
+  const engine = new FiringOrderAudio.EngineAudio();
+  let current = null, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const reset = () => document.querySelectorAll(".play").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.textContent.replace("■", "▶"); });
+  const stop = () => { clear(); engine.gas = false; engine.stop(); current = null; reset(); };
+
+  document.querySelectorAll(".listen .play").forEach(btn => btn.onclick = async () => {
+    const id = btn.closest(".listen").dataset.part, mode = btn.dataset.mode, key = id + mode;
+    if (current === key) { stop(); return; }
+    clear(); reset(); current = key;
+    btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
+    const S = SOUNDS[EN[id] || id], broken = mode === "panne";
+    engine.setCylinders(6); engine.setTurbo("biseq");
+    engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
+    engine.setEnabled("distribution", !!S.valves);
+    engine.setFaults(broken ? S.fault : {});
+    engine.target = S.rpm;
+    if (!engine.running) { engine.rpm = S.rpm * 0.6; await engine.start(); }
+    if (S.rev) {
+      timers.push(setTimeout(() => { engine.gas = true; }, 1500));
+      timers.push(setTimeout(() => { engine.gas = false; }, 2700));
+    }
+    timers.push(setTimeout(stop, 6500));
+  });
+})();
