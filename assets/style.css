@@ -329,7 +329,7 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
   .engine-ctl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .part, .inner, .callouts { transition: none !important; }
+  .part, .inner { transition-duration: .55s !important; }
 }
 
 /* 3D engine view */

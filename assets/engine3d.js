@@ -182,7 +182,8 @@
       raf = 0;
       let again = false;
       if (anim) {
-        const k = Math.min(1, (now - anim.start) / (reduced ? 1 : 900));
+        // The explode is triggered by the visitor and shows what moves: keep it, a bit shorter if motion is reduced.
+        const k = Math.max(0, Math.min(1, (now - anim.start) / (reduced ? 550 : 900)));
         state.t = anim.from + (anim.to - anim.from) * k;
         if (k < 1) again = true; else anim = null;
       }
