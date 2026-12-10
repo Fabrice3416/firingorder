@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine parts, explained simply — Firing Order</title>
+<meta name="description" content="Connecting rod, crankshaft, head gasket, turbo… Every engine part explained simply, with a drawing, an everyday comparison, and the sound it makes when it fails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="fr" href="../fr/pieces.html">
+<link rel="alternate" hreflang="en" href="../en/parts.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav">
+    <a href="index.html#engines">Engines</a>
+    <a href="parts.html" aria-current="page">The parts</a>
+    <a href="index.html#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/pieces.html" hreflang="fr">FR</a><a href="parts.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<section class="hero" style="grid-template-columns:1.3fr 1fr">
+  <div>
+    <div class="eyebrow"><b>●</b> The parts, without the jargon</div>
+    <h1 style="margin-top:18px">The engine, explained for <em>everyone.</em></h1>
+    <p class="lead" style="max-width:46ch">No need to be a mechanic. For every part: what it does, why an engine can't do without it, what happens when it fails, and how it sounds when healthy and when broken.</p>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-group"><span>The principle</span><a href="#four-strokes">The 4 strokes</a><a href="#words">Words to know</a></div>
+    <div class="toc-group"><span>Bottom end</span><a href="#block">Block</a><a href="#piston">Piston</a><a href="#rings">Rings</a><a href="#connecting-rod">Connecting rod</a><a href="#crankshaft">Crankshaft</a><a href="#flywheel">Flywheel</a><a href="#oil-pan">Oil pan</a></div>
+    <div class="toc-group"><span>Top end</span><a href="#cylinder-head">Cylinder head</a><a href="#head-gasket">Head gasket</a><a href="#valves">Valves</a><a href="#camshaft">Camshaft</a><a href="#timing">Timing belt</a><a href="#valve-cover">Valve cover</a></div>
+    <div class="toc-group"><span>Ignition</span><a href="#spark-plug">Spark plug</a><a href="#coil">Ignition coil</a><a href="#injector">Injector</a></div>
+    <div class="toc-group"><span>Breathing</span><a href="#intake">Intake</a><a href="#manifold">Manifold</a><a href="#turbo">Turbo</a><a href="#intercooler">Intercooler</a><a href="#exhaust">Exhaust</a></div>
+  </nav>
+</section>
+<div class="ruler"></div>
+
+<!-- ============ THE PRINCIPLE ============ -->
+<section class="section" id="four-strokes">
+  <div class="eyebrow">The principle in 30 seconds</div>
+  <h2 style="margin:10px 0 14px">Suck, squeeze, bang, blow</h2>
+  <p style="max-width:62ch;font-size:18px">A car engine is a series of small, contained explosions. Each one pushes a piston down, and that movement ends up turning the wheels. Every cylinder repeats the same 4-step cycle over and over: the "four strokes".</p>
+  <div class="strokes">
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M44 34 L58 20 M116 34 L102 20" stroke="#111316" stroke-width="3"/>
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 54 M48 54 L68 54" stroke="#111316" stroke-width="3"/>
+        <path d="M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <g fill="#111316"><circle cx="66" cy="72" r="2.5"/><circle cx="80" cy="88" r="2.5"/><circle cx="62" cy="100" r="2.5"/><circle cx="92" cy="80" r="2.5"/><circle cx="78" cy="110" r="2.5"/></g>
+        <path d="M30 24 L46 38" stroke="#111316" stroke-width="3"/>
+        <rect x="42" y="128" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 158 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 110 L140 150 M132 140 L140 152 L148 140" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>1 · Intake</b>The piston goes down and draws in air mixed with fuel, through an open valve.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <rect x="42" y="66" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <g fill="#111316"><circle cx="56" cy="56" r="2.5"/><circle cx="70" cy="58" r="2.5"/><circle cx="84" cy="55" r="2.5"/><circle cx="98" cy="58" r="2.5"/><circle cx="108" cy="54" r="2.5"/></g>
+        <path d="M80 96 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 150 L140 110 M132 120 L140 108 L148 120" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>2 · Compression</b>The valves close. The piston comes back up and squeezes the mixture into a tiny space.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 46 M92 46 L112 46" stroke="#111316" stroke-width="3"/>
+        <path d="M80 26 L80 44" stroke="#111316" stroke-width="5"/>
+        <path d="M80 50 L90 60 L104 56 L96 72 L110 82 L92 84 L88 100 L78 86 L62 96 L66 80 L50 74 L66 64 L60 52 Z" fill="#ffc400" stroke="#111316" stroke-width="2.5"/>
+        <rect x="42" y="118" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 148 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 110 L140 150 M132 140 L140 152 L148 140" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>3 · Power</b>The spark plug fires. The mixture explodes and drives the piston down hard. This is the only stroke that produces force.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M102 40 L116 26" stroke="#111316" stroke-width="3"/>
+        <rect x="40" y="40" width="80" height="140" fill="#e4e6e9" stroke="#111316" stroke-width="3"/>
+        <path d="M58 40 L58 46 M48 46 L68 46 M102 40 L102 54 M92 54 L112 54" stroke="#111316" stroke-width="3"/>
+        <g fill="#7a8089"><circle cx="70" cy="62" r="5"/><circle cx="90" cy="70" r="4"/><circle cx="118" cy="22" r="5"/><circle cx="130" cy="14" r="4"/></g>
+        <rect x="42" y="72" width="76" height="30" fill="#a4aab2" stroke="#111316" stroke-width="3"/>
+        <path d="M80 102 L80 196" stroke="#111316" stroke-width="5"/>
+        <path d="M140 150 L140 110 M132 120 L140 108 L148 120" fill="none" stroke="#111316" stroke-width="3"/>
+      </svg>
+      <figcaption><b>4 · Exhaust</b>Another valve opens. The piston comes back up and pushes the burnt gases out to the exhaust.</figcaption>
+    </figure>
+  </div>
+  <p class="note">These 4 strokes take <b>two turns of the engine</b>. At 3,000 rpm, each cylinder fires 25 times a second. With 6 cylinders, that's 150 explosions a second: the fast "hum" you hear.</p>
+</section>
+
+<section class="section" id="words" style="padding-top:0">
+  <div class="eyebrow">Vocabulary</div>
+  <h2 style="margin:10px 0 24px">The words you hear everywhere</h2>
+  <dl class="words">
+    <div><dt>Displacement</dt><dd>The total volume of air all the cylinders can draw in. "3.0 L" means 3 liters. The bigger it is, the more fuel the engine can burn each turn.</dd></div>
+    <div><dt>rpm</dt><dd>Revolutions per minute: how fast the engine is turning. Around 800 at idle. 7,000 or more flat out on a sports car.</dd></div>
+    <div><dt>Firing order</dt><dd>The order in which the cylinders fire, for example 1-5-3-6-2-4. It balances the engine and sets its rhythm, and so its sound.</dd></div>
+    <div><dt>Power (hp)</dt><dd>The ability to go fast. Horsepower tells you how quickly, and up to what speed, the engine can push the car.</dd></div>
+    <div><dt>Torque (N·m)</dt><dd>The twisting force, the one that pins you to your seat as soon as you accelerate. Lots of torque means an engine that pulls without needing high revs.</dd></div>
+    <div><dt>Rev limiter</dt><dd>The electronic speed limit. When the engine hits it, it cuts the ignition for a split second to avoid breaking: that's the "brrap-brrap" you hear.</dd></div>
+  </dl>
+</section>
+
+<!-- ============ BOTTOM END ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Family 1</span><h2>The bottom end</h2><p>The parts that turn explosions into rotation.</p></div>
+
+  <article class="entry" id="block">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="30" width="92" height="66" fill="#a4aab2" stroke="#111316" stroke-width="3"/><g fill="#e4e6e9" stroke="#111316" stroke-width="3"><ellipse cx="32" cy="46" rx="11" ry="8"/><ellipse cx="52" cy="46" rx="11" ry="8"/><ellipse cx="72" cy="46" rx="11" ry="8"/><ellipse cx="92" cy="46" rx="11" ry="8"/></g></svg>
+    <div>
+      <h3>Engine block and cylinders</h3>
+      <p class="one">The big piece of metal that forms the body of the engine. It is bored with tubes, the <b>cylinders</b>, in which the pistons move up and down.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The skeleton of the engine: everything else bolts onto it.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It holds everything together and takes the force of every combustion. It also carries the passages for oil and coolant.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A crack, often after freezing without antifreeze or a serious overheat, leaks oil or coolant. The engine overheats, loses its fluids and ends up seizing.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>No engine at all: it is the part everything else is built on.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A block makes no sound of its own. Its failure shows (leaks, overheating) more than it can be heard.</dd></div>
+      </dl>
+      
+    </div>
+  </article>
+
+  <article class="entry" id="piston">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 26 H90 V86 H30 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M30 36 H90 M30 44 H90 M30 52 H90" stroke="#111316" stroke-width="2.5"/><circle cx="60" cy="70" r="8" fill="#e4e6e9" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Piston</h3>
+      <p class="one">A metal "plug" that slides inside the cylinder. The combustion pushes it down hard.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The plunger of a syringe: it slides in a perfectly fitted tube.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It takes the push of the combustion. Without it, the energy of the burning fuel would go nowhere.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Cracked or holed, often after overheating, it lets pressure escape: the engine loses power, smokes and can break.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The cylinder would stay open: nothing could be compressed, and that cylinder would produce nothing.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>When worn, it slaps against the cylinder wall, mostly when cold: a sharp tapping that fades as the engine warms up.</dd></div>
+      </dl>
+      <div class="listen" data-part="piston"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="rings">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#111316" stroke-width="5"><ellipse cx="60" cy="40" rx="38" ry="12"/><ellipse cx="60" cy="60" rx="38" ry="12"/></g><ellipse cx="60" cy="80" rx="38" ry="12" fill="none" stroke="#ffc400" stroke-width="7"/><ellipse cx="60" cy="80" rx="38" ry="12" fill="none" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Piston rings</h3>
+      <p class="one">Thin rings fitted around the piston that seal it inside its cylinder.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The little rubber seal at the end of a syringe plunger, the one that stops anything leaking past.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Without a seal, compression leaks and the combustion loses its force. They also scrape oil off the walls so it doesn't burn.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>The cylinder compresses poorly: rough idle, loss of power, oil consumption and blue smoke from the exhaust.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Almost no compression in that cylinder, and oil burning all the time.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A cylinder with poor compression gives a "limping" idle: one combustion weaker than the others every cycle.</dd></div>
+      </dl>
+      <div class="listen" data-part="rings"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="connecting-rod">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M52 30 L44 84 M68 30 L76 84" stroke="#111316" stroke-width="3"/><circle cx="60" cy="26" r="11" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="26" r="4" fill="#e4e6e9" stroke="#111316" stroke-width="2"/><circle cx="60" cy="90" r="20" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="90" r="10" fill="#ffc400" stroke="#111316" stroke-width="2.5"/></svg>
+    <div>
+      <h3>Connecting rod</h3>
+      <p class="one">The rod that links the piston to the crankshaft. It turns the piston's up-and-down motion into rotation.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>Your leg on a bicycle: the thigh goes up and down, and the foot turns the pedal.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It is the only link between the piston and the crankshaft: all the force of the combustion goes through it.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Starved of oil, its bearing wears, it gets loose and knocks: the famous "rod knock". If it breaks, it can punch through the block and destroy the engine.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The piston would move up and down without driving anything: no rotation, and the car would not move.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>The well-known dull, regular knocking that speeds up with the revs.</dd></div>
+      </dl>
+      <div class="listen" data-part="connecting-rod"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="crankshaft">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M6 60 H22 V36 H38 V60 H50 V84 H66 V60 H78 V36 H94 V60 H114" fill="none" stroke="#111316" stroke-width="7" stroke-linejoin="round"/><path d="M6 60 H22 V36 H38 V60 H50 V84 H66 V60 H78 V36 H94 V60 H114" fill="none" stroke="#c6cbd1" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div>
+      <h3>Crankshaft</h3>
+      <p class="one">The bent shaft at the bottom of the engine. The connecting rods turn it, and that rotation goes to the gearbox, then to the wheels.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A bicycle crank, with one "elbow" for each cylinder.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It adds up the pushes of all the pistons and turns them into a single rotation, the only thing the gearbox can use.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Worn main bearings or a scored crankshaft give deep knocking and falling oil pressure, until the engine fails.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The pistons would have nothing to turn: no useful motion at all.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>Worn main bearings make a deep rumble, a heavier knock than a rod knock, mostly under acceleration.</dd></div>
+      </dl>
+      <div class="listen" data-part="crankshaft"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="flywheel">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#a4aab2" stroke="#111316" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="none" stroke="#111316" stroke-width="6" stroke-dasharray="3 4"/><circle cx="60" cy="60" r="12" fill="#e4e6e9" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Flywheel</h3>
+      <p class="one">A heavy disc bolted to the end of the crankshaft. The clutch presses against it.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A heavy spinning top: once it's going, it keeps turning steadily.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Between two combustions the engine would slow down sharply: the flywheel keeps the momentum and smooths the rotation. It also carries the ring gear the starter motor engages.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A worn "dual-mass" flywheel rattles at idle and sends vibration through the whole car.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The engine would run in jerks and stall easily. It could not be started, and the clutch would have nothing to grip.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>When worn, it makes a metallic rattle at idle that disappears when you accelerate.</dd></div>
+      </dl>
+      <div class="listen" data-part="flywheel"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="oil-pan">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 40 H110 L96 88 H24 Z" fill="#7a8089" stroke="#111316" stroke-width="3"/><path d="M26 70 Q60 62 94 70 L90 84 H30 Z" fill="#ffc400" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Oil pan</h3>
+      <p class="one">The tray under the engine that holds the oil. A pump draws oil from it and sends it wherever parts rub together.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>Without oil, it's like rubbing two files against each other at full speed.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Oil keeps metal parts from touching each other directly and carries away some of the heat. The oil pan is its reservoir.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>If it is holed, or the drain plug is loose, it empties: oil pressure drops, the warning light comes on, and a few minutes are enough to wreck the engine.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>No oil at all: parts rub, overheat and weld themselves together. The engine seizes very quickly.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>When oil runs short, the valves start to clatter, then the bottom of the engine starts to knock.</dd></div>
+      </dl>
+      <div class="listen" data-part="oil-pan"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ TOP END ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Family 2</span><h2>The top end</h2><p>The parts that open and close the engine at the right moment.</p></div>
+
+  <article class="entry" id="cylinder-head">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="38" width="100" height="40" fill="#f1f3f5" stroke="#111316" stroke-width="3"/><g fill="#111316"><circle cx="28" cy="58" r="4"/><circle cx="48" cy="58" r="4"/><circle cx="72" cy="58" r="4"/><circle cx="92" cy="58" r="4"/></g><path d="M10 78 H110" stroke="#ffc400" stroke-width="5"/></svg>
+    <div>
+      <h3>Cylinder head</h3>
+      <p class="one">The "lid" bolted onto the block that closes the top of the cylinders. It carries the valves, the camshafts and the spark plugs.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The lid of a pressure cooker: it closes the chamber where everything happens.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It seals the combustion chamber so the explosion pushes the piston instead of escaping, and it carries everything that lets the engine breathe.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Warped or cracked after overheating, it no longer clamps the gasket properly: leaks, loss of compression, more overheating.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The cylinders would be open at the top: no compression, and the engine would not start.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A crack causes misfires: a combustion goes missing now and then and the engine runs unevenly.</dd></div>
+      </dl>
+      <div class="listen" data-part="cylinder-head"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="head-gasket">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="40" width="104" height="40" fill="#ffc400" stroke="#111316" stroke-width="3"/><g fill="#e4e6e9" stroke="#111316" stroke-width="2.5"><circle cx="28" cy="60" r="11"/><circle cx="52" cy="60" r="11"/><circle cx="76" cy="60" r="11"/><circle cx="100" cy="60" r="7"/></g><g fill="#111316"><circle cx="16" cy="48" r="2"/><circle cx="16" cy="72" r="2"/><circle cx="64" cy="48" r="2"/><circle cx="64" cy="72" r="2"/></g></svg>
+    <div>
+      <h3>Head gasket</h3>
+      <p class="one">A thin plate between the block and the cylinder head that keeps the gases, oil and coolant apart.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The rubber seal of a jam jar: thin, invisible, but without it everything leaks.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>The block and the head are two rigid pieces of metal: without a gasket there would always be a small gap for everything to escape through.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>The engine overheats, white smoke comes out of the exhaust, and a "mayonnaise" sludge appears under the oil cap. The repair is expensive, because the head has to come off.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Gases, oil and coolant would leak from one circuit into another: no compression, and an engine that floods.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A blown head gasket gives misfires on one cylinder, sometimes with a hiss or a gurgle.</dd></div>
+      </dl>
+      <div class="listen" data-part="head-gasket"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="valves">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12 L60 80" stroke="#111316" stroke-width="7"/><path d="M60 12 L60 80" stroke="#c6cbd1" stroke-width="3"/><path d="M28 98 Q60 74 92 98 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M48 34 H72" stroke="#ffc400" stroke-width="6"/></svg>
+    <div>
+      <h3>Valves</h3>
+      <p class="one">Small mushroom-shaped doors. The <b>intake</b> valves let air in, the <b>exhaust</b> valves let the burnt gases out.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The entrance and exit doors of a room: each one opens in turn, never at the wrong moment.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>The cylinder must open to let air in, close to compress it, then open again to clear it out. Without doors, there is no cycle.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A burnt or bent valve no longer seals: the cylinder loses compression, causing misfires and loss of power. If it hits the piston, the engine can break.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The cylinder would be an open hole: no suction, no compression. The engine would not run.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>With too much clearance, they make a fast, metallic tick-tick-tick at the top of the engine that follows the revs.</dd></div>
+      </dl>
+      <div class="listen" data-part="valves"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="camshaft">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 60 H116" stroke="#111316" stroke-width="7"/><g fill="#c6cbd1" stroke="#111316" stroke-width="3"><path d="M22 48 Q30 30 38 48 Q38 72 30 72 Q22 72 22 48 Z"/><path d="M52 48 Q60 30 68 48 Q68 72 60 72 Q52 72 52 48 Z"/><path d="M82 48 Q90 30 98 48 Q98 72 90 72 Q82 72 82 48 Z"/></g></svg>
+    <div>
+      <h3>Camshaft</h3>
+      <p class="one">A shaft with bumps, the <b>cams</b>. As it turns, each bump presses a valve open at the right moment.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The drum of a music box: its pins pluck each note at exactly the right moment.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>The cams decide when and for how long the valves open: the whole breathing of the engine depends on them.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A worn cam opens its valve poorly: that cylinder breathes less, giving misfires and a loss of power, often with a clatter.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The valves would stay shut: the engine could neither breathe in nor breathe out, and it would not start.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A worn cam adds a clatter at the top of the engine and an uneven rhythm.</dd></div>
+      </dl>
+      <div class="listen" data-part="camshaft"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="timing">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="36" cy="30" r="16" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="84" cy="30" r="16" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><circle cx="60" cy="94" r="10" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M20 30 L50 94 M100 30 L70 94 M36 14 H84" fill="none" stroke="#111316" stroke-width="5"/><path d="M20 30 L50 94 M100 30 L70 94 M36 14 H84" fill="none" stroke="#ffc400" stroke-width="2"/></svg>
+    <div>
+      <h3>Timing belt or chain</h3>
+      <p class="one">The belt, or chain, that links the crankshaft to the camshafts.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The conductor of the engine's orchestra: everyone has to play in time.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>The valves must open at exactly the right moment relative to the pistons. The timing gear keeps everything in sync.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Worn or slack, it squeals or jumps a tooth, and the engine runs badly. If it snaps, the engine stops dead, and on many engines the pistons hit the valves: that's why it is replaced at the mileage the maker specifies.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The camshafts would not turn: the valves would not move, and the engine could not start.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A tired belt squeals or chirps, mostly at start-up and under acceleration. A slack chain makes a rattling sound.</dd></div>
+      </dl>
+      <div class="listen" data-part="timing"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="valve-cover">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 74 L18 46 H102 L110 74 Z" fill="#ffc400" stroke="#111316" stroke-width="3"/><path d="M10 74 H110" stroke="#111316" stroke-width="3"/><rect x="52" y="34" width="16" height="12" fill="#2b2e33" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Valve cover</h3>
+      <p class="one">The cover on top of the cylinder head. It's the part you see when you open the hood.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The case back of a watch: it hides a fine mechanism and protects it.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Oil sprays around the camshafts all the time: the cover keeps it inside and keeps dust out of the mechanism.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A leaking gasket drips oil onto the hot engine: a smell of burning oil, sometimes smoke under the hood.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Oil would be thrown all over the engine bay, and the level would drop until the engine failed.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>It makes no sound of its own. A leak can be smelled (burning oil) and seen (oil stains).</dd></div>
+      </dl>
+      
+    </div>
+  </article>
+</section>
+
+<!-- ============ IGNITION & FUEL ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Family 3</span><h2>Ignition</h2><p>The parts that bring the fuel and the spark.</p></div>
+
+  <article class="entry" id="spark-plug">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="52" y="6" width="16" height="30" fill="#f1f3f5" stroke="#111316" stroke-width="3"/><path d="M44 36 H76 V52 H44 Z" fill="#7a8089" stroke="#111316" stroke-width="3"/><path d="M50 52 H70 V84 H50 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M50 60 H70 M50 68 H70 M50 76 H70" stroke="#111316" stroke-width="2"/><path d="M60 84 V96 M54 102 L60 96 L66 104 L58 110" fill="none" stroke="#111316" stroke-width="3"/><path d="M70 104 L80 100 L76 110 Z" fill="#ffc400" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Spark plug</h3>
+      <p class="one">It makes the spark that ignites the mix of air and fuel in the cylinder.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The flint of a lighter, sparking dozens of times a second.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>In a gasoline engine, the mixture does not ignite by itself: it needs a spark for every combustion, at the right moment. (Diesels have none: their air is squeezed so hard that it ignites the fuel on its own.)</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Worn or fouled, it misfires: the engine shakes, loses power and burns more fuel.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>No spark: that cylinder no longer fires, and the engine runs one cylinder short.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A misfire is a "hole" in the engine's rhythm: a missing beat, very clear at idle.</dd></div>
+      </dl>
+      <div class="listen" data-part="spark-plug"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="coil">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="14" width="52" height="34" fill="#2b2e33" stroke="#111316" stroke-width="3"/><rect x="50" y="48" width="20" height="48" fill="#474b51" stroke="#111316" stroke-width="3"/><path d="M28 66 L40 58 L36 70 L48 64" fill="none" stroke="#ffc400" stroke-width="4"/><path d="M92 66 L80 58 L84 70 L72 64" fill="none" stroke="#ffc400" stroke-width="4"/></svg>
+    <div>
+      <h3>Ignition coil</h3>
+      <p class="one">It turns the battery's 12 volts into tens of thousands of volts for the spark plug.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A bow drawn back slowly and released all at once: all the energy goes in a flash.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>12 volts is far too little to make a spark jump inside a cylinder under pressure.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A weak coil misfires mostly under acceleration, when the most voltage is needed. The check-engine light often comes on.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Its spark plug gets no current: that cylinder is dead.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>Misfires that appear when you accelerate: the engine stumbles and lacks punch.</dd></div>
+      </dl>
+      <div class="listen" data-part="coil"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="injector">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="48" y="8" width="24" height="40" fill="#474b51" stroke="#111316" stroke-width="3"/><path d="M52 48 H68 L64 74 H56 Z" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><g fill="#ffc400" stroke="#111316" stroke-width="1.5"><circle cx="60" cy="84" r="3"/><circle cx="52" cy="92" r="3"/><circle cx="68" cy="92" r="3"/><circle cx="46" cy="102" r="3"/><circle cx="60" cy="100" r="3"/><circle cx="74" cy="102" r="3"/><circle cx="40" cy="112" r="2.5"/><circle cx="80" cy="112" r="2.5"/></g></svg>
+    <div>
+      <h3>Fuel injector</h3>
+      <p class="one">A small electronically controlled nozzle that sprays fuel into a very fine mist.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A perfume atomizer: a fine mist burns far better than a big drop.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Air alone doesn't burn: every cycle needs the right dose of fuel, finely sprayed.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Clogged, it sprays poorly: unstable idle, misfires, higher fuel consumption. If it leaks, it can flood the cylinder.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>That cylinder gets no fuel: no more combustion on that side.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>An unstable idle, with one cylinder weaker than the others and the odd misfire.</dd></div>
+      </dl>
+      <div class="listen" data-part="injector"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ BREATHING ============ -->
+<section class="section family" style="padding-top:0">
+  <div class="family-head"><span class="eyebrow">Family 4</span><h2>Breathing</h2><p>The path of the air, from the intake to the tip of the exhaust.</p></div>
+
+  <article class="entry" id="intake">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 44 H112 M8 76 H112" stroke="#111316" stroke-width="3"/><rect x="8" y="44" width="104" height="32" fill="#f1f3f5"/><path d="M8 44 H112 M8 76 H112" stroke="#111316" stroke-width="3"/><ellipse cx="66" cy="60" rx="5" ry="15" fill="#ffc400" stroke="#111316" stroke-width="3" transform="rotate(35 66 60)"/><path d="M16 60 H40 M32 54 L40 60 L32 66" fill="none" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Intake and throttle</h3>
+      <p class="one">The duct the engine breathes its air through. The <b>throttle</b> is a flap that opens when you press the gas pedal.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>Breathing through your mouth: the wider you open it, the more air goes in, and the more effort you can give.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Burning fuel takes oxygen. By metering the air, the throttle lets the gas pedal control the power.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A split hose creates a "vacuum leak": unmeasured air gets in, the idle becomes unstable and the engine whistles.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Without a duct and filter, the engine would swallow dust and dirt. Without a throttle, its power could not be controlled.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A vacuum leak makes a sharp, steady whistle, mostly at idle.</dd></div>
+      </dl>
+      <div class="listen" data-part="intake"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="manifold">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#111316" stroke-width="9" stroke-linecap="round"><path d="M18 14 Q18 70 60 96"/><path d="M46 14 Q46 70 60 96"/><path d="M74 14 Q74 70 60 96"/><path d="M102 14 Q102 70 60 96"/></g><g fill="none" stroke="#7a8089" stroke-width="5" stroke-linecap="round"><path d="M18 14 Q18 70 60 96"/><path d="M46 14 Q46 70 60 96"/><path d="M74 14 Q74 70 60 96"/><path d="M102 14 Q102 70 60 96"/></g><path d="M60 96 V114" stroke="#111316" stroke-width="11"/></svg>
+    <div>
+      <h3>Exhaust manifold</h3>
+      <p class="one">The pipes that collect the burnt gases from each cylinder and merge them into a single duct.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>Several streams joining into one river.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>It clears the gases from each cylinder without holding the engine back. On a turbo engine, it also feeds the gases to the turbine. Its shape changes the engine's sound a lot.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Cracked by heat, it leaks: ticking when cold, a smell of exhaust fumes, and less pressure for the turbo.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The gases would come out straight under the hood: deafening noise, heat and toxic fumes.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A leak makes a sharp tick in time with the combustion, louder when cold.</dd></div>
+      </dl>
+      <div class="listen" data-part="manifold"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="turbo">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 22 A38 38 0 1 1 22 60 L40 60 A20 20 0 1 0 60 40 Z" fill="#a4aab2" stroke="#111316" stroke-width="3"/><circle cx="60" cy="60" r="14" fill="#ffc400" stroke="#111316" stroke-width="3"/><g stroke="#111316" stroke-width="2.5"><path d="M60 46 V74 M46 60 H74 M50 50 L70 70 M70 50 L50 70"/></g><path d="M22 60 V100 H40 V60" fill="#a4aab2" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Turbo</h3>
+      <p class="one">A turbine spun very fast by the exhaust gases. It drives a fan that blows more air into the engine.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A windmill blown by the exhaust pipe, turning a fan aimed at the engine's air intake.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>More air means more fuel can be burned: more power from the same displacement. The "pssh" when you lift off is the blow-off valve releasing the extra air.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Worn bearings: it howls like a siren, smokes because it burns oil, and stops giving boost. If it comes apart, pieces can get into the engine.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The engine still runs, but like an engine without a turbo: much less power.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A tired turbo howls, a high siren that rises with boost, and the engine runs out of breath.</dd></div>
+      </dl>
+      <div class="listen" data-part="turbo"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="intercooler">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="26" width="92" height="68" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><g stroke="#111316" stroke-width="2"><path d="M14 36 H106 M14 46 H106 M14 56 H106 M14 66 H106 M14 76 H106 M14 86 H106"/></g><rect x="4" y="40" width="10" height="40" fill="#7a8089" stroke="#111316" stroke-width="3"/><rect x="106" y="40" width="10" height="40" fill="#7a8089" stroke="#111316" stroke-width="3"/></svg>
+    <div>
+      <h3>Intercooler</h3>
+      <p class="one">A radiator between the turbo and the engine that cools the air the turbo has just compressed.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A glass of cold water after exercise: cold air is denser, so it holds more oxygen.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>Compressing air heats it up. Hot air holds less oxygen and encourages knock, which damages pistons.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>Holed, or with a hose blown off, it lets the turbo's pressure escape: a big loss of power and a whoosh.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The engine runs, but with hotter air: less power and more risk of knock.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A boost leak makes a sharp whoosh under acceleration, and the turbo's push disappears.</dd></div>
+      </dl>
+      <div class="listen" data-part="intercooler"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="exhaust">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 66 H30" stroke="#111316" stroke-width="9"/><path d="M4 66 H30" stroke="#7a8089" stroke-width="5"/><rect x="30" y="46" width="56" height="40" rx="0" fill="#a4aab2" stroke="#111316" stroke-width="3"/><path d="M44 46 V86 M58 46 V86 M72 46 V86" stroke="#111316" stroke-width="2" stroke-dasharray="4 4"/><path d="M86 66 H112" stroke="#111316" stroke-width="9"/><path d="M86 66 H112" stroke="#7a8089" stroke-width="5"/><ellipse cx="112" cy="66" rx="3" ry="7" fill="#2b2e33" stroke="#111316" stroke-width="2"/></svg>
+    <div>
+      <h3>Exhaust system and muffler</h3>
+      <p class="one">The pipes that carry the gases to the back of the car. On the way, the <b>catalytic converter</b> cleans them and the <b>muffler</b> cuts the noise.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>The muffler is a box with baffles: the sound bounces around and loses its strength, like in a room lined with foam.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>The burnt gases are hot and toxic: they must be taken away from the cabin, cleaned up, and brought down to a legal noise level.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>A holed exhaust sounds like a tractor, can let fumes into the cabin, and will fail a safety inspection.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>Deafening noise, toxic fumes under the car and maximum pollution. Not legal on the road.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>A hole in the system makes a louder, rougher, spitting sound.</dd></div>
+      </dl>
+      <div class="listen" data-part="exhaust"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+</section>
+
+<section class="band">
+  <div>
+    <div class="eyebrow">See it in action</div>
+    <h2 style="margin:12px 0 18px">See all these parts in a real engine.</h2>
+    <p style="max-width:44ch">Open the 2JZ-GTE, explode it piece by piece, and hear what each part adds to the sound.</p>
+    <a class="btn" href="2jz-gte.html" style="margin-top:12px">Open the 2JZ-GTE</a>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a dev-dynamics project</span>
+  <span>Mockup v0.1</span>
+</footer>
+<script src="../assets/engine-audio.js"></script>
+<script>
+  // Each part: how the engine sounds healthy, then with this part failing.
+  // rpm = steady speed; rev = blip the throttle; valves = include the valvetrain source.
+  const SOUNDS = {
+    "piston":        { rpm: 1000, valves: true, fault: { knock: 0.22, tick: 2 } },
+    "rings":      { rpm: 900, fault: { weak: { k: 2, f: 0.3 } } },
+    "connecting-rod":        { rpm: 1800, rev: true, fault: { knock: 0.75 } },
+    "crankshaft":   { rpm: 1500, rev: true, fault: { knock: 0.5, rattle: 0.15 } },
+    "flywheel":        { rpm: 850, fault: { rattle: 0.6 } },
+    "oil-pan":        { rpm: 1300, valves: true, fault: { tick: 4, knock: 0.3 } },
+    "cylinder-head":       { rpm: 1000, fault: { miss: { k: 3, p: 0.4 } } },
+    "head-gasket": { rpm: 900, fault: { miss: { k: 1, p: 0.55 }, hiss: 0.25 } },
+    "valves":      { rpm: 1500, valves: true, fault: { tick: 5 } },
+    "camshaft": { rpm: 1200, valves: true, fault: { tick: 3, miss: { k: 4, p: 0.3 } } },
+    "timing":  { rpm: 1400, rev: true, fault: { squeal: 1 } },
+    "spark-plug":        { rpm: 850, fault: { miss: { k: 2, p: 0.85 } } },
+    "coil":        { rpm: 1200, rev: true, fault: { miss: { k: 5, p: 0.9 } } },
+    "injector":     { rpm: 900, fault: { weak: { k: 0, f: 0.45 }, miss: { k: 0, p: 0.25 } } },
+    "intake":     { rpm: 950, fault: { hiss: 0.9 } },
+    "manifold":    { rpm: 1000, fault: { exhaustLeak: 0.8 } },
+    "turbo":         { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
+    "intercooler":   { rpm: 2000, rev: true, fault: { hiss: 1.2, noBoost: true } },
+    "exhaust":   { rpm: 1100, rev: true, fault: { exhaustLeak: 1 }, faultExhaust: "droit" },
+  };
+  const engine = new FiringOrderAudio.EngineAudio();
+  let current = null, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const reset = () => document.querySelectorAll(".play").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = b.textContent.replace("■", "▶"); });
+  const stop = () => { clear(); engine.gas = false; engine.stop(); current = null; reset(); };
+
+  document.querySelectorAll(".listen .play").forEach(btn => btn.onclick = async () => {
+    const id = btn.closest(".listen").dataset.part, mode = btn.dataset.mode, key = id + mode;
+    if (current === key) { stop(); return; }
+    clear(); reset(); current = key;
+    btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
+    const S = SOUNDS[id], broken = mode === "panne";
+    engine.setCylinders(6); engine.setTurbo("biseq");
+    engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
+    engine.setEnabled("distribution", !!S.valves);
+    engine.setFaults(broken ? S.fault : {});
+    engine.target = S.rpm;
+    if (!engine.running) { engine.rpm = S.rpm * 0.6; await engine.start(); }
+    if (S.rev) {
+      timers.push(setTimeout(() => { engine.gas = true; }, 1500));
+      timers.push(setTimeout(() => { engine.gas = false; }, 2700));
+    }
+    timers.push(setTimeout(stop, 6500));
+  });
+</script>
+</body>
+</html>

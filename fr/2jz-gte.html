@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" hreflang="fr" href="../fr/2jz-gte.html">
+<link rel="alternate" hreflang="en" href="../en/2jz-gte.html">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
@@ -19,7 +21,7 @@
     <a href="pieces.html">Les pièces</a>
     <a href="#son">Le son</a>
   </nav>
-  <div class="lang"><a href="2jz-gte.html" aria-current="true">FR</a><a href="#">EN</a></div>
+  <div class="lang"><a href="2jz-gte.html" aria-current="true" hreflang="fr">FR</a><a href="../en/2jz-gte.html" hreflang="en">EN</a></div>
 </header>
 
 <div class="crumbs"><a href="index.html">Moteurs</a> / Toyota / 2JZ-GTE</div>
@@ -115,8 +117,8 @@
   <span>Maquette v0.1 · chiffres à vérifier</span>
 </footer>
 
-<script src="assets/iso.js"></script>
-<script src="assets/engine-audio.js"></script>
+<script src="../assets/iso.js"></script>
+<script src="../assets/engine-audio.js"></script>
 <script>
   // ---- Drawing: redrawn whenever the configuration changes ----
   const MATS = { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier" };
@@ -129,7 +131,7 @@
     view = FiringOrderIso.renderEngine(host, { scale: 7, exploded: true, cfg, label: "Moteur en vue éclatée" });
     view.svg.style.height = "100%";
     view.setMode(exploded);
-    const names = FiringOrderIso.partNames(cfg), list = document.getElementById("parts");
+    const names = FiringOrderIso.partNames(cfg, "fr"), list = document.getElementById("parts");
     list.innerHTML = Object.keys(names).map(id =>
       `<li data-id="${id}"><span class="num">${id}</span><a href="pieces.html#${GLOSS[id]}">${names[id]}</a><span class="mat">${MATS[id]}</span></li>`).join("");
     list.querySelectorAll("li").forEach(li => {
@@ -222,7 +224,7 @@
   const labRead = document.getElementById("lab-read");
   const names = { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" };
   const updateLab = () => {
-    const L = FiringOrderAudio.layout(engine.cyl);
+    const L = FiringOrderAudio.layout(engine.cyl, "fr");
     labRead.textContent = `Configuration : ${L.label} · ordre d'allumage ${L.order} · ${names[engine.turboMode]} · ${names[engine.exhaustMode]}`;
   };
   document.querySelectorAll(".seg[data-mod]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {

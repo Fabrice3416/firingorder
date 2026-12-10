@@ -120,8 +120,20 @@
   }
 
   // Names of each numbered part for a configuration (used by the page's legend).
-  function partNames(cfg) {
+  function partNames(cfg, lang) {
     const n = cfg.cyl || 6, nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    if (lang === "en") return {
+      1: n === 8 ? "Valve covers ×2" : "Valve cover",
+      2: `Ignition coils ×${n}`,
+      3: n === 8 ? "Cylinder heads ×2 and intake" : `Cylinder head, ${n * 4} valves`,
+      4: `Pistons and connecting rods ×${n}`,
+      5: n === 8 ? "V engine block" : "Engine block",
+      6: `Crankshaft, ${n === 8 ? 5 : n + 1} main bearings`,
+      7: "Oil pan",
+      8: nT === 2 ? "Manifold and 2 turbos" : nT === 1 ? "Manifold and 1 turbo" : "Exhaust manifold",
+      9: "Timing belt",
+      10: cfg.exhaust === "droit" ? "Straight-pipe exhaust" : cfg.exhaust === "sport" ? "Sport exhaust" : "Exhaust and muffler",
+    };
     return {
       1: n === 8 ? "Couvre-culasses ×2" : "Couvre-culasse",
       2: `Bobines d'allumage ×${n}`,

@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" hreflang="fr" href="../fr/pieces.html">
+<link rel="alternate" hreflang="en" href="../en/parts.html">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 
@@ -19,7 +21,7 @@
     <a href="pieces.html" aria-current="page">Les pièces</a>
     <a href="index.html#son">Le son</a>
   </nav>
-  <div class="lang"><a href="pieces.html" aria-current="true">FR</a><a href="#">EN</a></div>
+  <div class="lang"><a href="pieces.html" aria-current="true" hreflang="fr">FR</a><a href="../en/parts.html" hreflang="en">EN</a></div>
 </header>
 
 <section class="hero" style="grid-template-columns:1.3fr 1fr">
@@ -479,7 +481,7 @@
   <span>Firing Order — un projet dev-dynamics</span>
   <span>Maquette v0.1</span>
 </footer>
-<script src="assets/engine-audio.js"></script>
+<script src="../assets/engine-audio.js"></script>
 <script>
   // Each part: how the engine sounds healthy, then with this part failing.
   // rpm = steady speed; rev = blip the throttle; valves = include the valvetrain source.

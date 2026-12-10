@@ -80,21 +80,22 @@
   // ---- Engine layouts ---------------------------------------------------------------------
   // fires: crank angle (0–720°) of each combustion, in firing order.
   // amp/tau: per-cylinder loudness and pulse length, which gives each layout its character.
-  function layout(cyl) {
+  function layout(cyl, lang) {
+    const en = lang === "en";
     if (cyl === 4) {
-      return { label: "4 en ligne", order: "1-3-4-2",
+      return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
     }
     if (cyl === 8) {
       // Cross-plane V8, 1-8-7-2-6-5-4-3. Odd cylinders on the left bank, even on the right:
       // the banks fire L R L R R L R L, an uneven pattern per pipe that makes the burble.
       const order = [1, 8, 7, 2, 6, 5, 4, 3];
-      return { label: "V8 cross-plane", order: order.join("-"),
+      return { label: en ? "cross-plane V8" : "V8 cross-plane", order: order.join("-"),
         fires: order.map((_, k) => k * 90),
         amp: order.map(c => (c % 2 ? 0.82 : 1.05)),
         tau: order.map(c => (c % 2 ? 1.45 : 1.0)) };
     }
-    return { label: "6 en ligne", order: "1-5-3-6-2-4",
+    return { label: en ? "inline-6" : "6 en ligne", order: "1-5-3-6-2-4",
       fires: [0, 120, 240, 360, 480, 600], amp: [1, 0.97, 1, 0.98, 1, 0.96], tau: [0.85, 0.85, 0.85, 0.85, 0.85, 0.85] };
   }
 
