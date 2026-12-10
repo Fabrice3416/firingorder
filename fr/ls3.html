@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=f3422434">
+<link rel="stylesheet" href="../assets/style.css?v=a43233a4">
 </head>
 <body data-engine="ls3">
 
@@ -71,7 +71,16 @@
       <button type="button" id="b-exploded" aria-pressed="true">Éclaté</button>
       <button type="button" id="b-reset" hidden>Recentrer</button>
     </div>
-    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div id="engine"></div>
+    <div class="stage-lab" role="group" aria-label="Modifier le moteur">
+      <div class="stage-lab-title">Modifier le moteur</div>
+      <div class="lab-groups">
+        <div class="lab-group"><span class="lab-label">Nombre de cylindres</span><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8" aria-pressed="true">8</button></div></div>
+    <div class="lab-group"><span class="lab-label">Suralimentation</span><div class="seg" data-mod="turbo"><button type="button" data-v="aucune" aria-pressed="true">Aucune</button><button type="button" data-v="compresseur">Compresseur</button><button type="button" data-v="biseq">Biturbo</button></div></div>
+    <div class="lab-group"><span class="lab-label">Échappement</span><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
+      </div>
+      <div class="lab-read" id="lab-read">Configuration : V8 cross-plane · ordre d'allumage 1-8-7-2-6-5-4-3 · atmosphérique · échappement d'origine</div>
+    </div>
     <div class="stage-note" id="stage-note">Vue isométrique · GM LS3 d'origine</div>
   </div>
   <aside class="panel">
@@ -145,21 +154,11 @@
     <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Explosions"></button></div><div class="name">Explosions</div><p>Huit combustions tous les deux tours, qui alternent irrégulièrement entre les deux rangées : le fameux grondement « glouglou » du V8.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
     <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Admission"></button></div><div class="name">Admission</div><p>L'air aspiré par le papillon. Il souffle plus fort quand on appuie.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
     <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Distribution"></button></div><div class="name">Distribution</div><p>Un arbre à cames central pousse les 16 soupapes par des tiges et des culbuteurs : un cliquetis plus mécanique.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
-    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Suralimentation</div><p>Aucune d'origine. Choisissez un compresseur (il chante) ou des turbos (ils sifflent) dans le Laboratoire.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Suralimentation</div><p>Aucune d'origine. Choisissez un compresseur (il chante) ou des turbos (ils sifflent) dans « Modifier le moteur », sous la vue 3D.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
     <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Échappement"></button></div><div class="name">Échappement</div><p>Les mêmes explosions, transformées par les tubes et le silencieux.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="eyebrow">Laboratoire</div>
-  <h2 style="margin:10px 0 28px">Modifier le moteur</h2>
-  <div class="mods">
-    <div class="mod"><label>Nombre de cylindres</label><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8" aria-pressed="true">8</button></div></div>
-    <div class="mod"><label>Suralimentation</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune" aria-pressed="true">Aucune</button><button type="button" data-v="compresseur">Compresseur</button><button type="button" data-v="biseq">Biturbo</button></div></div>
-    <div class="mod"><label>Échappement</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
-  </div>
-  <div class="lab-read" id="lab-read">Configuration : V8 cross-plane · ordre d'allumage 1-8-7-2-6-5-4-3 · atmosphérique · échappement d'origine</div>
-</section>
 
 <section class="band cta">
   <div>

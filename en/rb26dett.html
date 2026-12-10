@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=f3422434">
+<link rel="stylesheet" href="../assets/style.css?v=a43233a4">
 </head>
 <body data-engine="rb26">
 
@@ -71,7 +71,16 @@
       <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
       <button type="button" id="b-reset" hidden>Reset view</button>
     </div>
-    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div id="engine"></div>
+    <div class="stage-lab" role="group" aria-label="Modify the engine">
+      <div class="stage-lab-title">Modify the engine</div>
+      <div class="lab-groups">
+        <div class="lab-group"><span class="lab-label">Number of cylinders</span><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6" aria-pressed="true">6</button><button type="button" data-v="8">8</button></div></div>
+    <div class="lab-group"><span class="lab-label">Forced induction</span><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">None</button><button type="button" data-v="simple">Single</button><button type="button" data-v="bi" aria-pressed="true">Twin-turbo</button></div></div>
+    <div class="lab-group"><span class="lab-label">Exhaust</span><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+      </div>
+      <div class="lab-read" id="lab-read">Setup: inline-6 · firing order 1-5-3-6-2-4 · parallel twin-turbo · stock exhaust</div>
+    </div>
     <div class="stage-note" id="stage-note">Isometric view · stock Nissan RB26DETT</div>
   </div>
   <aside class="panel">
@@ -152,16 +161,6 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="eyebrow">Lab</div>
-  <h2 style="margin:10px 0 28px">Modify the engine</h2>
-  <div class="mods">
-    <div class="mod"><label>Number of cylinders</label><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6" aria-pressed="true">6</button><button type="button" data-v="8">8</button></div></div>
-    <div class="mod"><label>Forced induction</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">None</button><button type="button" data-v="simple">Single</button><button type="button" data-v="bi" aria-pressed="true">Twin-turbo</button></div></div>
-    <div class="mod"><label>Exhaust</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
-  </div>
-  <div class="lab-read" id="lab-read">Setup: inline-6 · firing order 1-5-3-6-2-4 · parallel twin-turbo · stock exhaust</div>
-</section>
 
 <section class="band cta">
   <div>

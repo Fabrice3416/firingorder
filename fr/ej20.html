@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=f3422434">
+<link rel="stylesheet" href="../assets/style.css?v=a43233a4">
 </head>
 <body data-engine="ej20">
 
@@ -71,7 +71,16 @@
       <button type="button" id="b-exploded" aria-pressed="true">Éclaté</button>
       <button type="button" id="b-reset" hidden>Recentrer</button>
     </div>
-    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div id="engine"></div>
+    <div class="stage-lab" role="group" aria-label="Modifier le moteur">
+      <div class="stage-lab-title">Modifier le moteur</div>
+      <div class="lab-groups">
+        <div class="lab-group"><span class="lab-label">Collecteur d'échappement</span><div class="seg" data-mod="cyl"><button type="button" data-v="b4" aria-pressed="true">Inégal</button><button type="button" data-v="b4e">Égal</button></div></div>
+    <div class="lab-group"><span class="lab-label">Suralimentation</span><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">Aucune</button><button type="button" data-v="simple" aria-pressed="true">Turbo</button><button type="button" data-v="biseq">Bi-séq.</button></div></div>
+    <div class="lab-group"><span class="lab-label">Échappement</span><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
+      </div>
+      <div class="lab-read" id="lab-read">Configuration : 4 à plat (boxer), collecteur inégal · ordre d'allumage 1-3-2-4 · turbo simple · échappement d'origine</div>
+    </div>
     <div class="stage-note" id="stage-note">Vue isométrique · Subaru EJ20 d'origine</div>
   </div>
   <aside class="panel">
@@ -151,16 +160,6 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="eyebrow">Laboratoire</div>
-  <h2 style="margin:10px 0 28px">Modifier le moteur</h2>
-  <div class="mods">
-    <div class="mod"><label>Collecteur d'échappement</label><div class="seg" data-mod="cyl"><button type="button" data-v="b4" aria-pressed="true">Inégal</button><button type="button" data-v="b4e">Égal</button></div></div>
-    <div class="mod"><label>Suralimentation</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">Aucune</button><button type="button" data-v="simple" aria-pressed="true">Turbo</button><button type="button" data-v="biseq">Bi-séq.</button></div></div>
-    <div class="mod"><label>Échappement</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
-  </div>
-  <div class="lab-read" id="lab-read">Configuration : 4 à plat (boxer), collecteur inégal · ordre d'allumage 1-3-2-4 · turbo simple · échappement d'origine</div>
-</section>
 
 <section class="band cta">
   <div>

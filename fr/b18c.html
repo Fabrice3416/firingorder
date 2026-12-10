@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=f3422434">
+<link rel="stylesheet" href="../assets/style.css?v=a43233a4">
 </head>
 <body data-engine="b18c">
 
@@ -71,7 +71,16 @@
       <button type="button" id="b-exploded" aria-pressed="true">Éclaté</button>
       <button type="button" id="b-reset" hidden>Recentrer</button>
     </div>
-    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div id="engine"></div>
+    <div class="stage-lab" role="group" aria-label="Modifier le moteur">
+      <div class="stage-lab-title">Modifier le moteur</div>
+      <div class="lab-groups">
+        <div class="lab-group"><span class="lab-label">Nombre de cylindres</span><div class="seg" data-mod="cyl"><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div></div>
+    <div class="lab-group"><span class="lab-label">VTEC</span><div class="seg" data-mod="vtec"><button type="button" data-v="on" aria-pressed="true">Actif</button><button type="button" data-v="off">Désactivé</button></div></div>
+    <div class="lab-group"><span class="lab-label">Échappement</span><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
+      </div>
+      <div class="lab-read" id="lab-read">Configuration : 4 en ligne · ordre d'allumage 1-3-4-2 · atmosphérique · échappement d'origine · VTEC dès environ 5 800 tr/min</div>
+    </div>
     <div class="stage-note" id="stage-note">Vue isométrique · Honda B18C Type R d'origine</div>
   </div>
   <aside class="panel">
@@ -149,16 +158,6 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="eyebrow">Laboratoire</div>
-  <h2 style="margin:10px 0 28px">Modifier le moteur</h2>
-  <div class="mods">
-    <div class="mod"><label>Nombre de cylindres</label><div class="seg" data-mod="cyl"><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div></div>
-    <div class="mod"><label>VTEC</label><div class="seg" data-mod="vtec"><button type="button" data-v="on" aria-pressed="true">Actif</button><button type="button" data-v="off">Désactivé</button></div></div>
-    <div class="mod"><label>Échappement</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
-  </div>
-  <div class="lab-read" id="lab-read">Configuration : 4 en ligne · ordre d'allumage 1-3-4-2 · atmosphérique · échappement d'origine · VTEC dès environ 5 800 tr/min</div>
-</section>
 
 <section class="band cta">
   <div>
