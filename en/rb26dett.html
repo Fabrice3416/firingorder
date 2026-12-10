@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissan RB26DETT — Firing Order</title>
+<meta name="description" content="The Nissan RB26DETT from the Skyline GT-R, exploded piece by piece: parallel twin-turbo, six individual throttles, and why it was nicknamed Godzilla.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/rb26dett.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/rb26dett.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/rb26dett.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/rb26dett.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Nissan RB26DETT — Firing Order">
+<meta property="og:description" content="The Nissan RB26DETT from the Skyline GT-R, exploded piece by piece: parallel twin-turbo, six individual throttles, and why it was nicknamed Godzilla.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/rb26dett.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=1bf31e02">
+</head>
+<body data-engine="rb26">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#engines" aria-current="page">Engines</a>
+    <a href="parts.html">The parts</a>
+    <a href="#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/rb26dett.html" hreflang="fr">FR</a><a href="rb26dett.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Engines</a> / Nissan / RB26DETT</div>
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>02</b> — Nissan · 1989 – 2002</div>
+    <h1 style="margin-top:14px">RB26DETT</h1>
+    <div class="sub">Inline six · 2.6 L · parallel twin-turbo</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">The heart of the R32, R33 and R34 Skyline GT-R. A race-bred inline six with two identical turbos and one throttle per cylinder. It won so much that the car was nicknamed Godzilla.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Spec sheet</span><span>RB26DETT</span></div>
+    <div class="row"><span>Layout</span><span>Inline-6, 24 valves</span></div>
+    <div class="row"><span>Displacement</span><span>2,568 cc</span></div>
+    <div class="row"><span>Bore × stroke</span><span>86 × 73.7 mm</span></div>
+    <div class="row"><span>Compression</span><span>8.5 : 1</span></div>
+    <div class="row"><span>Power</span><span>280 PS (Japanese agreement)</span></div>
+    <div class="row"><span>Torque</span><span>up to 392 N·m (R34)</span></div>
+    <div class="row"><span>Firing order</span><span>1-5-3-6-2-4</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="View">
+      <button type="button" id="b-assembled" aria-pressed="false">Assembled</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
+      <button type="button" id="b-reset" hidden>Reset view</button>
+    </div>
+    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div class="stage-note" id="stage-note">Isometric view · stock Nissan RB26DETT</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Parts list — 10 assemblies</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Tachometer">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Engine speed</span><span id="rpm-read">0 rpm</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Start</button>
+        <button type="button" id="b-gas" class="btn ghost" disabled>Throttle <small>(hold · space)</small></button>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Steady speed</span><span id="target-read">850 rpm</span></label>
+      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Steady speed" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Reputation</div>
+  <h2 style="margin:10px 0 28px">Why it's a legend</h2>
+  <div class="why">
+    <div><div class="k">01 — Racing</div><h3 style="margin:10px 0">Born to win</h3><p>It was designed for the Group A rules: 2.6 liters to race in the right class, and a cast-iron block built for competition.</p></div>
+    <div><div class="k">02 — The intake</div><h3 style="margin:10px 0">Six throttles, one per cylinder</h3><p>Each cylinder has its own throttle, like a race car: throttle response is instant and the intake sings.</p></div>
+    <div><div class="k">03 — Headroom</div><h3 style="margin:10px 0">280 PS… officially</h3><p>Rated at 280 PS because of an agreement between Japanese makers, it takes much more with light tuning: that built its reputation with tuners.</p></div>
+  </div>
+</section>
+
+<section class="section" id="verdict" style="padding-top:0">
+  <div class="split">
+    <div>
+      <div class="eyebrow">The criticism</div>
+      <h2 style="margin:10px 0 24px">What people hold against it</h2>
+      <ol class="gripes">
+        <li><b>Little low-down torque</b><span>With 2.6 liters and turbos that come in late, it lacks pull below 3,000 rpm: you have to rev it.</span></li>
+        <li><b>Lubrication at high revs</b><span>Its oil pump and lubrication have a reputation for weakness when revved very high for long, especially once tuned.</span></li>
+        <li><b>Limited stock turbos</b><span>The stock turbos don't take a big boost increase well: for much more power, they have to go.</span></li>
+        <li><b>Heavy</b><span>The cast-iron block weighs down the front of the car.</span></li>
+        <li><b>Priced out of reach</b><span>Since Skyline GT-Rs became importable to the United States, prices of engines and cars have exploded.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="eyebrow">History</div>
+      <h2 style="margin:10px 0 24px">Key moments</h2>
+      <ol class="timeline">
+        <li><span class="year">1989</span><p>Launch of the R32 Skyline GT-R and its RB26DETT.</p></li>
+        <li><span class="year">1989</span><p>Australian magazine Wheels nicknames it "Godzilla", even before it races.</p></li>
+        <li><span class="year">1990 – 1993</span><p>29 wins in 29 races in the Japanese Touring Car Championship (Group A).</p></li>
+        <li><span class="year">1991 – 1992</span><p>Two wins at Bathurst, Australia, with Jim Richards and Mark Skaife.</p></li>
+        <li><span class="year">1995</span><p>The R33 GT-R carries the engine on.</p></li>
+        <li><span class="year">1999</span><p>The R34 GT-R arrives, the last Skyline GT-R with the RB26.</p></li>
+        <li><span class="year">2002</span><p>End of the R34, and of the RB26DETT with it.</p></li>
+        <li><span class="year">2014</span><p>The first R32s turn 25 and become legal to import into the United States: prices take off.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="sources">Sources : <a href="https://en.wikipedia.org/wiki/Nissan_RB_engine" rel="noopener">Wikipedia — Nissan RB engine</a> · <a href="https://www.nissan-global.com/EN/HERITAGE_COLLECTION/327_zexel_skyline_gt-r.html" rel="noopener">Nissan Heritage — Skyline GT-R Group A</a> · <a href="https://www.autosport.com/supercars/news/when-nissan-ruled-australia-with-its-godzilla-group-a-special/7988932/" rel="noopener">Autosport — When Nissan ruled Australia</a> · <a href="https://www.carsales.com.au/editorial/details/godzilla-lives-53644/" rel="noopener">Carsales — Godzilla lives</a></p>
+</section>
+
+<section class="section" id="sound" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">The sound, piece by piece</div><h2 style="margin-top:10px">Listen to the sources</h2></div>
+    <div class="eyebrow">Switch each source on or off</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Combustion"></button></div><div class="name">Combustion</div><p>One combustion per cylinder every two turns, in firing order: the basic rumble.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Intake"></button></div><div class="name">Intake</div><p>Six individual throttles: a sharp intake that inhales hard on every blip.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Valvetrain"></button></div><div class="name">Valvetrain</div><p>The valves snapping shut: the fine metallic ticking.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>Two identical turbos spooling together: a double whistle, then the blow-off when you lift.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Exhaust"></button></div><div class="name">Exhaust</div><p>The same combustion, shaped by the pipes and the muffler.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="eyebrow">Lab</div>
+  <h2 style="margin:10px 0 28px">Modify the engine</h2>
+  <div class="mods">
+    <div class="mod"><label>Number of cylinders</label><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6" aria-pressed="true">6</button><button type="button" data-v="8">8</button></div></div>
+    <div class="mod"><label>Forced induction</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune">None</button><button type="button" data-v="simple">Single</button><button type="button" data-v="bi" aria-pressed="true">Twin-turbo</button></div></div>
+    <div class="mod"><label>Exhaust</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+  </div>
+  <div class="lab-read" id="lab-read">Setup: inline-6 · firing order 1-5-3-6-2-4 · parallel twin-turbo · stock exhaust</div>
+</section>
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">What's next</div>
+    <h2 style="margin:12px 0 18px">Understand every part, one by one.</h2>
+    <p style="max-width:48ch">Connecting rod, head gasket, turbo: what they do, how they fail, and what they sound like when they break.</p>
+    <div class="actions"><a class="btn" href="parts.html">See the parts</a><a class="btn ghost-dark" href="index.html#suggest-engine">Suggest the next engine</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/iso.js?v=df5fb32d"></script>
+<script src="../assets/engine3d.js?v=0f205221"></script>
+<script src="../assets/engine-audio.js?v=e40a41ce"></script>
+<script src="../assets/page-engine.js?v=54c44028"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+</body>
+</html>

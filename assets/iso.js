@@ -120,7 +120,18 @@
           } });
     }
 
-    const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    // Individual throttle bodies (RB26DETT): one throttle and trumpet per cylinder, on the intake side.
+    if (cfg.itb) parts.push({ id: 12, dy: -20, call: { side: "l", at: [6, -5, 31] }, draw: g => {
+      rows.forEach((y, r) => {
+        for (let i = 0; i < perBank; i++) {
+          const x = 6 + i * step + (V && r ? 3 : 0), yy = V ? (r ? W + 1 : -5) : -5;
+          dr.box(g, x - 2, yy, 25, 4, 4, 5, COL.dark);
+          dr.cyl(g, x, yy + 2, 30, 1.9, 3.5, COL.alu, "#ffc400");
+        }
+      });
+    } });
+
+    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : cfg.turbo === "simple" ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
       if (nT === 2) { dr.cyl(g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
@@ -176,6 +187,8 @@
   function partNames(cfg, lang) {
     const names = basePartNames(cfg, lang);
     if (cfg.turbo === "compresseur") names[11] = lang === "en" ? "Supercharger (belt-driven)" : "Compresseur volumétrique (entraîné par courroie)";
+    if (cfg.turbo === "bi") names[8] = lang === "en" ? "Manifold and 2 parallel turbos" : "Collecteur et 2 turbos en parallèle";
+    if (cfg.itb) names[12] = lang === "en" ? `Individual throttle bodies ×${cfg.cyl || 6}` : `Papillons d'admission individuels ×${cfg.cyl || 6}`;
     return names;
   }
 

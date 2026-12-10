@@ -53,6 +53,8 @@
     biseq:  { spoolFrom: 1600, spoolSpan: 2400, lag: 0.35, pitch: [2400, 8400], units: 2, second: 4000 },
     // Belt-driven supercharger: boost is immediate and its whine is tied to engine speed, not to boost.
     compresseur: { sc: true, lag: 0.05, units: 1 },
+    // Parallel twin-turbo (Nissan RB26DETT): two identical turbos that spool together.
+    bi:     { spoolFrom: 2800, spoolSpan: 2400, lag: 0.45, pitch: [2400, 8200], units: 2, parallel: true },
   };
 
   function makeNoise(ctx) {
@@ -202,6 +204,7 @@
       const s = shaper(this.ctx, e.drive); this.exDrive.curve = s.curve;
     }
     setTurbo(mode) { this.turboMode = mode; }
+    setItb(on) { this.itb = !!on; }
     setEnabled(name, on) { this.enabled[name] = on; this.applyEnabled(); }
     applyEnabled() {
       if (!this.ctx) return;
@@ -236,7 +239,7 @@
       } else if (T) {
         const spool = Math.max(0, Math.min(1, (this.rpm - T.spoolFrom) / T.spoolSpan)) * this.throttle;
         b1 = this.faults.noBoost ? Math.min(spool, 0.15) : spool;
-        b2 = T.units === 2 ? Math.max(0, Math.min(1, (this.rpm - T.second) / 1200)) * this.throttle : 0;
+        b2 = T.parallel ? b1 : T.units === 2 ? Math.max(0, Math.min(1, (this.rpm - T.second) / 1200)) * this.throttle : 0;
       }
       const k = T ? Math.min(1, dt / T.lag) : 1;
       if (closing && this.boost > 0.35 && T && !T.sc) this.blowOff(this.boost);
@@ -247,8 +250,11 @@
       this.core.parameters.get("rpm").setTargetAtTime(r, t, 0.02);
       this.core.parameters.get("load").setTargetAtTime(Math.min(1, this.throttle * 0.8 + this.boost * 0.4), t, 0.03);
       this.core.parameters.get("cut").setValueAtTime(this.cut ? 1 : 0, t);
-      this.inBp.frequency.setTargetAtTime(220 + r * 0.12 + this.throttle * 500, t, 0.03);
-      this.inLevel.gain.setTargetAtTime(0.02 + 0.22 * this.throttle * (0.3 + r / 7000), t, 0.03);
+      // Individual throttle bodies (one per cylinder) make the intake sharper and louder.
+      const itb = this.itb ? 1 : 0;
+      this.inBp.frequency.setTargetAtTime(220 + r * (0.12 + 0.06 * itb) + this.throttle * 500, t, 0.03);
+      this.inBp.Q.setTargetAtTime(1.2 + 1.6 * itb, t, 0.05);
+      this.inLevel.gain.setTargetAtTime((0.02 + 0.22 * this.throttle * (0.3 + r / 7000)) * (1 + 0.9 * itb), t, 0.03);
       const P = T && T.pitch ? T.pitch : [0, 0];
       [this.boost, this.boost2].forEach((b, i) => {
         const w = this.whistles[i];

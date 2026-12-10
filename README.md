@@ -5,7 +5,7 @@ An interactive atlas of famous car engines: exploded views, a live synthesized e
 - `index.html`: sends each visitor to `fr/` or `en/` based on the browser language
 - `fr/` and `en/`: the same three pages in French and English
   - home page and engine catalogue (`index.html`)
-  - Toyota 2JZ-GTE, Mazda 13B-REW (rotary) and GM LS3 (pushrod V8): 3D view, live sound, lab (`2jz-gte.html`, `13b-rew.html`, `ls3.html`)
+  - Toyota 2JZ-GTE, Nissan RB26DETT, Mazda 13B-REW (rotary) and GM LS3 (pushrod V8): 3D view, live sound, lab (`2jz-gte.html`, `rb26dett.html`, `13b-rew.html`, `ls3.html`)
   - every engine part explained for beginners, with its sound healthy and failing (`fr/pieces.html`, `en/parts.html`)
 - `assets/iso.js`: piston engine model and flat isometric drawing (SVG); `assets/model-rotary.js`: Wankel rotary model
 - `assets/engine3d.js`: real 3D view (Canvas 2D, no libraries); `assets/page-engine.js`: engine page logic, one profile per engine

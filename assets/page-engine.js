@@ -9,7 +9,7 @@
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
-      names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -18,7 +18,7 @@
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
-      names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -35,6 +35,17 @@
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
       tach: { max: 8000, red: 6800 }, limiter: 7000, iso: true,
+    },
+    "rb26": {
+      stock: { cyl: 6, turbo: "bi", exhaust: "origine", itb: true },
+      model: null, names: (c, l) => FiringOrderIso.partNames(Object.assign({ itb: true }, c), l),
+      stockName: { fr: "Nissan RB26DETT d'origine", en: "Stock Nissan RB26DETT" },
+      modName: { fr: "Moteur modifié — ce n'est plus un RB26DETT d'origine", en: "Modified engine — no longer a stock RB26DETT" },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier", 11: "Alu", 12: "Alu" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Steel", 8: "Cast iron", 9: "—", 10: "Steel", 11: "Alu", 12: "Alu" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
+      tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
     },
     "ls3": {
       stock: { cyl: 8, turbo: "aucune", exhaust: "origine", ohv: true },
@@ -157,7 +168,7 @@
   // ---- Sound ----
   const engine = new FiringOrderAudio.EngineAudio();
   engine.limiter = P.limiter; engine.redline = P.tach.red;
-  engine.setCylinders(cfg.cyl); engine.setTurbo(cfg.turbo); engine.setExhaust(cfg.exhaust);
+  engine.setCylinders(cfg.cyl); engine.setTurbo(cfg.turbo); engine.setExhaust(cfg.exhaust); engine.setItb(cfg.itb);
   const bStart = $("b-start"), bGas = $("b-gas"), targetRead = $("target-read");
   bStart.onclick = async () => {
     if (engine.running) {
