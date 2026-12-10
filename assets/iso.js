@@ -139,7 +139,9 @@
     } });
 
     parts.push({ id: 1, dz: 54, call: { side: "r", at: [L - 10, W / 2, 40] }, draw: g => {
-      banks.forEach(([y, w]) => dr.box(g, 2, y + 2, 36, L - 4, w - 4, 4, COL.red));
+      if (cfg.vtec) g.anim = { type: "vtec" };                          // lights up while VTEC is engaged (3D view)
+      banks.forEach(([y, w]) => dr.box(g, 2, y + 2, 36, L - 4, w - 4, 4, cfg.vtec ? COL.black : COL.red));
+      g.anim = null;
     } });
 
     parts.push({ id: 2, dz: 70, call: { side: "l", at: [6, rows[0], 43.5] }, draw: g => {
@@ -188,6 +190,10 @@
     const names = basePartNames(cfg, lang);
     if (cfg.turbo === "compresseur") names[11] = lang === "en" ? "Supercharger (belt-driven)" : "Compresseur volumétrique (entraîné par courroie)";
     if (cfg.turbo === "bi") names[8] = lang === "en" ? "Manifold and 2 parallel turbos" : "Collecteur et 2 turbos en parallèle";
+    if (cfg.vtec) {
+      names[3] = lang === "en" ? `Cylinder head, ${(cfg.cyl || 4) * 4} valves, VTEC` : `Culasse ${(cfg.cyl || 4) * 4} soupapes, VTEC`;
+      names[9] = lang === "en" ? "Timing belt, VTEC camshafts" : "Distribution par courroie, arbres à cames VTEC";
+    }
     if (cfg.itb) names[12] = lang === "en" ? `Individual throttle bodies ×${cfg.cyl || 6}` : `Papillons d'admission individuels ×${cfg.cyl || 6}`;
     return names;
   }

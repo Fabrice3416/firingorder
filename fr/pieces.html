@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=1bf31e02">
+<link rel="stylesheet" href="../assets/style.css?v=f3422434">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
   <nav class="toc" aria-label="Sommaire">
     <div class="toc-group"><span>Le principe</span><a href="#quatre-temps">Les 4 temps</a><a href="#mots">Les mots à connaître</a></div>
     <div class="toc-group"><span>Le bas moteur</span><a href="#bloc">Bloc</a><a href="#piston">Piston</a><a href="#segments">Segments</a><a href="#bielle">Bielle</a><a href="#vilebrequin">Vilebrequin</a><a href="#volant">Volant moteur</a><a href="#carter">Carter d'huile</a></div>
-    <div class="toc-group"><span>Le haut moteur</span><a href="#culasse">Culasse</a><a href="#joint-culasse">Joint de culasse</a><a href="#soupapes">Soupapes</a><a href="#arbre-a-cames">Arbre à cames</a><a href="#tiges-culbuteurs">Tiges et culbuteurs</a><a href="#distribution">Distribution</a><a href="#couvre-culasse">Couvre-culasse</a></div>
+    <div class="toc-group"><span>Le haut moteur</span><a href="#culasse">Culasse</a><a href="#joint-culasse">Joint de culasse</a><a href="#soupapes">Soupapes</a><a href="#arbre-a-cames">Arbre à cames</a><a href="#vtec">VTEC</a><a href="#tiges-culbuteurs">Tiges et culbuteurs</a><a href="#distribution">Distribution</a><a href="#couvre-culasse">Couvre-culasse</a></div>
     <div class="toc-group"><span>Allumer</span><a href="#bougie">Bougie</a><a href="#bobine">Bobine</a><a href="#injecteur">Injecteur</a></div>
     <div class="toc-group"><span>Rotatif</span><a href="#rotor">Rotor</a><a href="#carter-rotor">Carter de rotor</a><a href="#joints-apex">Joints d'apex</a><a href="#arbre-excentrique">Arbre excentrique</a><a href="#carters-lateraux">Carters latéraux</a><a href="#injection-huile">Injection d'huile</a></div>
     <div class="toc-group"><span>Respirer</span><a href="#admission">Admission</a><a href="#papillons-individuels">Papillons individuels</a><a href="#collecteur">Collecteur</a><a href="#collecteur-inegal">Collecteur inégal</a><a href="#turbo">Turbo</a><a href="#compresseur">Compresseur</a><a href="#intercooler">Intercooler</a><a href="#echappement">Échappement</a></div>
@@ -314,6 +314,22 @@
         <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Une came usée ajoute un claquement en haut du moteur et un rythme irrégulier.</dd></div>
       </dl>
       <div class="listen" data-part="arbre-a-cames"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="vtec">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 60 H116" stroke="#111316" stroke-width="7"/><ellipse cx="36" cy="60" rx="12" ry="18" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M64 60 Q64 24 76 24 Q88 24 88 60 Q88 78 76 78 Q64 78 64 60 Z" fill="#ffc400" stroke="#111316" stroke-width="3"/><text x="60" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#111316">DOUX · SAUVAGE</text></svg>
+    <div>
+      <h3>VTEC (distribution variable Honda)</h3>
+      <p class="one">Sur chaque arbre à cames, Honda place deux profils de cames : un doux et un « sauvage ». Au-delà d'un certain régime, la pression d'huile pousse une petite goupille qui verrouille les culbuteurs sur la came sauvage.</p>
+      <p class="imagine"><span class="lbl">Pour imaginer</span>Une voiture avec deux boîtes de vitesses pour les soupapes : une pour la ville, une pour la piste, et le moteur passe de l'une à l'autre tout seul.</p>
+      <dl class="facts">
+        <div><dt>Pourquoi on en a besoin</dt><dd>Un seul profil de came est toujours un compromis : doux, le moteur manque de souffle en haut ; sauvage, il est pénible en bas. Le VTEC offre les deux, et c'est ce qui permet au B18C de monter si haut.</dd></div>
+        <div class="bad"><dt>Si la pièce est abîmée</dt><dd>Si la pression d'huile est trop basse (niveau bas, huile usée) ou si l'électrovanne VTEC fatigue, le basculement ne se fait plus : le moteur reste « sage » jusqu'au rupteur et perd beaucoup de puissance en haut.</dd></div>
+        <div class="bad"><dt>Sans cette pièce</dt><dd>Le moteur garderait un seul profil : soit souple mais essoufflé, soit puissant mais creux en bas.</dd></div>
+        <div class="snd"><dt>Le bruit qui l'annonce</dt><dd>Le passage du VTEC s'entend : l'admission se met à rugir et l'échappement devient plus clair. En panne, ce changement n'arrive jamais.</dd></div>
+      </dl>
+      <div class="listen" data-part="vtec"><span class="lbl">Écouter</span><button type="button" class="play" data-mode="normal">▶ En bon état</button><button type="button" class="play" data-mode="panne">▶ En panne</button></div>
     </div>
   </article>
 
@@ -665,8 +681,8 @@
   <nav class="foot-links" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
-<script src="../assets/engine-audio.js?v=42952ab2"></script>
-<script src="../assets/page-parts.js?v=aed9b5fc"></script>
+<script src="../assets/engine-audio.js?v=2d32f12a"></script>
+<script src="../assets/page-parts.js?v=a496c576"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>

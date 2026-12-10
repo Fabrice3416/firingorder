@@ -23,6 +23,8 @@
     "papillons-individuels": { cyl: 6, turbo: "bi", itb: true, rpm: 1100, rev: true, fault: { weak: { k: 3, f: 0.45 }, miss: { k: 3, p: 0.2 }, hiss: 0.35 } },
     // Flat-four boxer with unequal-length headers (Subaru EJ20)
     "collecteur-inegal": { cyl: "b4", turbo: "simple", rpm: 1100, rev: true, fault: { exhaustLeak: 0.9, hiss: 0.2 } },
+    // Honda VTEC: rev past the crossover to hear the cam switch; failing = it never switches
+    vtec:               { cyl: 4, turbo: "aucune", vtec: true, rpm: 3000, rev: true, longRev: true, fault: { noVtec: true } },
     // Pushrod V8 (GM LS3)
     "tiges-culbuteurs": { cyl: 8, turbo: "aucune", rpm: 1200, valves: true, fault: { tick: 4.5, knock: 0.12 } },
     compresseur:        { cyl: 8, turbo: "compresseur", rpm: 1500, rev: true, fault: { squeal: 0.9, noBoost: true } },
@@ -55,7 +57,8 @@
     btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
     const S = SOUNDS[EN[id] || id], broken = mode === "panne";
     engine.setCylinders(S.cyl || 6); engine.setTurbo(S.turbo || "biseq"); engine.setItb(!!S.itb);
-    engine.limiter = S.cyl && String(S.cyl)[0] === "r" ? 8200 : S.cyl === "b4" ? 8000 : S.cyl === 8 ? 6600 : 7000;
+    engine.setVtec(S.vtec ? { at: 5800 } : null);
+    engine.limiter = S.vtec ? 8400 : S.cyl && String(S.cyl)[0] === "r" ? 8200 : S.cyl === "b4" ? 8000 : S.cyl === 8 ? 6600 : 7000;
     engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
     engine.setEnabled("distribution", !!S.valves);
     engine.setFaults(broken ? S.fault : {});
@@ -63,7 +66,7 @@
     if (!engine.running) { engine.rpm = S.rpm * 0.6; await engine.start(); }
     if (S.rev) {
       timers.push(setTimeout(() => { engine.gas = true; }, 1500));
-      timers.push(setTimeout(() => { engine.gas = false; }, 2700));
+      timers.push(setTimeout(() => { engine.gas = false; }, S.longRev ? 4200 : 2700));
     }
     timers.push(setTimeout(stop, 6500));
   });

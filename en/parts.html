@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=1bf31e02">
+<link rel="stylesheet" href="../assets/style.css?v=f3422434">
 </head>
 <body>
 
@@ -52,7 +52,7 @@
   <nav class="toc" aria-label="Contents">
     <div class="toc-group"><span>The principle</span><a href="#four-strokes">The 4 strokes</a><a href="#words">Words to know</a></div>
     <div class="toc-group"><span>Bottom end</span><a href="#block">Block</a><a href="#piston">Piston</a><a href="#rings">Rings</a><a href="#connecting-rod">Connecting rod</a><a href="#crankshaft">Crankshaft</a><a href="#flywheel">Flywheel</a><a href="#oil-pan">Oil pan</a></div>
-    <div class="toc-group"><span>Top end</span><a href="#cylinder-head">Cylinder head</a><a href="#head-gasket">Head gasket</a><a href="#valves">Valves</a><a href="#camshaft">Camshaft</a><a href="#pushrods">Pushrods</a><a href="#timing">Timing belt</a><a href="#valve-cover">Valve cover</a></div>
+    <div class="toc-group"><span>Top end</span><a href="#cylinder-head">Cylinder head</a><a href="#head-gasket">Head gasket</a><a href="#valves">Valves</a><a href="#camshaft">Camshaft</a><a href="#vtec">VTEC</a><a href="#pushrods">Pushrods</a><a href="#timing">Timing belt</a><a href="#valve-cover">Valve cover</a></div>
     <div class="toc-group"><span>Ignition</span><a href="#spark-plug">Spark plug</a><a href="#coil">Ignition coil</a><a href="#injector">Injector</a></div>
     <div class="toc-group"><span>Rotary</span><a href="#rotor">Rotor</a><a href="#rotor-housing">Rotor housing</a><a href="#apex-seals">Apex seals</a><a href="#eccentric-shaft">Eccentric shaft</a><a href="#side-housings">Side housings</a><a href="#oil-injection">Oil injection</a></div>
     <div class="toc-group"><span>Breathing</span><a href="#intake">Intake</a><a href="#individual-throttles">Individual throttles</a><a href="#manifold">Manifold</a><a href="#unequal-headers">Unequal headers</a><a href="#turbo">Turbo</a><a href="#supercharger">Supercharger</a><a href="#intercooler">Intercooler</a><a href="#exhaust">Exhaust</a></div>
@@ -314,6 +314,22 @@
         <div class="snd"><dt>The sound that gives it away</dt><dd>A worn cam adds a clatter at the top of the engine and an uneven rhythm.</dd></div>
       </dl>
       <div class="listen" data-part="camshaft"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
+    </div>
+  </article>
+
+  <article class="entry" id="vtec">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M4 60 H116" stroke="#111316" stroke-width="7"/><ellipse cx="36" cy="60" rx="12" ry="18" fill="#c6cbd1" stroke="#111316" stroke-width="3"/><path d="M64 60 Q64 24 76 24 Q88 24 88 60 Q88 78 76 78 Q64 78 64 60 Z" fill="#ffc400" stroke="#111316" stroke-width="3"/><text x="60" y="108" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#111316">GENTLE · WILD</text></svg>
+    <div>
+      <h3>VTEC (Honda variable valve timing)</h3>
+      <p class="one">On each camshaft, Honda puts two cam profiles: a gentle one and a wild one. Above a set engine speed, oil pressure pushes a small pin that locks the rocker arms onto the wild cam.</p>
+      <p class="imagine"><span class="lbl">Picture it</span>A car with two gearboxes for its valves: one for town, one for the track, and the engine switches between them on its own.</p>
+      <dl class="facts">
+        <div><dt>Why it's needed</dt><dd>A single cam profile is always a compromise: gentle, the engine runs out of breath up top; wild, it's awkward down low. VTEC gives both, and that's what lets the B18C rev so high.</dd></div>
+        <div class="bad"><dt>If it's damaged</dt><dd>If oil pressure is too low (low level, worn oil) or the VTEC solenoid tires, the switch never happens: the engine stays tame all the way to the limiter and loses a lot of top-end power.</dd></div>
+        <div class="bad"><dt>Without it</dt><dd>The engine would keep a single profile: either flexible but breathless, or powerful but flat down low.</dd></div>
+        <div class="snd"><dt>The sound that gives it away</dt><dd>You can hear VTEC engage: the intake starts to howl and the exhaust gets brighter. When it fails, that change never comes.</dd></div>
+      </dl>
+      <div class="listen" data-part="vtec"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
 
@@ -665,8 +681,8 @@
   <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
-<script src="../assets/engine-audio.js?v=42952ab2"></script>
-<script src="../assets/page-parts.js?v=aed9b5fc"></script>
+<script src="../assets/engine-audio.js?v=2d32f12a"></script>
+<script src="../assets/page-parts.js?v=a496c576"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>

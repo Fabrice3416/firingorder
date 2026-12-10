@@ -48,6 +48,7 @@
       const t = m.angle * DEG;
       return { pts: f.pts.map(p => rotYZ(p, a.axis, t)), n: rotN(f.n, t), col: f.col };
     }
+    if (a.type === "vtec") return { pts: f.pts, n: f.n, col: m.vtec ? FLASH : f.col };
     if (a.type === "spark") return { pts: f.pts, n: f.n, col: since(m, a.cyl) < 55 ? FLASH : f.col };
     if (a.type === "rotor" || a.type === "lobe") {
       const al = (m.angle - (m.phases[a.cyl] || 0)) * DEG;                         // eccentric shaft angle for this rotor

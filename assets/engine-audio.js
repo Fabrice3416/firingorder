@@ -214,6 +214,8 @@
     }
     setTurbo(mode) { this.turboMode = mode; }
     setItb(on) { this.itb = !!on; }
+    // VTEC (Honda): above `at` rpm the engine switches to a wilder cam profile. null = no VTEC.
+    setVtec(v) { this.vtec = v || null; if (!v) this.vtecOn = false; }
     setEnabled(name, on) { this.enabled[name] = on; this.applyEnabled(); }
     applyEnabled() {
       if (!this.ctx) return;
@@ -259,11 +261,20 @@
       this.core.parameters.get("rpm").setTargetAtTime(r, t, 0.02);
       this.core.parameters.get("load").setTargetAtTime(Math.min(1, this.throttle * 0.8 + this.boost * 0.4), t, 0.03);
       this.core.parameters.get("cut").setValueAtTime(this.cut ? 1 : 0, t);
+      // VTEC: switch to the high-lift cam above the crossover (small hysteresis so it doesn't flicker).
+      if (this.vtec && !this.faults.noVtec) {
+        if (!this.vtecOn && r > this.vtec.at) this.vtecOn = true;
+        else if (this.vtecOn && r < this.vtec.at - 200) this.vtecOn = false;
+      } else this.vtecOn = false;
+      const hi = this.vtecOn ? 1 : 0;
+      const E = EXHAUST[this.exhaustMode];
+      this.exLp.frequency.setTargetAtTime(E.cut + 1600 * hi, t, 0.04);
+      this.exLevel.gain.setTargetAtTime(E.level * (1 + 0.35 * hi), t, 0.04);
       // Individual throttle bodies (one per cylinder) make the intake sharper and louder.
       const itb = this.itb ? 1 : 0;
-      this.inBp.frequency.setTargetAtTime(220 + r * (0.12 + 0.06 * itb) + this.throttle * 500, t, 0.03);
-      this.inBp.Q.setTargetAtTime(1.2 + 1.6 * itb, t, 0.05);
-      this.inLevel.gain.setTargetAtTime((0.02 + 0.22 * this.throttle * (0.3 + r / 7000)) * (1 + 0.9 * itb), t, 0.03);
+      this.inBp.frequency.setTargetAtTime(220 + r * (0.12 + 0.06 * itb) + this.throttle * 500 + 700 * hi, t, 0.03);
+      this.inBp.Q.setTargetAtTime(1.2 + 1.6 * itb + 1.4 * hi, t, 0.05);
+      this.inLevel.gain.setTargetAtTime((0.02 + 0.22 * this.throttle * (0.3 + r / 7000)) * (1 + 0.9 * itb) * (1 + 1.1 * hi), t, 0.03);
       const P = T && T.pitch ? T.pitch : [0, 0];
       [this.boost, this.boost2].forEach((b, i) => {
         const w = this.whistles[i];

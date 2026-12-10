@@ -47,6 +47,17 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
     },
+    "b18c": {
+      stock: { cyl: 4, turbo: "aucune", exhaust: "origine", vtec: true }, vtecAt: 5800,
+      model: null, names: (c, l) => FiringOrderIso.partNames(c, l),
+      stockName: { fr: "Honda B18C Type R d'origine", en: "Stock Honda B18C Type R" },
+      modName: { fr: "Moteur modifié — ce n'est plus un B18C d'origine", en: "Modified engine — no longer a stock B18C" },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Alu, chemises fonte", 6: "Acier forgé", 7: "Acier", 8: "Acier", 9: "—", 10: "Acier", 11: "Alu", 12: "Alu" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Alu, iron liners", 6: "Forged steel", 7: "Steel", 8: "Steel", 9: "—", 10: "Steel", 11: "Alu", 12: "Alu" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "vtec", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
+      tach: { max: 10000, red: 8000 }, limiter: 8400, iso: true,
+    },
     "ej20": {
       stock: { cyl: "b4", turbo: "simple", exhaust: "origine" },
       model: window.FiringOrderBoxer && FiringOrderBoxer.buildBoxer, names: (c, l) => FiringOrderBoxer.boxerNames(c, l),
@@ -83,7 +94,7 @@
   };
   const P = PROFILES[document.body.dataset.engine] || PROFILES["2jz"];
   const $ = id => document.getElementById(id);
-  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust;
+  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust && !!a.vtec === !!b.vtec;
 
   // ---- Drawing: a real 3D view, or the flat drawing if the browser can't do it ----
   const host = $("engine");
@@ -170,7 +181,8 @@
     const now = performance.now(), dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now;
     const visualTurns = 0.35 + rpmNow / 2600;                 // turns per second on screen
     angle = (angle + visualTurns * 360 * dt) % 720;
-    view.setMotion && view.setMotion({ angle, phases, period });
+    view.setMotion && view.setMotion({ angle, phases, period, vtec: !!engine.vtecOn });
+    if (lamp) lamp.classList.toggle("on", !!engine.vtecOn);
     const factor = Math.max(1, Math.round((rpmNow / 60) / visualTurns));
     motionNote.hidden = false; motionNote.textContent = T.slow(factor);
   };
@@ -180,6 +192,14 @@
   const engine = new FiringOrderAudio.EngineAudio();
   engine.limiter = P.limiter; engine.redline = P.tach.red;
   engine.setCylinders(cfg.cyl); engine.setTurbo(cfg.turbo); engine.setExhaust(cfg.exhaust); engine.setItb(cfg.itb);
+  const vtecSetting = () => engine.setVtec(cfg.vtec && P.vtecAt ? { at: P.vtecAt } : null);
+  vtecSetting();
+  // Dashboard-style VTEC light on the tachometer panel
+  let lamp = null;
+  if (P.vtecAt) {
+    lamp = document.createElement("span"); lamp.className = "vtec-lamp"; lamp.textContent = "VTEC";
+    $("rpm-read").parentElement.appendChild(lamp);
+  }
   const bStart = $("b-start"), bGas = $("b-gas"), targetRead = $("target-read");
   bStart.onclick = async () => {
     if (engine.running) {
@@ -234,7 +254,8 @@
   // ---- Lab ----
   const updateLab = () => {
     const L = FiringOrderAudio.layout(engine.cyl, LANG);
-    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary);
+    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary) +
+      (P.vtecAt ? (LANG === "en" ? ` · VTEC ${cfg.vtec ? "from about " + P.vtecAt.toLocaleString("en-US") + " rpm" : "off"}` : ` · VTEC ${cfg.vtec ? "dès environ " + P.vtecAt.toLocaleString("fr-FR") + " tr/min" : "désactivé"}`) : "");
   };
   updateLab();
   document.querySelectorAll(".seg[data-mod]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
@@ -243,6 +264,7 @@
     if (m === "cyl") { engine.setCylinders(v); cfg.cyl = v; }
     if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
     if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
+    if (m === "vtec") { cfg.vtec = v === "on"; vtecSetting(); }
     updateLab(); drawEngine(); updatePhases();
   }));
 })();

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honda B18C — Firing Order</title>
+<meta name="description" content="The Honda B18C from the Integra Type R, exploded piece by piece: VTEC, the second cam profile that kicks in at high revs, and a four-cylinder that screams to 8,400 rpm.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/b18c.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/b18c.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/b18c.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/b18c.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Honda B18C — Firing Order">
+<meta property="og:description" content="The Honda B18C from the Integra Type R, exploded piece by piece: VTEC, the second cam profile that kicks in at high revs, and a four-cylinder that screams to 8,400 rpm.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/b18c.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=f3422434">
+</head>
+<body data-engine="b18c">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#engines" aria-current="page">Engines</a>
+    <a href="parts.html">The parts</a>
+    <a href="#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/b18c.html" hreflang="fr">FR</a><a href="b18c.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Engines</a> / Honda / B18C</div>
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>06</b> — Honda · 1993 – 2001</div>
+    <h1 style="margin-top:14px">B18C</h1>
+    <div class="sub">Inline four · 1.8 L · naturally aspirated · VTEC</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">The heart of the Integra Type R. A 1.8-liter with no turbo that makes 200 PS by revving to 8,400 rpm, thanks to VTEC: above a certain speed, the valves switch to a second, wilder cam profile.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Spec sheet</span><span>B18C Type R</span></div>
+    <div class="row"><span>Layout</span><span>Inline-4, 16 valves, VTEC</span></div>
+    <div class="row"><span>Displacement</span><span>1,797 cc</span></div>
+    <div class="row"><span>Bore × stroke</span><span>81 × 87.2 mm</span></div>
+    <div class="row"><span>Compression</span><span>11.1 : 1</span></div>
+    <div class="row"><span>Power</span><span>200 PS at 8,000 rpm</span></div>
+    <div class="row"><span>Torque</span><span>181 N·m at 7,500 rpm</span></div>
+    <div class="row"><span>Firing order</span><span>1-3-4-2</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="View">
+      <button type="button" id="b-assembled" aria-pressed="false">Assembled</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
+      <button type="button" id="b-reset" hidden>Reset view</button>
+    </div>
+    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div class="stage-note" id="stage-note">Isometric view · stock Honda B18C Type R</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Parts list — 10 assemblies</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Tachometer">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Engine speed</span><span id="rpm-read">0 rpm</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Start</button>
+        <button type="button" id="b-gas" class="btn ghost" disabled>Throttle <small>(hold · space)</small></button>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Steady speed</span><span id="target-read">850 rpm</span></label>
+      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Steady speed" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Reputation</div>
+  <h2 style="margin:10px 0 28px">A race engine for the road</h2>
+  <div class="why">
+    <div><div class="k">01 — VTEC</div><h3 style="margin:10px 0">Two engines in one</h3><p>Down low, a gentle cam profile for easy driving. Up high, a wild one for power. You feel the switch, and above all you hear it.</p></div>
+    <div><div class="k">02 — Revs</div><h3 style="margin:10px 0">8,400 rpm</h3><p>It revs to 8,400 rpm, with pistons as fast as a Formula 1 car's of the time, according to Honda.</p></div>
+    <div><div class="k">03 — Efficiency</div><h3 style="margin:10px 0">111 PS per liter</h3><p>200 PS from 1.8 liters with no turbo: an exceptional figure for a 1990s production engine.</p></div>
+  </div>
+</section>
+
+<section class="section" id="verdict" style="padding-top:0">
+  <div class="split">
+    <div>
+      <div class="eyebrow">The criticism</div>
+      <h2 style="margin:10px 0 24px">What people hold against it</h2>
+      <ol class="gripes">
+        <li><b>Little low-down torque</b><span>Before VTEC kicks in it's tame, even soft: you have to rev it to enjoy it.</span></li>
+        <li><b>Valve adjustment</b><span>No hydraulic lifters: the valve clearance has to be adjusted regularly, about every 40,000 km.</span></li>
+        <li><b>Tiring on the highway</b><span>To stay in its power band it runs high revs: noise and fuel use climb fast.</span></li>
+        <li><b>Rare and expensive</b><span>Genuine Type R engines and cars have become rare and sought-after, and prices have climbed.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="eyebrow">History</div>
+      <h2 style="margin:10px 0 24px">Key moments</h2>
+      <ol class="timeline">
+        <li><span class="year">1989</span><p>Honda launches VTEC with the Integra's B16A: the technology the B18C would build on.</p></li>
+        <li><span class="year">1993</span><p>The B18C arrives in the third-generation Integra (DC2).</p></li>
+        <li><span class="year">1995</span><p>The Japanese Integra Type R comes out with a 200 PS B18C, reworked with about sixty dedicated parts.</p></li>
+        <li><span class="year">Late 1990s</span><p>The Acura Integra Type R reaches the United States, with 197 hp.</p></li>
+        <li><span class="year">2001</span><p>The new Integra Type R (DC5) moves to an i-VTEC engine: the Type R turns the page on the B18C.</p></li>
+        <li><span class="year">2000s</span><p>"VTEC just kicked in, yo!" becomes a cult phrase and an Internet meme.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="sources">Sources : <a href="https://www.honda.co.jp/factbook/auto/INTEGRA/19950824/in95-003.html" rel="noopener">Honda — Integra fact book (1995)</a> · <a href="https://www.honda.co.jp/sportscar/vtec_history/B18C/" rel="noopener">Honda — VTEC engine history, B18C</a> · <a href="https://en.wikipedia.org/wiki/Honda_B_engine" rel="noopener">Wikipedia — Honda B engine</a> · <a href="https://en.wikipedia.org/wiki/Honda_Type_R" rel="noopener">Wikipedia — Honda Type R</a></p>
+</section>
+
+<section class="section" id="sound" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">The sound, piece by piece</div><h2 style="margin-top:10px">Listen to the sources</h2></div>
+    <div class="eyebrow">Switch each source on or off</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Combustion"></button></div><div class="name">Combustion</div><p>Four combustions every two turns, in the order 1-3-4-2: an even rhythm that turns into a scream up top.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Intake"></button></div><div class="name">Intake</div><p>When VTEC kicks in, the intake opens up and starts to howl: the moment everyone waits for.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Valvetrain"></button></div><div class="name">Valvetrain</div><p>The valves snapping shut: the fine metallic ticking.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Turbos</div><p>None: the B18C is naturally aspirated. All its power comes from revs.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Exhaust"></button></div><div class="name">Exhaust</div><p>Brighter and louder as soon as VTEC engages.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="eyebrow">Lab</div>
+  <h2 style="margin:10px 0 28px">Modify the engine</h2>
+  <div class="mods">
+    <div class="mod"><label>Number of cylinders</label><div class="seg" data-mod="cyl"><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8">8</button></div></div>
+    <div class="mod"><label>VTEC</label><div class="seg" data-mod="vtec"><button type="button" data-v="on" aria-pressed="true">On</button><button type="button" data-v="off">Off</button></div></div>
+    <div class="mod"><label>Exhaust</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+  </div>
+  <div class="lab-read" id="lab-read">Setup: inline-4 · firing order 1-3-4-2 · naturally aspirated · stock exhaust · VTEC from about 5,800 rpm</div>
+</section>
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">What's next</div>
+    <h2 style="margin:12px 0 18px">Understand every part, one by one.</h2>
+    <p style="max-width:48ch">Connecting rod, head gasket, turbo: what they do, how they fail, and what they sound like when they break.</p>
+    <div class="actions"><a class="btn" href="parts.html">See the parts</a><a class="btn ghost-dark" href="index.html#suggest-engine">Suggest the next engine</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/iso.js?v=6861faf5"></script>
+<script src="../assets/engine3d.js?v=42109e9b"></script>
+<script src="../assets/engine-audio.js?v=2d32f12a"></script>
+<script src="../assets/page-engine.js?v=716f15d0"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+</body>
+</html>
