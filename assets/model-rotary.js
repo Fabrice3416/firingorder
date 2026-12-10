@@ -53,7 +53,11 @@
 
     parts.push({ id: 7, dz: -30, inner: true, call: { side: "r", at: [L + 2, CY, CZ] }, draw: g => {
       dr.cylX(g, CY, CZ, -1, L + 4, 1.7, COL.alu);
-      slabsOf("rotor").forEach(s => dr.cylX(g, CY + (s.i % 2 ? -E : E), CZ, s.x + 1, s.w - 2, 4.2, COL.iron));
+      slabsOf("rotor").forEach(s => {
+        g.anim = { type: "lobe", cyl: s.i + 1, home: [CY + (s.i % 2 ? -E : E), CZ], centre: [CY, CZ], e: E };  // circles the shaft
+        dr.cylX(g, CY + (s.i % 2 ? -E : E), CZ, s.x + 1, s.w - 2, 4.2, COL.iron);
+      });
+      g.anim = null;
     } });
 
     parts.push({ id: 2, call: { side: "l", at: [3, yE, CZ + 8], spread: shiftOf(slabsOf("front")[0]) },
@@ -68,7 +72,11 @@
 
     // Rotors come up out of their housings when exploded.
     parts.push({ id: 4, dz: 30, inner: true, call: { side: "r", at: [slabsOf("rotor")[0].x + 3, CY, CZ + bore - 1], spread: shiftOf(slabsOf("rotor")[0]) }, draw: g => {
-      slabsOf("rotor").forEach(s => shifted(g, s, () => dr.prismX(g, rotorShape(bore - 0.6, s.i * Math.PI / 3), s.x + 0.6, s.w - 1.2, COL.red)));
+      slabsOf("rotor").forEach(s => shifted(g, s, () => {
+        g.anim = { type: "rotor", cyl: s.i + 1, centre: [CY, CZ], e: E };   // orbits the shaft, turning at a third of its speed
+        dr.prismX(g, rotorShape(bore - 0.6, s.i * Math.PI / 3), s.x + 0.6, s.w - 1.2, COL.red);
+        g.anim = null;
+      }));
     } });
 
     // Front pulley (drives the accessories; there is no timing belt on a rotary).
@@ -95,8 +103,10 @@
     // Two spark plugs per rotor (leading and trailing), on the y- side.
     parts.push({ id: 11, dy: -18, call: { side: "l", at: [slabsOf("rotor")[0].x + 3, yS - 3, CZ + 3] }, draw: g => {
       slabsOf("rotor").forEach(s => {
+        g.anim = { type: "spark", cyl: s.i + 1 };                          // lights up when its rotor fires
         dr.box(g, s.x + 2, yS - 4, CZ + 2, 2, 5, 2, COL.black);
         dr.box(g, s.x + 2, yS - 4, CZ - 4, 2, 5, 2, COL.black);
+        g.anim = null;
       });
     } });
 

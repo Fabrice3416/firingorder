@@ -8,6 +8,7 @@
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
+      slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
@@ -16,6 +17,7 @@
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
+      slow: x => `Motion slowed down ×${x} so you can follow it`,
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
@@ -114,6 +116,33 @@
   };
   setNeedle(0);
 
+  // ---- Running engine: parts move with the revs, slowed down so the eye can follow ----
+  const motionNote = document.createElement("div");
+  motionNote.className = "motion-note"; motionNote.hidden = true;
+  host.parentElement.appendChild(motionNote);
+  let angle = 0, lastT = 0, phases = {}, period = 720;
+  const updatePhases = () => {
+    const L = FiringOrderAudio.layout(cfg.cyl, LANG);
+    phases = {};
+    if (P.rotary) {           // each rotor fires once per shaft turn
+      period = 360;
+      L.order.split("-").forEach((r, k) => { phases[Number(r.slice(1))] = L.fires[k] % 360; });
+    } else {                  // cylinder number -> crank angle of its combustion, in firing order
+      period = 720;
+      L.order.split("-").forEach((c, k) => { phases[Number(c)] = L.fires[k]; });
+    }
+  };
+  updatePhases();
+  const moveParts = rpmNow => {
+    const now = performance.now(), dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now;
+    const visualTurns = 0.35 + rpmNow / 2600;                 // turns per second on screen
+    angle = (angle + visualTurns * 360 * dt) % 720;
+    view.setMotion && view.setMotion({ angle, phases, period });
+    const factor = Math.max(1, Math.round((rpmNow / 60) / visualTurns));
+    motionNote.hidden = false; motionNote.textContent = T.slow(factor);
+  };
+  const restParts = () => { lastT = 0; view.setMotion && view.setMotion(null); motionNote.hidden = true; };
+
   // ---- Sound ----
   const engine = new FiringOrderAudio.EngineAudio();
   engine.limiter = P.limiter; engine.redline = P.tach.red;
@@ -122,7 +151,10 @@
   bStart.onclick = async () => {
     if (engine.running) {
       engine.stop(); bStart.textContent = T.start; bGas.disabled = true; rpm.disabled = true;
-      let v = engine.rpm; const fall = () => { v = Math.max(0, v - 160); setNeedle(v); if (v > 0 && !engine.running) requestAnimationFrame(fall); }; fall();
+      let v = engine.rpm; const fall = () => {
+        v = Math.max(0, v - 160); setNeedle(v);
+        if (v > 0 && !engine.running) { moveParts(v * 0.5); requestAnimationFrame(fall); } else if (!engine.running) restParts();
+      }; fall();
       return;
     }
     engine.rpm = 300; // cranking, then settles at idle
@@ -149,6 +181,7 @@
   const buf = new Float32Array(1024);
   engine.onTick(e => {
     setNeedle(e.rpm);
+    moveParts(e.rpm);
     scopes.forEach(c => {
       const a = e.analysers[c.dataset.scope], g = c.getContext("2d"), W = c.width, H = c.height;
       g.clearRect(0, 0, W, H);
@@ -177,6 +210,6 @@
     if (m === "cyl") { engine.setCylinders(v); cfg.cyl = v; }
     if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
     if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
-    updateLab(); drawEngine();
+    updateLab(); drawEngine(); updatePhases();
   }));
 })();

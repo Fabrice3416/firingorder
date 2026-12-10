@@ -342,3 +342,21 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
 @media (max-width: 900px) { .engine3d { min-height: 360px; } }
 .switch:disabled { opacity: .35; cursor: not-allowed; }
 .stage-fallback { padding: 40px; font-family: var(--mono); }
+.motion-note { position: absolute; right: 16px; top: 16px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; background: var(--accent); color: var(--ink); padding: 4px 8px; }
+.motion-note[hidden] { display: none; }
+
+/* Criticism and key moments */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 2px solid var(--line); padding-top: 24px; }
+.gripes { list-style: none; counter-reset: g; margin: 0; padding: 0; }
+.gripes li { counter-increment: g; display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.gripes li::before { content: counter(g, decimal-leading-zero); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; background: var(--ink); color: var(--paper); text-align: center; padding: 6px 0; align-self: start; }
+.gripes b { font-family: var(--display); font-size: 24px; text-transform: uppercase; font-weight: 700; }
+.gripes span { font-size: 15px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--ink); }
+.timeline li { position: relative; padding: 0 0 18px 18px; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 4px; width: 16px; height: 16px; background: var(--accent); border: 2.5px solid var(--ink); }
+.timeline .year { font-family: var(--mono); font-weight: 500; font-size: 14px; background: var(--ink); color: var(--paper); padding: 1px 7px; }
+.timeline p { margin: 6px 0 0; font-size: 15px; }
+.sources { margin-top: 20px; font-size: 13px; color: var(--ink-2); }
+.sources a { color: var(--ink-2); }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 32px; } }

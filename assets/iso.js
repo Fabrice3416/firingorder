@@ -70,8 +70,10 @@
     const throws = perBank;
     const tp = (L - 6) / throws;
     parts.push({ id: 6, dz: -17, inner: true, call: { side: "r", at: [L - 4, W / 2, 14] }, draw: g => {
+      g.anim = { type: "spin", axis: [W / 2, 10.5] };                  // turns around its own axis
       for (let i = 0; i <= throws; i++) dr.box(g, 2 + i * tp, W / 2 - 1.5, 9, 2.6, 3, 3, COL.alu);
       for (let i = 0; i < throws; i++) dr.box(g, 4.6 + i * tp, W / 2 - 3, 7, tp - 2.6, 6, 7, COL.iron);
+      g.anim = null;
     } });
 
     parts.push({ id: 5, call: { side: "l", at: [2, W, 20] },
@@ -79,8 +81,12 @@
 
     parts.push({ id: 4, dz: 16, inner: true, call: { side: "l", at: [6, rows[rows.length - 1], 28] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) dr.cyl(g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
+        for (let i = 0; i < perBank; i++) {
+          g.anim = { type: "piston", cyl: V ? 2 * i + 1 + r : i + 1 };   // moves with the crank (3D view)
+          dr.cyl(g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
+        }
       });
+      g.anim = null;
     } });
 
     parts.push({ id: 3, dz: 34, call: { side: "r", at: [L - 5, W / 2, 36] }, draw: g => {
@@ -113,7 +119,11 @@
 
     parts.push({ id: 2, dz: 70, call: { side: "l", at: [6, rows[0], 43.5] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) dr.box(g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
+        for (let i = 0; i < perBank; i++) {
+          g.anim = { type: "spark", cyl: V ? 2 * i + 1 + r : i + 1 };     // lights up when its cylinder fires
+          dr.box(g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
+        }
+        g.anim = null;
       });
     } });
 

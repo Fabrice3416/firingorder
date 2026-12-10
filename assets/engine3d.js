@@ -23,7 +23,40 @@
     return Object.assign({ pts, col, n }, opts);
   }
   // Push faces, tagging them with the shape's own explode shift (out.spread), if the model set one.
-  const put = (out, f) => { f.spread = out.spread || [0, 0, 0]; out.push(f); return f; };
+  const put = (out, f) => { f.spread = out.spread || [0, 0, 0]; f.anim = out.anim || null; out.push(f); return f; };
+
+  // ---- Running engine: move the tagged parts for a given crank angle ----
+  // m = { angle (degrees, 0–720 for a 4-stroke cycle), phases: { cylinder or rotor number: firing angle }, period }
+  const FLASH = ["#ffc400", "#e3ad00", "#b88a00"];
+  const rotYZ = (p, c, a) => { const ca = Math.cos(a), sa = Math.sin(a), y = p[1] - c[0], z = p[2] - c[1];
+    return [p[0], c[0] + y * ca - z * sa, c[1] + y * sa + z * ca]; };
+  const rotN = (n, a) => { const ca = Math.cos(a), sa = Math.sin(a); return [n[0], n[1] * ca - n[2] * sa, n[1] * sa + n[2] * ca]; };
+  const since = (m, c) => (((m.angle - (m.phases[c] || 0)) % m.period) + m.period) % m.period; // degrees since this one fired
+  function animate(f, m) {
+    const a = f.anim;
+    if (a.type === "piston") {
+      const dz = 3.5 * (Math.cos((m.angle - (m.phases[a.cyl] || 0)) * DEG) - 1);   // top dead centre when it fires
+      const hot = since(m, a.cyl) < 50 && f.n[2] > 0.9;                           // flash on the crown
+      return { pts: f.pts.map(p => [p[0], p[1], p[2] + dz]), n: f.n, col: hot ? FLASH : f.col };
+    }
+    if (a.type === "spin") {
+      const t = m.angle * DEG;
+      return { pts: f.pts.map(p => rotYZ(p, a.axis, t)), n: rotN(f.n, t), col: f.col };
+    }
+    if (a.type === "spark") return { pts: f.pts, n: f.n, col: since(m, a.cyl) < 55 ? FLASH : f.col };
+    if (a.type === "rotor" || a.type === "lobe") {
+      const al = (m.angle - (m.phases[a.cyl] || 0)) * DEG;                         // eccentric shaft angle for this rotor
+      const off = [a.e * Math.sin(al), a.e * Math.cos(al)];
+      if (a.type === "lobe") {
+        const d = [a.centre[0] + off[0] - a.home[0], a.centre[1] + off[1] - a.home[1]];
+        return { pts: f.pts.map(p => [p[0], p[1] + d[0], p[2] + d[1]]), n: f.n, col: f.col };
+      }
+      const turn = -al / 3;                                                          // the rotor turns at a third of the shaft speed
+      return { pts: f.pts.map(p => { const q = rotYZ(p, a.centre, turn); return [q[0], q[1] + off[0], q[2] + off[1]]; }),
+        n: rotN(f.n, turn), col: since(m, a.cyl) < 50 && Math.abs(f.n[0]) > 0.9 ? FLASH : f.col };
+    }
+    return { pts: f.pts, n: f.n, col: f.col };
+  }
 
   // Turn an engine model into polygon faces, part by part.
   // model(drawer, cfg) returns parts; default is the piston engine of FiringOrderIso.
@@ -82,7 +115,7 @@
     const ctx = canvas.getContext("2d");
     const state = {
       yaw: ISO_YAW, pitch: ISO_PITCH, t: opts.exploded ? 1 : 0, target: opts.exploded ? 1 : 0,
-      highlight: null, hover: null, auto: !reduced, dirty: true, w: 0, h: 0, dpr: 1,
+      highlight: null, hover: null, auto: !reduced, dirty: true, w: 0, h: 0, dpr: 1, motion: null,
     };
     let parts = [], frames = null, centre = [0, 0, 0], radius = 1, drawn = [], raf = 0, anim = null;
 
@@ -140,13 +173,14 @@
       for (const p of parts) {
         if (p.inner && e < 0.35) continue; // pistons and crank are hidden inside the block when assembled
         for (const f of p.faces) {
-          const nv = viewDir(f.n);
+          const A = state.motion && f.anim ? animate(f, state.motion) : f;
+          const nv = viewDir(A.n);
           if (nv[2] <= 0.0001) continue; // facing away
           const o = [0, 1, 2].map(k => (p.off[k] + f.spread[k]) * e);
-          const vs = f.pts.map(q => view([q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]));
+          const vs = A.pts.map(q => view([q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]));
           const depth = vs.reduce((s, v) => s + v[2], 0) / vs.length;
           const b = dot(nv, LIGHT);
-          const col = f.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2];
+          const col = A.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2];
           list.push({ id: p.id, pts: vs.map(toScreen), depth, col, soft: f.soft });
         }
       }
@@ -220,6 +254,8 @@
       request();
     }
     function highlight(id) { state.highlight = id == null ? null : Number(id); request(); }
+    // Engine running: parts move for this crank angle. null puts everything back at rest.
+    function setMotion(m) { state.motion = m; if (m) state.auto = false; request(); }
     function resetView() { state.yaw = ISO_YAW; state.pitch = ISO_PITCH; request(); }
     const stopAuto = () => { state.auto = false; };
 
@@ -277,7 +313,7 @@
     new ResizeObserver(resize).observe(canvas);
     resize();
     setConfig(opts.cfg);
-    return { setConfig, setExploded, highlight, resetView, stopAuto };
+    return { setConfig, setExploded, highlight, resetView, stopAuto, setMotion };
   }
 
   window.FiringOrder3D = { create, supported: !!document.createElement("canvas").getContext && typeof Path2D === "function" };
