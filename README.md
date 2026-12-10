@@ -17,6 +17,10 @@ Static site: no build step and no server code. Open `index.html`, or upload the 
 
 Status: mockup v0.1, in French and English. Spec figures still to be checked.
 
+## Every change
+
+Run `python3 tools/stamp-assets.py` before committing. It adds a content fingerprint to each script and stylesheet URL, so visitors get the new files at once despite the long browser cache.
+
 ## Before going live
 
 1. Upload the folder to the subdomain on Hostinger (e.g. `firingorder.dev-dynamics.org`) and turn on the free SSL certificate.

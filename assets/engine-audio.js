@@ -8,7 +8,7 @@
 (function () {
   // ---- Worklet: runs on the audio thread -------------------------------------------------
   // The worklet lives in its own file, next to this script.
-  const WORKLET_URL = new URL("engine-worklet.js", document.currentScript.src).href;
+  const WORKLET_URL = new URL("engine-worklet.js?v=28cd09c7", document.currentScript.src).href;
 
   // ---- Engine layouts ---------------------------------------------------------------------
   // fires: crank angle (0–720°) of each combustion, in firing order.
