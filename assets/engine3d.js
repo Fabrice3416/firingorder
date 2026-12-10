@@ -23,7 +23,8 @@
     return Object.assign({ pts, col, n }, opts);
   }
   // Push faces, tagging them with the shape's own explode shift (out.spread), if the model set one.
-  const put = (out, f) => { f.spread = out.spread || [0, 0, 0]; f.anim = out.anim || null; out.push(f); return f; };
+  const put = (out, f) => { f.spread = out.spread || [0, 0, 0]; f.anim = out.anim || null; f.shape = out.shapeNo || 0; out.push(f); return f; };
+  const newShape = out => { out.shapeNo = (out.shapeNo || 0) + 1; }; // each box, cylinder or prism is one convex solid
 
   // ---- Running engine: move the tagged parts for a given crank angle ----
   // m = { angle (degrees, 0–720 for a 4-stroke cycle), phases: { cylinder or rotor number: firing angle }, period }
@@ -69,12 +70,14 @@
   function collect(cfg, model) {
     const drawer = {
       box(out, x, y, z, w, d, h, c) {
+        newShape(out);
         const v = [[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z], [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]];
         const ctr = [x + w / 2, y + d / 2, z + h / 2];
         [[4, 5, 6, 7], [0, 1, 2, 3], [0, 1, 5, 4], [3, 2, 6, 7], [1, 2, 6, 5], [0, 3, 7, 4]]
           .forEach(f => put(out, face(f.map(i => v[i]), c, ctr)));
       },
       cyl(out, cx, cy, z, r, h, c, ring) {
+        newShape(out);
         const ctr = [cx, cy, z + h / 2], bot = [], top = [];
         for (let i = 0; i < SEG; i++) {
           const a = i / SEG * 2 * Math.PI;
@@ -94,6 +97,7 @@
       },
       // Outline in the (y, z) plane, extruded along x from x0 over len (housings, rotors).
       prismX(out, outline, x0, len, c) {
+        newShape(out);
         const a = outline.map(([y, z]) => [x0, y, z]), b = outline.map(([y, z]) => [x0 + len, y, z]);
         const cy = outline.reduce((s, p) => s + p[0], 0) / outline.length, cz = outline.reduce((s, p) => s + p[1], 0) / outline.length;
         const ctr = [x0 + len / 2, cy, cz];
@@ -106,6 +110,7 @@
       },
       // Outline in the (x, z) plane, extruded along y (boxer cylinders and pistons lie across the engine).
       prismY(out, outline, y0, len, c) {
+        newShape(out);
         const a = outline.map(([x, z]) => [x, y0, z]), b = outline.map(([x, z]) => [x, y0 + len, z]);
         const cx = outline.reduce((s, p) => s + p[0], 0) / outline.length, cz = outline.reduce((s, p) => s + p[1], 0) / outline.length;
         const ctr = [cx, y0 + len / 2, cz];
@@ -191,23 +196,28 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Build the list of visible faces with their depth.
-      const list = [], e = ease(state.t);
+      // Group faces by solid. Each solid is convex, so its visible faces never overlap each other;
+      // only the order between solids matters.
+      const e = ease(state.t), shapes = new Map();
+      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      const toward = [sy * cp, cy * cp, sp];                      // world direction pointing at the viewer
       for (const p of parts) {
         if (p.inner && e < 0.35) continue; // pistons and crank are hidden inside the block when assembled
         for (const f of p.faces) {
           const A = state.motion && f.anim ? animate(f, state.motion) : f;
+          const o = [0, 1, 2].map(k => (p.off[k] + f.spread[k]) * e);
+          const world = A.pts.map(q => [q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]);
+          const key = p.id + ":" + f.shape;
+          let S = shapes.get(key);
+          if (!S) { S = { id: p.id, faces: [], lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }; shapes.set(key, S); }
+          for (const q of world) for (let k = 0; k < 3; k++) { if (q[k] < S.lo[k]) S.lo[k] = q[k]; if (q[k] > S.hi[k]) S.hi[k] = q[k]; }
           const nv = viewDir(A.n);
           if (nv[2] <= 0.0001) continue; // facing away
-          const o = [0, 1, 2].map(k => (p.off[k] + f.spread[k]) * e);
-          const vs = A.pts.map(q => view([q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]));
-          const depth = vs.reduce((s, v) => s + v[2], 0) / vs.length;
           const b = dot(nv, LIGHT);
-          const col = A.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2];
-          list.push({ id: p.id, pts: vs.map(toScreen), depth, col, soft: f.soft });
+          S.faces.push({ id: p.id, pts: world.map(q => toScreen(view(q))), col: A.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2], soft: f.soft });
         }
       }
-      list.sort((a, b) => a.depth - b.depth); // painter's order: farthest from the viewer first
+      const list = orderShapes([...shapes.values()], toward).flatMap(S => S.faces);
 
       drawn = [];
       const focus = state.highlight ?? state.hover;
@@ -253,6 +263,35 @@
         ctx.fillStyle = INK; ctx.fillText(String(i.id), x, i.ly + 1);
       }
       ctx.globalAlpha = 1;
+    }
+
+    // Order solids back to front. If two bounding boxes are apart along an axis, the one on the
+    // viewer's side of that gap is in front (exact for an orthographic view). Otherwise (parts that
+    // sit inside one another) fall back to the depth of their centres.
+    function orderShapes(list, v) {
+      const n = list.length, EPS = 0.05;
+      list.forEach(S => { S.depth = [0, 1, 2].reduce((d, k) => d + v[k] * (S.lo[k] + S.hi[k]) / 2, 0); S.after = []; S.need = 0; });
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const A = list[i], B = list[j];
+        let best = 0, order = 0;
+        for (let k = 0; k < 3; k++) {
+          const w = Math.abs(v[k]); if (w < 1e-6 || w <= best) continue;
+          if (A.hi[k] <= B.lo[k] + EPS) { best = w; order = v[k] > 0 ? -1 : 1; }      // A below B on this axis
+          else if (B.hi[k] <= A.lo[k] + EPS) { best = w; order = v[k] > 0 ? 1 : -1; }
+        }
+        if (order === -1) { A.after.push(B); B.need++; }        // draw A, then B
+        else if (order === 1) { B.after.push(A); A.need++; }
+      }
+      // Topological sort, farthest first among the solids that are free to go; break cycles by depth.
+      const out = [], left = new Set(list);
+      while (left.size) {
+        let pick = null;
+        for (const S of left) if (S.need === 0 && (!pick || S.depth < pick.depth)) pick = S;
+        if (!pick) for (const S of left) if (!pick || S.depth < pick.depth) pick = S;
+        left.delete(pick); out.push(pick);
+        for (const T of pick.after) T.need--;
+      }
+      return out;
     }
 
     const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
