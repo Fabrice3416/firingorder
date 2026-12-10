@@ -18,8 +18,8 @@ Status: mockup v0.1, in French and English. Spec figures still to be checked.
 
 ## Before going live
 
-1. Upload the folder to the subdomain on Hostinger (e.g. `firingorder.dev-dynamics.com`) and turn on the free SSL certificate.
-   If the subdomain is different, replace `https://firingorder.dev-dynamics.com` in the HTML pages, `sitemap.xml` and `robots.txt`.
+1. Upload the folder to the subdomain on Hostinger (e.g. `firingorder.dev-dynamics.org`) and turn on the free SSL certificate.
+   If the subdomain is different, replace `https://firingorder.dev-dynamics.org` in the HTML pages, `sitemap.xml` and `robots.txt`.
 2. Copy `api/config.example.php` to `api/config.php` on the server and fill it in. Never commit `config.php`.
 3. Fill in the parts marked "à compléter" / "to be completed" in the privacy and legal pages.
 4. To measure the audience, set `analytics` in `assets/config.js` and add the tool's host to the CSP in `.htaccess`.
