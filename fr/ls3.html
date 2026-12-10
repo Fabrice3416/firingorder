@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GM LS3 — Firing Order</title>
+<meta name="description" content="Le V8 GM LS3 de la Corvette et de la Camaro éclaté pièce par pièce : arbre à cames central, culbuteurs, et le grondement irrégulier du V8 américain.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/fr/ls3.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/ls3.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/ls3.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/ls3.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="GM LS3 — Firing Order">
+<meta property="og:description" content="Le V8 GM LS3 de la Corvette et de la Camaro éclaté pièce par pièce : arbre à cames central, culbuteurs, et le grondement irrégulier du V8 américain.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/fr/ls3.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — chaque moteur a sa voix">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=1bf31e02">
+</head>
+<body data-engine="ls3">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="index.html#moteurs" aria-current="page">Moteurs</a>
+    <a href="pieces.html">Les pièces</a>
+    <a href="#son">Le son</a>
+  </nav>
+  <div class="lang"><a href="ls3.html" aria-current="true" hreflang="fr">FR</a><a href="../en/ls3.html" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Moteurs</a> / General Motors / LS3</div>
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>04</b> — General Motors · 2008 – 2015</div>
+    <h1 style="margin-top:14px">LS3</h1>
+    <div class="sub">V8 · 6,2 L · atmosphérique · soupapes culbutées</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">Le V8 de la Corvette C6 et de la Camaro SS. Un seul arbre à cames au milieu du bloc, deux soupapes par cylindre et 6,2 litres : une recette simple et ancienne, devenue le moteur préféré des « swaps » du monde entier.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Fiche technique</span><span>LS3</span></div>
+    <div class="row"><span>Architecture</span><span>V8 à 90°, 16 s.</span></div>
+    <div class="row"><span>Cylindrée</span><span>6 162 cm³</span></div>
+    <div class="row"><span>Alésage × course</span><span>103,25 × 92 mm</span></div>
+    <div class="row"><span>Compression</span><span>10,7 : 1</span></div>
+    <div class="row"><span>Puissance</span><span>436 ch (430 hp)</span></div>
+    <div class="row"><span>Couple</span><span>575 à 580 N·m</span></div>
+    <div class="row"><span>Ordre d'allumage</span><span>1-8-7-2-6-5-4-3</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="Vue">
+      <button type="button" id="b-assembled" aria-pressed="false">Assemblé</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Éclaté</button>
+      <button type="button" id="b-reset" hidden>Recentrer</button>
+    </div>
+    <div id="engine" style="height:100%;padding:56px 12px 36px"></div>
+    <div class="stage-note" id="stage-note">Vue isométrique · GM LS3 d'origine</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Nomenclature — 10 ensembles</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Compte-tours">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Régime</span><span id="rpm-read">0 tr/min</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Démarrer</button>
+        <button type="button" id="b-gas" class="btn ghost" disabled>Gaz <small>(maintenir · espace)</small></button>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Régime stabilisé</span><span id="target-read">850 tr/min</span></label>
+      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Régime stabilisé" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Réputation</div>
+  <h2 style="margin:10px 0 28px">Pourquoi tout le monde en veut un</h2>
+  <div class="why">
+    <div><div class="k">01 — La simplicité</div><h3 style="margin:10px 0">Un seul arbre à cames</h3><p>Un arbre à cames central et des tiges pour pousser les soupapes : le moteur est compact, bas et léger pour 6,2 litres, avec peu de pièces à régler.</p></div>
+    <div><div class="k">02 — Le couple</div><h3 style="margin:10px 0">La force dès le ralenti</h3><p>Avec sa grosse cylindrée, il pousse fort dès les bas régimes, sans turbo : pas besoin de le faire hurler pour avancer.</p></div>
+    <div><div class="k">03 — Le swap</div><h3 style="margin:10px 0">Le moteur de tous les projets</h3><p>Vendu neuf « en caisse » par Chevrolet, facile à loger et à trouver, il est greffé dans des voitures de toutes origines, des vieilles américaines aux japonaises.</p></div>
+  </div>
+</section>
+
+<section class="section" id="verdict" style="padding-top:0">
+  <div class="split">
+    <div>
+      <div class="eyebrow">Les critiques</div>
+      <h2 style="margin:10px 0 24px">Ce qu'on lui reproche</h2>
+      <ol class="gripes">
+        <li><b>Une technologie ancienne</b><span>Tiges de culbuteurs et deux soupapes par cylindre : une architecture héritée des années 1950, qui limite le régime et la respiration à haut régime.</span></li>
+        <li><b>Les guides de soupapes</b><span>Des propriétaires signalent une usure des guides qui fait brûler de l'huile après plusieurs dizaines de milliers de kilomètres : une réparation coûteuse.</span></li>
+        <li><b>Ressorts et poussoirs</b><span>Les ressorts de soupapes d'origine supportent mal les hauts régimes répétés, et un poussoir à rouleau qui casse peut abîmer l'arbre à cames.</span></li>
+        <li><b>Assoiffé</b><span>6,2 litres, ça boit, surtout en ville.</span></li>
+        <li><b>Trop sage d'origine</b><span>Les silencieux d'origine étouffent son grondement : beaucoup changent l'échappement pour vraiment entendre le V8.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="eyebrow">Histoire</div>
+      <h2 style="margin:10px 0 24px">Événements marquants</h2>
+      <ol class="timeline">
+        <li><span class="year">2008</span><p>Arrivée dans la Corvette C6 : 430 hp, contre 400 pour le LS2 qu'il remplace.</p></li>
+        <li><span class="year">2010</span><p>Moteur de la nouvelle Camaro SS en boîte manuelle (la version automatique reçoit le L99).</p></li>
+        <li><span class="year">Années 2010</span><p>Chevrolet le vend neuf « en caisse » : il devient la star des swaps, greffé dans des voitures de toutes origines.</p></li>
+        <li><span class="year">2014</span><p>La Corvette C7 passe au LT1, la génération suivante de V8.</p></li>
+        <li><span class="year">2015</span><p>Dernière année de la Camaro SS à moteur LS3.</p></li>
+        <li><span class="year">Aujourd'hui</span><p>Toujours vendu par Chevrolet Performance comme moteur de remplacement.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="sources">Sources : <a href="https://www.chevrolet.com/performance/crate-engines/ls3" rel="noopener">Chevrolet Performance — LS3</a> · <a href="https://gmauthority.com/blog/gm/gm-engines/ls3/" rel="noopener">GM Authority — LS3</a> · <a href="https://www.corvetteactioncenter.com/specs/c6/2011-corvette/2011-corvette-ls3-engine.html" rel="noopener">Corvette Action Center — 2011 LS3</a> · <a href="https://www.carwhere.com/chevrolet/engines/ls3" rel="noopener">CarWhere — LS3 known problems</a></p>
+</section>
+
+<section class="section" id="son" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">Le son, pièce par pièce</div><h2 style="margin-top:10px">Écouter les sources</h2></div>
+    <div class="eyebrow">Activez ou coupez chaque source</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Explosions"></button></div><div class="name">Explosions</div><p>Huit combustions tous les deux tours, qui alternent irrégulièrement entre les deux rangées : le fameux grondement « glouglou » du V8.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Admission"></button></div><div class="name">Admission</div><p>L'air aspiré par le papillon. Il souffle plus fort quand on appuie.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Distribution"></button></div><div class="name">Distribution</div><p>Un arbre à cames central pousse les 16 soupapes par des tiges et des culbuteurs : un cliquetis plus mécanique.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Suralimentation</div><p>Aucune d'origine. Choisissez un compresseur (il chante) ou des turbos (ils sifflent) dans le Laboratoire.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Échappement"></button></div><div class="name">Échappement</div><p>Les mêmes explosions, transformées par les tubes et le silencieux.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Oscilloscope en direct" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="eyebrow">Laboratoire</div>
+  <h2 style="margin:10px 0 28px">Modifier le moteur</h2>
+  <div class="mods">
+    <div class="mod"><label>Nombre de cylindres</label><div class="seg" data-mod="cyl"><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button><button type="button" data-v="8" aria-pressed="true">8</button></div></div>
+    <div class="mod"><label>Suralimentation</label><div class="seg" data-mod="turbo"><button type="button" data-v="aucune" aria-pressed="true">Aucune</button><button type="button" data-v="compresseur">Compresseur</button><button type="button" data-v="biseq">Biturbo</button></div></div>
+    <div class="mod"><label>Échappement</label><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Origine</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Droit</button></div></div>
+  </div>
+  <div class="lab-read" id="lab-read">Configuration : V8 cross-plane · ordre d'allumage 1-8-7-2-6-5-4-3 · atmosphérique · échappement d'origine</div>
+</section>
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">Et maintenant</div>
+    <h2 style="margin:12px 0 18px">Comprendre chaque pièce, une par une.</h2>
+    <p style="max-width:48ch">Bielle, joint de culasse, turbo : ce qu'elles font, comment elles lâchent, et le bruit qu'elles font en panne.</p>
+    <div class="actions"><a class="btn" href="pieces.html">Voir les pièces</a><a class="btn ghost-dark" href="index.html#proposer">Proposer le prochain moteur</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — un projet DevDynamics</span>
+  <nav class="foot-links" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/iso.js?v=54b5ae6c"></script>
+<script src="../assets/engine3d.js?v=0f205221"></script>
+<script src="../assets/engine-audio.js?v=421d3cb1"></script>
+<script src="../assets/page-engine.js?v=45a13809"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+</body>
+</html>

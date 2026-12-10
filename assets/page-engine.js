@@ -9,7 +9,7 @@
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
-      names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -18,7 +18,7 @@
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
-      names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -35,6 +35,17 @@
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
       tach: { max: 8000, red: 6800 }, limiter: 7000, iso: true,
+    },
+    "ls3": {
+      stock: { cyl: 8, turbo: "aucune", exhaust: "origine", ohv: true },
+      model: null, names: (c, l) => FiringOrderIso.partNames(Object.assign({ ohv: true }, c), l),
+      stockName: { fr: "GM LS3 d'origine", en: "Stock GM LS3" },
+      modName: { fr: "Moteur modifié — ce n'est plus un LS3 d'origine", en: "Modified engine — no longer a stock LS3" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Alu, chemises fonte", 6: "Fonte nodulaire", 7: "Alu", 8: "Fonte", 9: "Acier", 10: "Acier", 11: "Alu" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Alu, iron liners", 6: "Nodular iron", 7: "Alu", 8: "Cast iron", 9: "Steel", 10: "Steel", 11: "Alu" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "tiges-culbuteurs", 10: "echappement", 11: "compresseur" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "supercharger" } },
+      tach: { max: 8000, red: 6600 }, limiter: 6600, iso: true,
     },
     "13b": {
       stock: { cyl: "r2", turbo: "biseq", exhaust: "origine" },

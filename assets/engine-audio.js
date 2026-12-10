@@ -51,6 +51,8 @@
     aucune: null,
     simple: { spoolFrom: 3200, spoolSpan: 2200, lag: 0.7, pitch: [1800, 7200], units: 1 },
     biseq:  { spoolFrom: 1600, spoolSpan: 2400, lag: 0.35, pitch: [2400, 8400], units: 2, second: 4000 },
+    // Belt-driven supercharger: boost is immediate and its whine is tied to engine speed, not to boost.
+    compresseur: { sc: true, lag: 0.05, units: 1 },
   };
 
   function makeNoise(ctx) {
@@ -228,13 +230,16 @@
       // turbo spool
       const T = TURBO[this.turboMode];
       let b1 = 0, b2 = 0;
-      if (T) {
+      if (T && T.sc) {
+        b1 = this.throttle * Math.min(1, 0.35 + this.rpm / 6000);
+        if (this.faults.noBoost) b1 = Math.min(b1, 0.15);
+      } else if (T) {
         const spool = Math.max(0, Math.min(1, (this.rpm - T.spoolFrom) / T.spoolSpan)) * this.throttle;
         b1 = this.faults.noBoost ? Math.min(spool, 0.15) : spool;
         b2 = T.units === 2 ? Math.max(0, Math.min(1, (this.rpm - T.second) / 1200)) * this.throttle : 0;
       }
       const k = T ? Math.min(1, dt / T.lag) : 1;
-      if (closing && this.boost > 0.35 && T) this.blowOff(this.boost);
+      if (closing && this.boost > 0.35 && T && !T.sc) this.blowOff(this.boost);
       this.boost += (b1 - this.boost) * (closing ? 1 : k);
       this.boost2 += (b2 - this.boost2) * (closing ? 1 : k);
 
@@ -244,9 +249,19 @@
       this.core.parameters.get("cut").setValueAtTime(this.cut ? 1 : 0, t);
       this.inBp.frequency.setTargetAtTime(220 + r * 0.12 + this.throttle * 500, t, 0.03);
       this.inLevel.gain.setTargetAtTime(0.02 + 0.22 * this.throttle * (0.3 + r / 7000), t, 0.03);
-      const P = T ? T.pitch : [0, 0];
+      const P = T && T.pitch ? T.pitch : [0, 0];
       [this.boost, this.boost2].forEach((b, i) => {
-        const w = this.whistles[i], f = P[0] + (P[1] - P[0]) * b * (0.6 + 0.4 * r / 7000) * (i ? 1.18 : 1);
+        const w = this.whistles[i];
+        if (T && T.sc) {
+          // supercharger whine: pitch follows the crank through the belt, heard even off boost
+          const on = i === 0 ? 1 : 0, f = 380 + r * 0.85;
+          w.o.frequency.setTargetAtTime(f, t, 0.03);
+          w.bp.frequency.setTargetAtTime(f * 0.5, t, 0.03);
+          w.g.gain.setTargetAtTime(on * (0.012 + 0.04 * (0.3 + b) * Math.min(1, r / 3000)), t, 0.04);
+          w.ga.gain.setTargetAtTime(on * b * 0.12, t, 0.04);
+          return;
+        }
+        const f = P[0] + (P[1] - P[0]) * b * (0.6 + 0.4 * r / 7000) * (i ? 1.18 : 1);
         w.o.frequency.setTargetAtTime(Math.max(200, f), t, 0.05);
         w.bp.frequency.setTargetAtTime(Math.max(200, f * 0.5), t, 0.05);
         w.g.gain.setTargetAtTime(b * 0.035, t, 0.05);

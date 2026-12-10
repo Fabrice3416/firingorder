@@ -19,6 +19,9 @@
     admission:       { rpm: 950, fault: { hiss: 0.9 } },
     collecteur:      { rpm: 1000, fault: { exhaustLeak: 0.8 } },
     turbo:           { rpm: 2000, rev: true, fault: { whine: 1, noBoost: true } },
+    // Pushrod V8 (GM LS3)
+    "tiges-culbuteurs": { cyl: 8, turbo: "aucune", rpm: 1200, valves: true, fault: { tick: 4.5, knock: 0.12 } },
+    compresseur:        { cyl: 8, turbo: "compresseur", rpm: 1500, rev: true, fault: { squeal: 0.9, noBoost: true } },
     intercooler:     { rpm: 2000, rev: true, fault: { hiss: 1.2, noBoost: true } },
     echappement:     { rpm: 1100, rev: true, fault: { exhaustLeak: 1 }, faultExhaust: "droit" },
     // Rotary (Mazda 13B): two rotors, no valves. Rotor 1 fires at k = 0 and 2, rotor 2 at k = 1 and 3.
@@ -32,6 +35,7 @@
   const EN = { rings: "segments", "connecting-rod": "bielle", crankshaft: "vilebrequin", flywheel: "volant", "oil-pan": "carter",
     "cylinder-head": "culasse", "head-gasket": "joint-culasse", valves: "soupapes", camshaft: "arbre-a-cames", timing: "distribution",
     "spark-plug": "bougie", coil: "bobine", injector: "injecteur", intake: "admission", manifold: "collecteur", exhaust: "echappement",
+    pushrods: "tiges-culbuteurs", supercharger: "compresseur",
     "rotor-housing": "carter-rotor", "apex-seals": "joints-apex", "eccentric-shaft": "arbre-excentrique", "side-housings": "carters-lateraux" };
 
   const engine = new FiringOrderAudio.EngineAudio();
@@ -46,8 +50,8 @@
     clear(); reset(); current = key;
     btn.setAttribute("aria-pressed", "true"); btn.textContent = btn.textContent.replace("▶", "■");
     const S = SOUNDS[EN[id] || id], broken = mode === "panne";
-    engine.setCylinders(S.cyl || 6); engine.setTurbo("biseq");
-    engine.limiter = S.cyl ? 8200 : 7000;
+    engine.setCylinders(S.cyl || 6); engine.setTurbo(S.turbo || "biseq");
+    engine.limiter = typeof S.cyl === "string" ? 8200 : S.cyl === 8 ? 6600 : 7000;
     engine.setExhaust(broken && S.faultExhaust ? S.faultExhaust : "origine");
     engine.setEnabled("distribution", !!S.valves);
     engine.setFaults(broken ? S.fault : {});

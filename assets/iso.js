@@ -106,6 +106,20 @@
       dr.cyl(g, 3, W + 12.5, 7, 2.2, 1.5, COL.black);
     } });
 
+    // Belt-driven supercharger: on top of the V on a V8, on the intake side of an inline engine.
+    if (cfg.turbo === "compresseur") {
+      parts.push(V
+        ? { id: 11, dz: 86, call: { side: "r", at: [L - 8, W / 2, 46] }, draw: g => {
+            dr.box(g, 6, 9, 37, L - 12, W - 18, 8, COL.alu);
+            dr.box(g, 8, 11, 45, L - 16, W - 22, 2, COL.red);
+            if (dr.cylX) dr.cylX(g, W / 2, 41, -3, 9, 3.2, COL.black);
+          } }
+        : { id: 11, dy: -22, call: { side: "l", at: [10, -6, 27] }, draw: g => {
+            dr.box(g, 8, -9, 22, L - 16, 6, 9, COL.alu);
+            dr.box(g, 8, -10, 30, L - 16, 1, 1, COL.red);
+          } });
+    }
+
     const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
@@ -131,32 +145,38 @@
   }
 
   // Names of each numbered part for a configuration (used by the page's legend).
-  function partNames(cfg, lang) {
+  function basePartNames(cfg, lang) {
     const n = cfg.cyl || 6, nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
     if (lang === "en") return {
       1: n === 8 ? "Valve covers ×2" : "Valve cover",
       2: `Ignition coils ×${n}`,
-      3: n === 8 ? "Cylinder heads ×2 and intake" : `Cylinder head, ${n * 4} valves`,
+      3: cfg.ohv ? `Cylinder heads${n === 8 ? " ×2" : ""}, ${n * 2} valves${n === 8 ? ", and intake" : ""}` : n === 8 ? "Cylinder heads ×2 and intake" : `Cylinder head, ${n * 4} valves`,
       4: `Pistons and connecting rods ×${n}`,
       5: n === 8 ? "V engine block" : "Engine block",
       6: `Crankshaft, ${n === 8 ? 5 : n + 1} main bearings`,
       7: "Oil pan",
       8: nT === 2 ? "Manifold and 2 turbos" : nT === 1 ? "Manifold and 1 turbo" : "Exhaust manifold",
-      9: "Timing belt",
+      9: cfg.ohv ? "Timing chain and cam-in-block (pushrods)" : "Timing belt",
       10: cfg.exhaust === "droit" ? "Straight-pipe exhaust" : cfg.exhaust === "sport" ? "Sport exhaust" : "Exhaust and muffler",
     };
     return {
       1: n === 8 ? "Couvre-culasses ×2" : "Couvre-culasse",
       2: `Bobines d'allumage ×${n}`,
-      3: n === 8 ? "Culasses ×2 et admission" : `Culasse ${n * 4} soupapes`,
+      3: cfg.ohv ? `Culasse${n === 8 ? "s ×2" : ""}, ${n * 2} soupapes${n === 8 ? ", et admission" : ""}` : n === 8 ? "Culasses ×2 et admission" : `Culasse ${n * 4} soupapes`,
       4: `Pistons et bielles ×${n}`,
       5: n === 8 ? "Bloc moteur en V" : "Bloc moteur",
       6: `Vilebrequin, ${n === 8 ? 5 : n + 1} paliers`,
       7: "Carter d'huile",
       8: nT === 2 ? "Collecteur et 2 turbos" : nT === 1 ? "Collecteur et 1 turbo" : "Collecteur d'échappement",
-      9: "Distribution par courroie",
+      9: cfg.ohv ? "Distribution par chaîne, arbre à cames central (culbuteurs)" : "Distribution par courroie",
       10: cfg.exhaust === "droit" ? "Échappement droit" : cfg.exhaust === "sport" ? "Échappement sport" : "Échappement et silencieux",
     };
+  }
+
+  function partNames(cfg, lang) {
+    const names = basePartNames(cfg, lang);
+    if (cfg.turbo === "compresseur") names[11] = lang === "en" ? "Supercharger (belt-driven)" : "Compresseur volumétrique (entraîné par courroie)";
+    return names;
   }
 
   function renderEngine(svgHost, opts) {
