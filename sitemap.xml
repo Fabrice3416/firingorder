@@ -140,4 +140,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/f20c.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/f20c.html"/>
   </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/fr/tdi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/tdi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/tdi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/tdi.html"/>
+  </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/en/tdi.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/tdi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/tdi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/tdi.html"/>
+  </url>
 </urlset>

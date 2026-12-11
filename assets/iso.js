@@ -55,7 +55,7 @@
   // dr = drawer: { box(g, x, y, z, w, d, h, colors), cyl(g, cx, cy, z, r, h, colors, ring) }.
   // The SVG view draws with it; the 3D view collects the same shapes as polygons.
   function buildEngine(dr, cfg) {
-    const cylN = cfg.cyl === "v8f" ? 8 : (cfg.cyl || 6), V = cylN === 8;   // "v8f": flat-plane V8, same block
+    const cylN = cfg.cyl === "v8f" ? 8 : cfg.cyl === "d4" ? 4 : (cfg.cyl || 6), V = cylN === 8;   // "v8f": flat-plane V8, "d4": inline-4 diesel
     const L = cylN === 4 ? 42 : V ? 46 : 60;     // length along the crank
     const W = V ? 30 : 20;                        // width across the engine
     const perBank = V ? cylN / 2 : cylN;
@@ -139,7 +139,7 @@
       });
     } });
 
-    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : (cfg.turbo === "simple" || cfg.turbo === "vnt") ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
       if (nT === 2) { dr.cyl(g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
@@ -167,7 +167,7 @@
 
   // Names of each numbered part for a configuration (used by the page's legend).
   function basePartNames(cfg, lang) {
-    const n = cfg.cyl === "v8f" ? 8 : (cfg.cyl || 6), nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const n = cfg.cyl === "v8f" ? 8 : cfg.cyl === "d4" ? 4 : (cfg.cyl || 6), nT = cfg.turbo === "biseq" ? 2 : (cfg.turbo === "simple" || cfg.turbo === "vnt") ? 1 : 0;
     if (lang === "en") return {
       1: n === 8 ? "Valve covers ×2" : "Valve cover",
       2: `Ignition coils ×${n}`,

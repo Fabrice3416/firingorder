@@ -8,7 +8,7 @@
 (function () {
   // ---- Worklet: runs on the audio thread -------------------------------------------------
   // The worklet lives in its own file, next to this script.
-  const WORKLET_URL = new URL("engine-worklet.js?v=28cd09c7", document.currentScript.src).href;
+  const WORKLET_URL = new URL("engine-worklet.js?v=fcb56382", document.currentScript.src).href;
 
   // ---- Engine layouts ---------------------------------------------------------------------
   // fires: crank angle (0–720°) of each combustion, in firing order.
@@ -33,6 +33,12 @@
         fires: uneq ? [0, 166, 360, 552] : [0, 180, 360, 540],
         amp: uneq ? [1.05, 0.74, 1.1, 0.8] : [1, 0.97, 1, 0.97],
         tau: uneq ? [0.95, 1.35, 0.9, 1.4] : [1.05, 1.05, 1.05, 1.05], lope: uneq ? 0.25 : 0 };
+    }
+    if (cyl === "d4") {
+      // Inline-4 diesel: compression ignition. No spark: the injected fuel lights on its own after a
+      // short delay and burns all at once, hence the metallic clatter (clatter) on top of the beat.
+      return { label: en ? "inline-4 diesel" : "4 en ligne diesel", order: "1-3-4-2",
+        fires: [0, 180, 360, 540], amp: [1, 0.95, 1, 0.96], tau: [0.8, 0.8, 0.8, 0.8], rasp: 0.4, clatter: 1 };
     }
     if (cyl === 4) {
       return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
@@ -69,6 +75,8 @@
   const TURBO = {
     aucune: null,
     simple: { spoolFrom: 3200, spoolSpan: 2200, lag: 0.7, pitch: [1800, 7200], units: 1 },
+    // Small diesel turbo (variable geometry on many TDIs): boost from low revs, a softer whistle.
+    vnt:    { spoolFrom: 1300, spoolSpan: 1400, lag: 0.45, pitch: [1500, 6000], units: 1 },
     biseq:  { spoolFrom: 1600, spoolSpan: 2400, lag: 0.35, pitch: [2400, 8400], units: 2, second: 4000 },
     // Belt-driven supercharger: boost is immediate and its whine is tied to engine speed, not to boost.
     compresseur: { sc: true, lag: 0.05, units: 1 },
@@ -123,7 +131,7 @@
     async build() {
       const ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
       await ctx.audioWorklet.addModule(WORKLET_URL);
-      this.core = new AudioWorkletNode(ctx, "engine-core", { numberOfInputs: 0, numberOfOutputs: 2, outputChannelCount: [1, 1] });
+      this.core = new AudioWorkletNode(ctx, "engine-core", { numberOfInputs: 0, numberOfOutputs: 3, outputChannelCount: [1, 1, 1] });
 
       this.master = ctx.createGain(); this.master.gain.value = 0;
       const comp = ctx.createDynamicsCompressor();
@@ -144,6 +152,9 @@
       this.gExplosions = bus("explosions");
       const blockLp = ctx.createBiquadFilter(); blockLp.type = "lowpass"; blockLp.frequency.value = 900;
       dc.connect(blockLp).connect(this.gExplosions);
+      // Diesel clatter: its own path, so the block filter doesn't swallow it (heard with the explosions).
+      const clatHp = ctx.createBiquadFilter(); clatHp.type = "highpass"; clatHp.frequency.value = 1200;
+      this.core.connect(clatHp, 2).connect(this.gExplosions);
 
       // C — valvetrain ticks
       this.gDistribution = bus("distribution");
@@ -206,7 +217,7 @@
       // two valve closures per cylinder per 720° cycle
       const valves = [];
       if (L.valves !== false) L.fires.forEach(a => { valves.push((a + 250) % 720, (a + 470) % 720); });
-      this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves, rasp: L.rasp, lope: L.lope };
+      this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves, rasp: L.rasp, lope: L.lope, clatter: L.clatter || 0 };
       this.postCfg();
       return L;
     }

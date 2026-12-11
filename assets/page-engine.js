@@ -9,7 +9,7 @@
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
-      names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", vnt: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -18,7 +18,7 @@
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
-      names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", vnt: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -80,6 +80,24 @@
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "tiges-culbuteurs", 10: "echappement", 11: "compresseur" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "supercharger" } },
       tach: { max: 8000, red: 6600 }, limiter: 6600, iso: true,
+    },
+    "tdi": {
+      stock: { cyl: "d4", turbo: "vnt", exhaust: "origine" },
+      // No official firing order or rev limit was found: the page states only what is sure.
+      orderLabel: { fr: "une explosion tous les demi-tours", en: "one combustion every half turn" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), c.cyl === "d4"
+        ? (l === "en" ? { 2: "Glow plugs ×4 (no spark plugs)", 3: "Cylinder head", 6: "Crankshaft", 9: "Timing belt" }
+                      : { 2: "Bougies de préchauffage ×4 (pas de bougies d'allumage)", 3: "Culasse", 6: "Vilebrequin", 9: "Distribution par courroie" })
+        : {}),
+      stockName: { fr: "Volkswagen 1.9 TDI 90 ch d'origine", en: "Stock Volkswagen 1.9 TDI 90 PS" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 1.9 TDI d'origine", en: "Modified engine — no longer a stock 1.9 TDI" },
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "—", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "—", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bougie", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "spark-plug", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
+      // Approximate dial: peak power comes at 3,750-4,000 rpm; no official red line was found.
+      tach: { max: 6000, red: 4500 }, limiter: 4700, iso: true,
     },
     "f20c": {
       stock: { cyl: 4, turbo: "aucune", exhaust: "origine", vtec: true }, vtecAt: 5850,
