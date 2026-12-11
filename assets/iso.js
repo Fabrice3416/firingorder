@@ -55,7 +55,7 @@
   // dr = drawer: { box(g, x, y, z, w, d, h, colors), cyl(g, cx, cy, z, r, h, colors, ring) }.
   // The SVG view draws with it; the 3D view collects the same shapes as polygons.
   function buildEngine(dr, cfg) {
-    const cylN = cfg.cyl || 6, V = cylN === 8;
+    const cylN = cfg.cyl === "v8f" ? 8 : (cfg.cyl || 6), V = cylN === 8;   // "v8f": flat-plane V8, same block
     const L = cylN === 4 ? 42 : V ? 46 : 60;     // length along the crank
     const W = V ? 30 : 20;                        // width across the engine
     const perBank = V ? cylN / 2 : cylN;
@@ -167,7 +167,7 @@
 
   // Names of each numbered part for a configuration (used by the page's legend).
   function basePartNames(cfg, lang) {
-    const n = cfg.cyl || 6, nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const n = cfg.cyl === "v8f" ? 8 : (cfg.cyl || 6), nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
     if (lang === "en") return {
       1: n === 8 ? "Valve covers ×2" : "Valve cover",
       2: `Ignition coils ×${n}`,

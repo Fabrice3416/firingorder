@@ -38,6 +38,16 @@
       return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
     }
+    if (cyl === "v8f") {
+      // Flat-plane V8 (Ferrari F136): the crank throws sit at 0 and 180 degrees, like two inline-4s
+      // on one crank. Firing alternates evenly between the banks, so each exhaust bank gets a steady
+      // pulse every 180 degrees: no burble, a sharp, high-pitched howl. Ferrari publishes no firing
+      // order, so the page only says it alternates; phaseOrder is a valid flat-plane sequence in the
+      // 3D model's numbering (odd cylinders on one bank, even on the other), used for the animation.
+      return { label: en ? "flat-plane V8" : "V8 à vilebrequin plat", order: en ? "alternating from bank to bank" : "alterné d'une rangée à l'autre", phaseOrder: "2-1-6-5-8-7-4-3",
+        fires: [0, 90, 180, 270, 360, 450, 540, 630],
+        amp: [1, 0.97, 1, 0.97, 1, 0.97, 1, 0.97], tau: [0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72], rasp: 0.3 };
+    }
     if (cyl === 8) {
       // Cross-plane V8, 1-8-7-2-6-5-4-3. Odd cylinders on the left bank, even on the right:
       // the banks fire L R L R R L R L, an uneven pattern per pipe that makes the burble.

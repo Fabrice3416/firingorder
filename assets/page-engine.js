@@ -81,6 +81,21 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "supercharger" } },
       tach: { max: 8000, red: 6600 }, limiter: 6600, iso: true,
     },
+    "f136": {
+      stock: { cyl: "v8f", turbo: "aucune", exhaust: "origine" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 3: "Cylinder heads ×2 (32 valves) and variable intake", 7: "Dry-sump oil system", 9: "Timing chains" }
+        : { 3: "Culasses ×2 (32 soupapes) et admission variable", 7: "Carter sec", 9: "Distribution par chaînes" },
+        c.cyl === "v8f" ? (l === "en" ? { 6: "Flat-plane crankshaft (180°)" } : { 6: "Vilebrequin plat (manetons à 180°)" }) : {}),
+      stockName: { fr: "Ferrari F136 d'origine (458 Italia)", en: "Stock Ferrari F136 (458 Italia)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un F136 d'origine", en: "Modified engine — no longer a stock F136" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust" } },
+      tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
+    },
     "13b": {
       stock: { cyl: "r2", turbo: "biseq", exhaust: "origine" },
       model: window.FiringOrderRotary && FiringOrderRotary.buildRotary, names: (c, l) => FiringOrderRotary.rotaryNames(c, l),
@@ -187,7 +202,7 @@
       L.order.split("-").forEach((r, k) => { phases[Number(r.slice(1))] = L.fires[k] % 360; });
     } else {                  // cylinder number -> crank angle of its combustion, in firing order
       period = 720;
-      L.order.split("-").forEach((c, k) => { phases[Number(c)] = L.fires[k]; });
+      (L.phaseOrder || L.order).split("-").forEach((c, k) => { phases[Number(c)] = L.fires[k]; });
     }
   };
   updatePhases();

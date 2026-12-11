@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrari F136 — Firing Order</title>
+<meta name="description" content="The Ferrari F136 V8 from the 458 Italia, exploded piece by piece: flat-plane crank, 9,000 rpm and the howl of a V8 that sounds like two four-cylinders.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/f136.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/f136.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/f136.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/f136.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Ferrari F136 — Firing Order">
+<meta property="og:description" content="The Ferrari F136 V8 from the 458 Italia, exploded piece by piece: flat-plane crank, 9,000 rpm and the howl of a V8 that sounds like two four-cylinders.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/f136.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=c6673d39">
+</head>
+<body data-engine="f136">
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html#engines" aria-current="page">Engines</a>
+    <a href="parts.html">The parts</a>
+    <a href="#sound">The sound</a>
+  </nav>
+  <div class="lang"><a href="../fr/f136.html" hreflang="fr">FR</a><a href="f136.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<div class="crumbs"><a href="index.html">Engines</a> / Ferrari / F136</div>
+<!-- switch:start -->
+<nav class="engine-switch" aria-label="Switch engine"><span class="sw-label">Switch engine</span><div class="sw-groups"><div class="sw-group"><span class="sw-cat">Inline</span><div class="sw-list"><a href="2jz-gte.html"><small>Toyota</small>2JZ-GTE</a><a href="rb26dett.html"><small>Nissan</small>RB26DETT</a><a href="b18c.html"><small>Honda</small>B18C</a></div></div><div class="sw-group"><span class="sw-cat">V engines</span><div class="sw-list"><a href="ls3.html"><small>General Motors</small>LS3</a><a href="f136.html" aria-current="page"><small>Ferrari</small>F136</a></div></div><div class="sw-group"><span class="sw-cat">Flat (boxer)</span><div class="sw-list"><a href="ej20.html"><small>Subaru</small>EJ20</a></div></div><div class="sw-group"><span class="sw-cat">Rotary</span><div class="sw-list"><a href="13b-rew.html"><small>Mazda</small>13B-REW</a></div></div></div></nav>
+<!-- switch:end -->
+
+<section class="engine-head">
+  <div>
+    <div class="eyebrow"><b>07</b> — Ferrari · 2009 – 2015</div>
+    <h1 style="margin-top:14px">F136</h1>
+    <div class="sub">90° V8 · 4.5 L · naturally aspirated · flat-plane crank</div>
+    <p style="max-width:52ch;font-size:18px;margin-top:18px">The V8 of the Ferrari 458 Italia. A flat-plane crank, direct injection and 9,000 rpm: 570 PS with no turbo, 127 PS per liter. Unlike the LS3 it doesn't rumble: it howls, like two four-cylinders singing together.</p>
+  </div>
+  <div class="specs">
+    <div class="title"><span>Spec sheet</span><span>F136 · 458 Italia</span></div>
+    <div class="row"><span>Layout</span><span>90° V8, 32 v., flat-plane crank</span></div>
+    <div class="row"><span>Displacement</span><span>4,497 cc</span></div>
+    <div class="row"><span>Bore × stroke</span><span>94 × 81 mm</span></div>
+    <div class="row"><span>Compression</span><span>12.5 : 1</span></div>
+    <div class="row"><span>Power</span><span>570 PS at 9,000 rpm</span></div>
+    <div class="row"><span>Torque</span><span>540 N·m at 6,000 rpm</span></div>
+    <div class="row"><span>Firing order</span><span>alternates from bank to bank</span></div>
+    <div class="row"><span>Official fuel use</span><span>13.3 L/100 km · 458 Italia, European cycle</span></div>
+  </div>
+</section>
+
+<section class="viewer">
+  <div class="stage">
+    <div class="stage-tools" role="group" aria-label="View">
+      <button type="button" id="b-assembled" aria-pressed="false">Assembled</button>
+      <button type="button" id="b-exploded" aria-pressed="true">Exploded</button>
+      <button type="button" id="b-reset" hidden>Reset view</button>
+    </div>
+    <div id="engine"></div>
+    <div class="stage-lab" role="group" aria-label="Modify the engine">
+      <div class="stage-lab-title">Modify the engine</div>
+      <div class="lab-groups">
+        <div class="lab-group"><span class="lab-label">Crankshaft</span><div class="seg" data-mod="cyl"><button type="button" data-v="v8f" aria-pressed="true">Flat-plane</button><button type="button" data-v="8">Cross-plane</button></div></div>
+        <div class="lab-group"><span class="lab-label">Forced induction</span><div class="seg" data-mod="turbo"><button type="button" data-v="aucune" aria-pressed="true">None</button><button type="button" data-v="bi">Twin-turbo</button></div></div>
+        <div class="lab-group"><span class="lab-label">Exhaust</span><div class="seg" data-mod="exhaust"><button type="button" data-v="origine" aria-pressed="true">Stock</button><button type="button" data-v="sport">Sport</button><button type="button" data-v="droit">Straight</button></div></div>
+      </div>
+      <div class="lab-read" id="lab-read">Setup: flat-plane V8 · firing order alternates from bank to bank · naturally aspirated · stock exhaust</div>
+    </div>
+    <div class="stage-note" id="stage-note">Isometric view · Stock Ferrari F136 (458 Italia)</div>
+  </div>
+  <aside class="panel">
+    <h4 id="parts-title">Parts list — 10 assemblies</h4>
+    <ul class="parts" id="parts"></ul>
+    <div class="tacho">
+      <svg role="img" viewBox="0 0 240 132" aria-label="Tachometer">
+        <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#141414" stroke-width="2"/>
+        <path id="redzone" fill="none" stroke="#e10600" stroke-width="10"/>
+        <g id="ticks" stroke="#141414"></g>
+        <g id="labels" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle" fill="#141414"></g>
+        <line id="needle" x1="120" y1="120" x2="120" y2="34" stroke="#111316" stroke-width="3"/>
+        <circle cx="120" cy="120" r="7" fill="#141414"/>
+      </svg>
+      <div class="read"><span>Engine speed</span><span id="rpm-read">0 rpm</span></div>
+      <div class="engine-ctl">
+        <button type="button" id="b-start" class="btn">Start</button>
+        <div id="b-gas" class="pedal" role="slider" tabindex="0" aria-label="Throttle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %" aria-disabled="true"><span class="pedal-fill"></span><span class="pedal-txt">Throttle</span><span class="pedal-pct">0 %</span></div>
+        <p class="pedal-hint">Press the bar: further right means more throttle. Slide to adjust, let go to lift off. Keyboard: hold Space.</p>
+      </div>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Steady speed</span><span id="target-read">1,000rpm</span></label>
+      <input type="range" id="rpm" min="1000" max="8500" step="50" value="1000" aria-label="Steady speed" disabled>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Reputation</div>
+  <h2 style="margin:10px 0 28px">Why it howls</h2>
+  <div class="why">
+    <div><div class="k">01 — The crankshaft</div><h3 style="margin:10px 0">Flat, at 180°</h3><p>Its crankpins sit at 180°: combustions alternate evenly from one bank of cylinders to the other, like two four-cylinders on one crank. Being lighter, it also scavenges the exhaust better: the engine revs higher.</p></div>
+    <div><div class="k">02 — The revs</div><h3 style="margin:10px 0">9,000 rpm</h3><p>Peak power arrives at 9,000 rpm, a race-engine figure for a road car. Yet more than 80% of the torque is there from 3,250 rpm.</p></div>
+    <div><div class="k">03 — The output</div><h3 style="margin:10px 0">127 PS per liter</h3><p>570 PS from 4.5 liters with no turbo, thanks to 12.5:1 compression and 200-bar direct injection.</p></div>
+  </div>
+</section>
+
+<section class="section" id="verdict" style="padding-top:0">
+  <div class="split">
+    <div>
+      <div class="eyebrow">The criticism</div>
+      <h2 style="margin:10px 0 24px">What people hold against it</h2>
+      <ol class="gripes">
+        <li><b>Less smooth than a cross-plane V8</b><span>With a flat-plane crank, the pistons of one bank move in pairs as in a four-cylinder: the engine vibrates more than a cross-plane V8 such as the LS3.</span></li>
+        <li><b>You have to rev it</b><span>Peak torque comes at 6,000 rpm, and it only really comes alive between 4,500 and 9,000 rpm: in town you get half of it.</span></li>
+        <li><b>The 2010 fire recall</b><span>Ferrari recalled 1,248 cars worldwide after five fires: the glue on the rear wheel-arch heat shields could overheat. It was replaced by mechanical fasteners.</span></li>
+        <li><b>The 2012 crankshaft recall</b><span>In the US, 2011-2012 458s and 2012 Californias were recalled: an incorrectly machined crankshaft could break and seize the engine, repaired or replaced free of charge.</span></li>
+        <li><b>Thirsty</b><span>13.3 L/100 km on the European cycle and 14 mpg (16.8 L/100 km) on the US cycle: the 458 carried the US gas-guzzler tax.</span></li>
+      </ol>
+    </div>
+    <div>
+      <div class="eyebrow">History</div>
+      <h2 style="margin:10px 0 24px">Key moments</h2>
+      <ol class="timeline">
+        <li><span class="year">2004</span><p>The Ferrari F430 launches this family of flat-plane V8s: 4.3 L and 490 PS at 8,500 rpm.</p></li>
+        <li><span class="year">2009</span><p>Ferrari announces the 458 Italia and its 570 PS 4.5 L V8, shown at the Frankfurt motor show in September.</p></li>
+        <li><span class="year">2011</span><p>International Engine of the Year: Best Performance Engine and best engine above 4 liters. It wins both titles again in 2012, 2014 and 2015.</p></li>
+        <li><span class="year">2012</span><p>AF Corse's #51 458 wins its class (GTE Pro) at the Le Mans 24 Hours, and again in 2014.</p></li>
+        <li><span class="year">2013</span><p>The 458 Speciale takes the V8 to 605 PS, with 14:1 compression.</p></li>
+        <li><span class="year">2015</span><p>The 488 GTB replaces the 458, with a 3.9-liter twin-turbo V8.</p></li>
+        <li><span class="year">2019</span><p>Maserati ends the GranTurismo "Edizione V8 Aspirato", the last car to get a V8 from this family, built by Ferrari in Maranello with a cross-plane crank.</p></li>
+      </ol>
+    </div>
+  </div>
+  <p class="sources">Sources: <a href="https://www.ferrari.com/en-EN/auto/458-italia" rel="noopener">Ferrari — 458 Italia</a> · <a href="https://www.ferrari.com/en-EN/auto/f430" rel="noopener">Ferrari — F430</a> · <a href="https://www.ferrari.com/en-EN/auto/458-speciale" rel="noopener">Ferrari — 458 Speciale</a> · <a href="https://www.ferrari.com/en-EN/auto/ferrari-488-gtb" rel="noopener">Ferrari — 488 GTB</a> · <a href="https://www.autocar.co.uk/car-news/technology/under-skin-how-flat-plane-cranks-enhance-v8-engine" rel="noopener">Autocar — flat-plane cranks</a> · <a href="https://hagerty.co.uk/articles/future-classic/future-classic-ferrari-458-italia" rel="noopener">Hagerty — the 458 Italia</a> · <a href="https://www.evo.co.uk/ferrari/458/11320/ferrari-recalls-458-italia-supercar" rel="noopener">Evo — the 2010 recall</a> · <a href="https://api.nhtsa.gov/recalls/recallsByVehicle?make=ferrari&model=458&modelYear=2010" rel="noopener">NHTSA — 458 recalls</a> · <a href="https://www.auto123.com/en/news/2014-international-engine-of-the-year-award-winners/49030" rel="noopener">Auto123 — Engine of the Year 2014</a> · <a href="https://www.motorsport.com/wec/news/le-mans-24-hours-victory-for-the-number-51-ferrari/452957/" rel="noopener">Motorsport.com — Le Mans 2012</a> · <a href="https://web.archive.org/web/20240225013559/https://www.maserati.com/nz/en/news/maserati-granturismo-sport-edizione-v8-aspirato" rel="noopener">Maserati — Edizione V8 Aspirato (archived copy)</a> · <a href="https://web.archive.org/web/20260218143918/https://www.fueleconomy.gov/feg/bymodel/2010_Ferrari_458_Italia.shtml" rel="noopener">EPA — 458 Italia (archived copy)</a> · <a href="https://www.motor1.com/news/737164/ferrari-f430-celebrates-20th-anniversary/" rel="noopener">Motor1 — 20 years of the F430</a></p>
+    <div class="more">
+    <div class="eyebrow">In detail</div>
+    <h3>More worth knowing</h3>
+    <ul>
+      <li><b>First mid-engined direct injection</b><span>According to Ferrari, it was the first Ferrari direct-injection engine mounted mid-rear. The California had it first, but at the front. <a class="src" href="https://www.auto123.com/en/news/ferraris-innovative-new-v8-will-be-unveiled-at-the-next-frankfurt-motor-show/21162/" rel="noopener">Ferrari — 2009 launch release (via Auto123)</a></span></li>
+      <li><b>Split injection</b><span>Fuel is injected at 200 bar in two phases per cycle, raising low-rpm torque by up to 5%. <a class="src" href="https://www.ferrari.com/en-EN/auto/458-italia" rel="noopener">Ferrari — 458 Italia</a></span></li>
+      <li><b>An intake that changes shape</b><span>Three pneumatic valves between the two intake plenums give four configurations, chosen according to engine speed. <a class="src" href="https://www.ferrari.com/en-EN/auto/458-italia" rel="noopener">Ferrari — 458 Italia</a></span></li>
+      <li><b>A vacuum around the crank</b><span>The dry-sump system pulls a strong vacuum (800 mbar) around the crankshaft: less oil splash and less windage loss. <a class="src" href="https://www.ferrari.com/en-EN/auto/458-italia" rel="noopener">Ferrari — 458 Italia</a></span></li>
+      <li><b>A variable oil pump</b><span>Its variable displacement cuts the power it takes from the engine at high revs. <a class="src" href="https://www.ferrari.com/en-EN/auto/458-italia" rel="noopener">Ferrari — 458 Italia</a></span></li>
+      <li><b>Sound tuned to the decibel</b><span>On the 458 Spider, Ferrari balanced intake and exhaust sound between 3,000 and 5,000 rpm within 3 to 5 dB, with specific mufflers. <a class="src" href="https://www.ferrari.com/en-EN/auto/458-spider" rel="noopener">Ferrari — 458 Spider</a></span></li>
+      <li><b>Cast like an F1 engine</b><span>The 458 Speciale engine comes out of the factory&#x27;s own foundry, made with the same machines and processes as the Formula 1 team. Knock is detected through the current across the spark plug gap. <a class="src" href="http://autoinfo.jp/release/458_Speciale_spec_201308.pdf" rel="noopener">Ferrari — 458 Speciale press kit</a></span></li>
+      <li><b>Built for Maserati</b><span>The V8s of the same family fitted to Maseratis were hand-built by Ferrari in Maranello, but with a cross-plane crank: a deeper, rounder sound. <a class="src" href="https://web.archive.org/web/20240225013559/https://www.maserati.com/nz/en/news/maserati-granturismo-sport-edizione-v8-aspirato" rel="noopener">Maserati — Edizione V8 Aspirato (archived copy)</a></span></li>
+      <li><b>Studied by Chevrolet</b><span>To design the Corvette Z06&#x27;s flat-plane V8, Chevrolet&#x27;s engineers bought an engine from a wrecked 458 on eBay, for about $25,000, to study it. <a class="src" href="https://www.thedrive.com/news/44539/chevy-corvette-z06-engineers-bought-a-ferrari-458-engine-on-ebay-to-learn-its-secrets" rel="noopener">The Drive — Chevrolet and the 458 engine</a></span></li>
+    </ul>
+  </div><!-- /more -->
+<div class="papers">
+    <div class="eyebrow">Further reading</div>
+    <h3>Technical and scientific papers</h3>
+    <p class="lead">Papers by engineers and researchers on this engine or the technology it uses. Some are paywalled (SAE) or in Japanese.</p>
+    <ol>
+      <li><a href="https://doi.org/10.1784/204764215814981576" rel="noopener">Theoretical and experimental investigation of vibrational phenomena from the interaction between an alternator and the Ferrari V8 engine F136FB</a><span class="meta">A. Lucifredi, P. Silvestri, M. Ottria · International Journal of Condition Monitoring 5(1), 2015</span><span class="what">Vibrations caused by the alternator on the F136FB V8, measured and modelled (paywalled).</span></li>
+      <li><a href="https://doi.org/10.4271/2011-24-0142" rel="noopener">Misfire and Partial Burn Detection based on Ion Current Measurement</a><span class="meta">N. Cavina, L. Poggio, G. Sartoni · SAE Int. J. Engines 4(2), 2011</span><span class="what">Detecting misfires through the current across the spark plug, introduced on the latest Ferrari V8 and V12 engines.</span></li>
+      <li><a href="https://doi.org/10.4271/2007-01-1510" rel="noopener">Individual Cylinder Combustion Control Based on Real-Time Processing of Ion Current Signals</a><span class="meta">N. Cavina, D. Moro, L. Poggio, D. Zecchetti, R. Nanni, A. Gelmetti · SAE 2007-01-1510, 2007</span><span class="what">Cylinder-by-cylinder combustion control, used on Ferrari&#x27;s 6 L V12 and 4 L V8 of the time.</span></li>
+    </ol>
+  </div><!-- /papers -->
+</section>
+
+<section class="section" id="sound" style="padding-top:0">
+  <div class="section-head">
+    <div><div class="eyebrow">The sound, piece by piece</div><h2 style="margin-top:10px">Listen to the sources</h2></div>
+    <div class="eyebrow">Switch each source on or off</div>
+  </div>
+  <div class="sources">
+    <div class="source"><div class="head"><span>A</span><button type="button" class="switch on" data-src="explosions" aria-pressed="true" aria-label="Combustion"></button></div><div class="name">Combustion</div><p>Eight combustions every two turns, alternating evenly from bank to bank: each bank sounds like a four-cylinder, hence the high-pitched howl.</p><canvas class="wave" data-scope="explosions" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>B</span><button type="button" class="switch on" data-src="admission" aria-pressed="true" aria-label="Intake"></button></div><div class="name">Intake</div><p>Air drawn in through the throttle. It gets louder when you press the pedal.</p><canvas class="wave" data-scope="admission" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>C</span><button type="button" class="switch" data-src="distribution" aria-pressed="false" aria-label="Valvetrain"></button></div><div class="name">Valvetrain</div><p>Two camshafts per bank, chain-driven, and 32 valves: a fine, quick ticking.</p><canvas class="wave" data-scope="distribution" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>D</span><button type="button" class="switch on" data-src="turbos" aria-pressed="true" aria-label="Turbos"></button></div><div class="name">Forced induction</div><p>None from the factory. The twin-turbo in "Modify the engine" gives an idea of the 488 GTB that replaced it.</p><canvas class="wave" data-scope="turbos" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+    <div class="source"><div class="head"><span>E</span><button type="button" class="switch on" data-src="echappement" aria-pressed="true" aria-label="Exhaust"></button></div><div class="name">Exhaust</div><p>The same combustion, shaped by the pipes and the muffler.</p><canvas class="wave" data-scope="echappement" role="img" aria-label="Live oscilloscope" width="240" height="72"></canvas></div>
+  </div>
+</section>
+
+
+<!-- pager:start -->
+<nav class="section engine-pager" aria-label="Switch engine">
+  <div class="pager-tiles"><a class="prev" href="ls3.html"><span class="pager-dir">← Previous engine</span><span class="pager-name"><small>General Motors · V engines</small>LS3</span></a><a class="next" href="ej20.html"><span class="pager-dir">Next engine →</span><span class="pager-name"><small>Subaru · Flat (boxer)</small>EJ20</span></a></div>
+  <p class="pager-family"><b>Same family (V engines)</b>: <a href="ls3.html">General Motors LS3</a> · <a href="index.html#engines">All engines</a></p>
+</nav>
+<!-- pager:end -->
+
+
+
+
+<section class="band cta">
+  <div>
+    <div class="eyebrow">What's next</div>
+    <h2 style="margin:12px 0 18px">Understand every part, one by one.</h2>
+    <p style="max-width:48ch">Connecting rod, head gasket, turbo: what they do, how they fail, and what they sound like when they break.</p>
+    <div class="actions"><a class="btn" href="parts.html">See the parts</a><a class="btn ghost-dark" href="index.html#suggest-engine">Suggest the next engine</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/iso.js?v=deee11a3"></script>
+<script src="../assets/engine3d.js?v=e4543b64"></script>
+<script src="../assets/engine-audio.js?v=834e7b08"></script>
+<script src="../assets/page-engine.js?v=ef8e666c"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+</body>
+</html>
