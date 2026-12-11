@@ -52,7 +52,11 @@
       draw: g => dr.box(g, 4, yS + 4, 0, L - 4, (yE - yS) - 8, 5, COL.dark) });
 
     parts.push({ id: 7, dz: -30, inner: true, call: { side: "r", at: [L + 2, CY, CZ] }, draw: g => {
-      dr.cylX(g, CY, CZ, -1, L + 4, 1.7, COL.alu);
+      // The shaft is drawn in sections between the lobes, so it never runs through them.
+      const lobes = slabsOf("rotor").map(s => [s.x + 1, s.x + s.w - 1]);
+      let x0 = -1;
+      lobes.forEach(([a, b]) => { if (a > x0) dr.cylX(g, CY, CZ, x0, a - x0, 1.7, COL.alu); x0 = b; });
+      if (L + 3 > x0) dr.cylX(g, CY, CZ, x0, L + 3 - x0, 1.7, COL.alu);
       slabsOf("rotor").forEach(s => {
         g.anim = { type: "lobe", cyl: s.i + 1, home: [CY + (s.i % 2 ? -E : E), CZ], centre: [CY, CZ], e: E };  // circles the shaft
         dr.cylX(g, CY + (s.i % 2 ? -E : E), CZ, s.x + 1, s.w - 2, 4.2, COL.iron);
@@ -80,14 +84,16 @@
     } });
 
     // Front pulley (drives the accessories; there is no timing belt on a rotary).
-    parts.push({ id: 1, dx: -14, call: { side: "l", at: [-2, CY, CZ + 6] }, draw: g => {
+    // The pulley is pushed out past the front housing, however many rotors the stack has.
+    parts.push({ id: 1, dx: -(mid * GAP + 1), call: { side: "l", at: [-2, CY, CZ + 6] }, draw: g => {
       dr.cylX(g, CY, CZ, -3, 3, 6.5, COL.black);
       dr.cylX(g, CY, CZ, -4.5, 1.5, 2.2, COL.alu);
     } });
 
     // Intake on top: plenum and one runner per side housing (rotaries breathe through side ports).
     parts.push({ id: 9, dz: 52, call: { side: "l", at: [4, CY, CZ + R + 14] }, draw: g => {
-      slabs.filter(s => s.kind !== "rotor").forEach(s => dr.box(g, s.x + 0.5, CY - 2, CZ + R + 2, s.w - 1, 4, 6, COL.dark));
+      const top = CZ + R + 3 + E + 0.2;                    // runners sit on top of the housings, not inside them
+      slabs.filter(s => s.kind !== "rotor").forEach(s => dr.box(g, s.x + 0.5, CY - 2, top, s.w - 1, 4, CZ + R + 8 - top, COL.dark));
       dr.box(g, 2, CY - 5, CZ + R + 8, L - 2, 10, 5, COL.alu);
     } });
 
@@ -96,8 +102,9 @@
     parts.push({ id: 10, dy: 30, call: { side: "r", at: [nT ? L * 0.35 : L * 0.5, yE + 8, nT ? 17 : CZ - 2] }, draw: g => {
       slabsOf("rotor").forEach(s => dr.box(g, s.x + 1, yE - 1, CZ - 4, s.w - 2, 4, 4, COL.dark));
       dr.box(g, 2, yE + 3, CZ - 5, L - 4, 3, 6, COL.dark);
-      if (nT === 2) { dr.cyl(g, L * 0.3, yE + 9, 9, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.72, yE + 9, 9, 4.2, 10, COL.iron, "#ffc400"); }
-      if (nT === 1) dr.cyl(g, L * 0.5, yE + 10, 7, 5.8, 12, COL.iron, "#ffc400");
+      // turbos stand clear of the collector pipe (it ends at yE + 6)
+      if (nT === 2) { dr.cyl(g, L * 0.3, yE + 10.6, 9, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.72, yE + 10.6, 9, 4.2, 10, COL.iron, "#ffc400"); }
+      if (nT === 1) dr.cyl(g, L * 0.5, yE + 12.2, 7, 5.8, 12, COL.iron, "#ffc400");
     } });
 
     // Two spark plugs per rotor (leading and trailing), on the y- side.

@@ -62,13 +62,16 @@
     } });
 
     // Exhaust manifold under the engine: unequal lengths give the rumble, equal lengths a smooth hum.
-    parts.push({ id: 8, dz: -20, call: { side: "l", at: [8, -18, 3] }, draw: g => {
+    // Exhaust headers run under the engine, below the oil pan. Each cylinder's pipe drops sideways,
+    // then runs back to the collector in its own lane, under the others, so no two pipes cross.
+    parts.push({ id: 8, dz: -14, call: { side: "l", at: [8, -18, -2] }, draw: g => {
       const collector = unequal ? L * 0.78 : L * 0.5;
       CYL.forEach(c => {
-        const y = c.side > 0 ? 0 : -18, w = 18;
-        dr.box(g, c.x - 1.5, y, 2 + (c.side > 0 ? 0 : 0.2), 3, w, 3, COL.dark);
+        const y = c.side > 0 ? 0 : -18;
+        dr.box(g, c.x - 1.5, y, -4, 3, 18, 3, COL.dark);
+        const lane = c.side > 0 ? (c.n > 2 ? 3 : 1) : (c.n > 2 ? -4.4 : -2.4);
         const x0 = Math.min(c.x, collector), x1 = Math.max(c.x, collector);
-        dr.box(g, x0, c.side > 0 ? 1 : -2, 1, x1 - x0 + 1.5, 1.6, 2.4, COL.dark);
+        dr.box(g, x0, lane, -6.4, x1 - x0 + 1.5, 1.4, 2.2, COL.dark);
       });
       if (nT >= 1) dr.cyl(g, L + 5, 9, 6, 4.2, 10, COL.iron, "#ffc400");
       if (nT === 2) dr.cyl(g, L + 5, -9, 6, 4.2, 10, COL.iron, "#ffc400");
@@ -84,7 +87,7 @@
         if (x1 > gap[1]) dr.box(g, gap[1], y, z, x1 - gap[1], s, s, COL.dark);
       };
       const muff = ex === "origine" ? [L, L * 1.5] : ex === "sport" ? [L * 1.1, L * 1.4] : null;
-      pipe(L * 0.6, L * 1.6 + 4, -5, -3, 3, muff);
+      pipe(L * 0.84, L * 1.6 + 4, -5, -3, 3, muff);           // starts after the headers' collector
       if (ex === "origine") dr.box(g, L, -8, -6, L * 0.5, 9, 9, COL.iron);
       if (ex === "sport") dr.box(g, L * 1.1, -7, -5, L * 0.3, 7, 7, COL.alu);
     } });
