@@ -81,6 +81,22 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "supercharger" } },
       tach: { max: 8000, red: 6600 }, limiter: 6600, iso: true,
     },
+    "f20c": {
+      stock: { cyl: 4, turbo: "aucune", exhaust: "origine", vtec: true }, vtecAt: 5850,
+      // Honda publishes no firing order for the F20C: the page says what is true of any four-stroke inline-4.
+      orderLabel: { fr: "une explosion tous les demi-tours", en: "one combustion every half turn" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 2: `Plug-top ignition coils ×${c.cyl || 4}`, 5: "Aluminium block, FRM cylinder sleeves", 6: "Forged crankshaft", 9: "Silent chain and gears to the cams" }
+        : { 2: `Bobines sur bougies ×${c.cyl || 4}`, 5: "Bloc alu, chemises FRM", 6: "Vilebrequin forgé", 9: "Chaîne silencieuse et pignons vers les cames" }),
+      stockName: { fr: "Honda F20C d'origine (S2000)", en: "Stock Honda F20C (S2000)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un F20C d'origine", en: "Modified engine — no longer a stock F20C" },
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "Alu forgé · acier forgé", 5: "Alu, chemises FRM", 6: "Acier forgé", 7: "—", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "Forged alu · forged steel", 5: "Alu, FRM sleeves", 6: "Forged steel", 7: "—", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "vtec", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
+      tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
+    },
     "f136": {
       stock: { cyl: "v8f", turbo: "aucune", exhaust: "origine" },
       model: null,
@@ -374,7 +390,8 @@
 
   // ---- Lab ----
   const updateLab = () => {
-    const L = FiringOrderAudio.layout(engine.cyl, LANG);
+    const L0 = FiringOrderAudio.layout(engine.cyl, LANG);
+    const L = P.orderLabel && engine.cyl === P.stock.cyl ? Object.assign({}, L0, { order: P.orderLabel[LANG] }) : L0;
     $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary) +
       (P.vtecAt ? (LANG === "en" ? ` · VTEC ${cfg.vtec ? "from about " + P.vtecAt.toLocaleString("en-US") + " rpm" : "off"}` : ` · VTEC ${cfg.vtec ? "dès environ " + P.vtecAt.toLocaleString("fr-FR") + " tr/min" : "désactivé"}`) : "");
   };
