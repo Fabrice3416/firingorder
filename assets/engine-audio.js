@@ -82,7 +82,7 @@
     constructor() {
       this.ctx = null; this.running = false;
       this.rpm = 850; this.target = 850; this.idle = 850; this.redline = 6800; this.limiter = 7000;
-      this.throttle = 0; this.gas = false; this.boost = 0; this.boost2 = 0; this.cut = false;
+      this.throttle = 0; this.pedal = 0; this.gas = false; this.boost = 0; this.boost2 = 0; this.cut = false;
       this.cyl = 6; this.turboMode = "biseq"; this.exhaustMode = "origine";
       this.faults = {};
       this.enabled = { explosions: true, admission: true, distribution: false, turbos: true, echappement: true };
@@ -231,15 +231,27 @@
     loop() {
       if (!this.running) { this.looping = false; return; }
       const now = performance.now(), dt = Math.min(0.05, ((now - (this.last || now)) / 1000)); this.last = now;
-      const goal = this.gas ? this.limiter + 200 : this.target;
-      const rising = goal > this.rpm + 30;
-      const rate = rising ? (this.gas ? 5200 : 2600) : 2400;
-      this.rpm += Math.sign(goal - this.rpm) * Math.min(Math.abs(goal - this.rpm), rate * dt);
+      // Free-revving engine (in neutral), driven by a progressive throttle pedal (0 to 1).
+      // `gas` is a full-throttle shortcut kept for the parts page demos; `target` is a hand throttle
+      // that holds a minimum opening for a steady speed.
+      const top = this.limiter + 400, idle = this.idle;
+      const openFor = r => Math.pow(Math.max(0, Math.min(1, (r - idle) / (top - idle))), 1 / 0.8);
+      const pedal = Math.max(this.gas ? 1 : this.pedal, this.target > idle ? openFor(this.target) : 0);
+      const closing = pedal < this.throttle - 0.3;
+      this.throttle += (pedal - this.throttle) * Math.min(1, dt * 12);       // throttle plate follows the foot
+      const plate = this.throttle;
+      const steady = idle + (top - idle) * Math.pow(plate, 0.8);            // speed this opening settles at
+      const Tm = TURBO[this.turboMode], turbo = Tm && !Tm.sc;
+      const push = turbo ? 0.5 + 0.5 * Math.min(1, this.boost + this.boost2 * 0.5) : 1; // lag until boost builds
+      if (this.rpm < steady) {
+        const acc = (1400 + 4600 * plate) * push * Math.max(0.15, Math.min(1, (steady - this.rpm) / 900));
+        this.rpm = Math.min(steady, this.rpm + acc * dt);
+      } else {
+        const brake = (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
+        this.rpm = Math.max(steady, this.rpm - brake * dt);
+      }
       this.cut = this.rpm >= this.limiter;
       if (this.cut) this.rpm = this.limiter - 120 * Math.random(); // bounce on the limiter
-      const thr = this.gas ? 1 : rising ? 0.75 : Math.min(0.35, 0.12 + (this.target - this.idle) / 20000);
-      const closing = thr < this.throttle - 0.3;
-      this.throttle += (thr - this.throttle) * Math.min(1, dt * 8);
 
       // turbo spool
       const T = TURBO[this.turboMode];

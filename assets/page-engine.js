@@ -7,7 +7,7 @@
       partsPage: "pieces.html", label: "Moteur en vue éclatée, pièces numérotées",
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
-      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Gaz", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
+      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
@@ -16,7 +16,7 @@
       partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
-      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", seePart: "See the part →", close: "Close", dock: "Engine controls",
+      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
@@ -217,7 +217,7 @@
   const bStart = $("b-start"), bGas = $("b-gas"), targetRead = $("target-read");
   bStart.onclick = async () => {
     if (engine.running) {
-      engine.stop(); bStart.textContent = T.start; bGas.disabled = true; rpm.disabled = true;
+      engine.stop(); setPedal(0); bStart.textContent = T.start; setPedalEnabled(false); rpm.disabled = true;
       let v = engine.rpm; const fall = () => {
         v = Math.max(0, v - 160); setNeedle(v);
         if (v > 0 && !engine.running) { moveParts(v * 0.5); requestAnimationFrame(fall); } else if (!engine.running) restParts();
@@ -226,11 +226,45 @@
     }
     engine.rpm = 300; engine.idle = engine.target = Number(rpm.value); // cranking, then settles at this engine's idle
     await engine.start();
-    bStart.textContent = T.stop; bGas.disabled = false; rpm.disabled = false;
+    bStart.textContent = T.stop; setPedalEnabled(true); rpm.disabled = false;
   };
-  const gas = on => { if (!engine.running) return; engine.gas = on; bGas.setAttribute("aria-pressed", on ? "true" : "false"); };
-  bGas.addEventListener("pointerdown", e => { e.preventDefault(); gas(true); });
-  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => bGas.addEventListener(ev, () => gas(false)));
+  // ---- Throttle pedal: press the bar, further right = more throttle; it springs back when released ----
+  const pedals = new Set();
+  let pedalValue = 0;
+  function setPedal(v) {
+    pedalValue = Math.max(0, Math.min(1, v));
+    engine.pedal = pedalValue;
+    const pc = Math.round(pedalValue * 100);
+    pedals.forEach(p => {
+      p.style.setProperty("--p", pedalValue);
+      p.setAttribute("aria-valuenow", pc); p.setAttribute("aria-valuetext", pc + " %");
+      p.querySelector(".pedal-pct").textContent = pc + " %";
+    });
+  }
+  function setPedalEnabled(on) { pedals.forEach(p => p.setAttribute("aria-disabled", String(!on))); }
+  function wirePedal(el) {
+    pedals.add(el);
+    const at = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    el.addEventListener("pointerdown", e => {
+      if (!engine.running) return;
+      e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("on"); setPedal(at(e));
+    });
+    el.addEventListener("pointermove", e => { if (el.hasPointerCapture(e.pointerId)) setPedal(at(e)); });
+    const lift = () => { el.classList.remove("on"); setPedal(0); };
+    el.addEventListener("pointerup", lift); el.addEventListener("pointercancel", lift); el.addEventListener("lostpointercapture", lift);
+    el.addEventListener("contextmenu", e => e.preventDefault());
+    el.addEventListener("keydown", e => {            // keyboard: arrows open or close by steps
+      if (!engine.running) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") setPedal(pedalValue + 0.1);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") setPedal(pedalValue - 0.1);
+      else if (e.key === "Home") setPedal(0);
+      else if (e.key === "End") setPedal(1);
+      else return;
+      e.preventDefault();
+    });
+    el.addEventListener("blur", () => { if (!el.classList.contains("on")) setPedal(0); });
+  }
+  wirePedal(bGas);
 
   // Phones: a control bar fixed at the bottom while the 3D view is on screen, so you can rev
   // the engine and watch it at the same time.
@@ -238,26 +272,37 @@
   if (stage && "IntersectionObserver" in window) {
     const dock = document.createElement("div");
     dock.className = "dock"; dock.hidden = true; dock.setAttribute("role", "group"); dock.setAttribute("aria-label", T.dock);
-    dock.innerHTML = `<button type="button" class="btn d-start"></button><button type="button" class="btn ghost d-gas">${T.gas}</button><span class="d-rpm"></span>`;
+    dock.innerHTML = `<button type="button" class="btn d-start"></button><div class="pedal d-gas" role="slider" tabindex="0" aria-label="${T.gas}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-disabled="true"><span class="pedal-fill"></span><span class="pedal-txt">${T.gasShort}</span><span class="pedal-pct">0 %</span></div><span class="d-rpm"></span>`;
     document.body.append(dock);
     const dStart = dock.querySelector(".d-start"), dGas = dock.querySelector(".d-gas"), dRpm = dock.querySelector(".d-rpm");
-    const sync = () => { dStart.textContent = bStart.textContent; dGas.disabled = bGas.disabled; dGas.setAttribute("aria-pressed", bGas.getAttribute("aria-pressed") || "false"); };
+    wirePedal(dGas);
+    const sync = () => { dStart.textContent = bStart.textContent; dGas.setAttribute("aria-disabled", bGas.getAttribute("aria-disabled")); };
     new MutationObserver(sync).observe(bStart, { childList: true, characterData: true, subtree: true });
     new MutationObserver(sync).observe(bGas, { attributes: true });
     new MutationObserver(() => { dRpm.textContent = read.textContent; }).observe(read, { childList: true, characterData: true, subtree: true });
     sync(); dRpm.textContent = read.textContent;
     dStart.onclick = () => bStart.click();
-    dGas.addEventListener("pointerdown", e => { e.preventDefault(); gas(true); });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => dGas.addEventListener(ev, () => gas(false)));
-    dGas.addEventListener("contextmenu", e => e.preventDefault());
     const small = matchMedia("(max-width: 900px)");
     let onScreen = false;
     const show = () => { dock.hidden = !(small.matches && onScreen); document.body.classList.toggle("has-dock", !dock.hidden); };
     new IntersectionObserver(es => { onScreen = es[0].isIntersecting; show(); }, { threshold: 0.35 }).observe(document.getElementById("engine"));
     small.addEventListener("change", show);
   }
-  addEventListener("keydown", e => { if (e.code === "Space" && engine.running && !e.repeat && e.target === document.body) { e.preventDefault(); gas(true); } });
-  addEventListener("keyup", e => { if (e.code === "Space") gas(false); });
+  // Space: the foot goes down progressively while the key is held (a tap is a quick blip), and lifts on release.
+  let spaceHeld = false, spaceT = 0;
+  const pressStep = now => {
+    if (!spaceHeld) return;
+    const dt = spaceT ? (now - spaceT) / 1000 : 0; spaceT = now;
+    setPedal(pedalValue + dt * 0.9);
+    requestAnimationFrame(pressStep);
+  };
+  addEventListener("keydown", e => {
+    if (e.code !== "Space" || !engine.running || e.target !== document.body) return;
+    e.preventDefault();
+    if (e.repeat || spaceHeld) return;
+    spaceHeld = true; spaceT = 0; setPedal(Math.max(pedalValue, 0.08)); requestAnimationFrame(pressStep);
+  });
+  addEventListener("keyup", e => { if (e.code === "Space" && spaceHeld) { spaceHeld = false; setPedal(0); } });
   rpm.oninput = () => { engine.target = Number(rpm.value); targetRead.textContent = Number(rpm.value).toLocaleString(T.locale) + T.rpm; };
 
   // Source switches
