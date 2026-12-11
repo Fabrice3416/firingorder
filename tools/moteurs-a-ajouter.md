@@ -2,11 +2,11 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Fait : Ferrari F136 (11 décembre 2026). Recommandés ensuite : Honda F20C, Volkswagen 1.9 TDI, Porsche 6 cylindres à plat.
+Faits : Ferrari F136, Honda F20C (11 décembre 2026). Recommandés ensuite : Volkswagen 1.9 TDI, Porsche 6 cylindres à plat.
 
 ## En ligne
 - Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
-- Honda F20C (S2000) — 4 cylindres atmosphérique à 9 000 tr/min, à comparer au B18C
+- ~~Honda F20C (S2000)~~ — fait
 - BMW S54 (M3 E46) — 6 en ligne atmosphérique européen
 - Nissan SR20DET (Silvia) — le moteur du drift
 - Audi 5 cylindres turbo (RS3, Quattro) — un son à part
