@@ -618,3 +618,12 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
   .listen .lbl { display: none; }
   .listen .play { padding: 7px 9px; font-size: 12px; }
 }
+@media (max-width: 700px) {
+  /* icon beside the title only; the unfolded details use the full width */
+  .entry { display: flow-root; padding: 16px 0; }
+  .entry > svg { float: left; width: 52px; height: 52px; margin: 2px 12px 6px 0; }
+  .entry .fold-btn, .entry .imagine, .entry dl.facts, .entry .seen, .entry .listen { clear: both; }
+  .entry dl.facts { margin-left: 0; margin-right: 0; width: 100%; box-sizing: border-box; }
+  /* the part opened from a link: a yellow bar on the left instead of a frame that hugs the text */
+  .entry:target { outline: none; background: var(--paper-2); box-shadow: inset 4px 0 0 var(--accent); padding-left: 14px; padding-right: 10px; }
+}
