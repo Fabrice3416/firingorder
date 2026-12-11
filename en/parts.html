@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=01ad49a0">
+<link rel="stylesheet" href="../assets/style.css?v=9fd8cb73">
 </head>
 <body>
 
@@ -48,6 +48,11 @@
     <div class="eyebrow"><b>●</b> The parts, without the jargon</div>
     <h1 style="margin-top:18px">The engine, explained for <em>everyone.</em></h1>
     <p class="lead" style="max-width:46ch">No need to be a mechanic. For every part: what it does, why an engine can't do without it, what happens when it fails, and how it sounds when healthy and when broken.</p>
+    <div class="parts-search" role="search" hidden>
+      <label for="parts-q">Search for a part or a word</label>
+      <div class="ps-row"><input id="parts-q" type="search" placeholder="E.g. turbo, dead center, knock" autocomplete="off" spellcheck="false"><button type="button" class="ps-clear" aria-label="Clear the search" hidden>×</button></div>
+      <p class="ps-count" aria-live="polite"></p>
+    </div>
   </div>
   <nav class="toc" aria-label="Contents">
     <div class="toc-group"><span>The principle</span><a href="#four-strokes">The 4 strokes</a><a href="#words">Words to know</a></div>
@@ -146,7 +151,7 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>The layout <span>12</span></summary>
+    <summary>The layout <span>14</span></summary>
     <dl class="words">
       <div><dt>Inline</dt><dd>The cylinders stand in one row. Simple, and naturally very smooth as a six.</dd></div>
       <div><dt>V engine</dt><dd>Two banks of cylinders forming a V and driving one crankshaft. Lots of cylinders in a short engine.</dd></div>
@@ -156,6 +161,8 @@
       <div><dt>Crankpins and main bearings</dt><dd>Crankpins are the crankshaft&#x27;s offsets where the rods attach; main bearings are where the crankshaft turns in the block. More main bearings mean a better-supported crank.</dd></div>
       <div><dt>Closed, open, semi-closed deck</dt><dd>The top of the block around the cylinders. Closed: solid and very stiff (good for turbos). Open: coolant flows freely around the cylinders, easier to make and better cooled. Semi-closed: a compromise.</dd></div>
       <div><dt>Cylinder liner (sleeve)</dt><dd>The tube the piston slides in, fitted into the block: cast iron in an aluminium block, or a special material such as the fiber-reinforced metal (FRM) of the Honda F20C.</dd></div>
+      <div><dt>Wet sump</dt><dd>The usual solution: the oil sits at the bottom of the engine, in the oil pan, where the pump picks it up.</dd></div>
+      <div><dt>Air or water cooling</dt><dd>Water cooling: a liquid flows around the cylinders and through a radiator. Air cooling: fins on the cylinders and a fan carry the heat away, as on old Porsche 911s or the Beetle.</dd></div>
       <div><dt>Dry sump</dt><dd>The oil doesn&#x27;t sit at the bottom of the engine: pumps send it to a separate tank. The engine can sit lower, and the oil doesn&#x27;t slosh around in corners.</dd></div>
       <div><dt>Balance shaft</dt><dd>A weighted shaft that spins to cancel some of an engine&#x27;s vibration, often on large four-cylinders.</dd></div>
       <div><dt>Overhang</dt><dd>A mass sitting beyond an axle, such as an engine ahead of the front wheels. It makes the car less agile.</dd></div>
@@ -163,33 +170,44 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>Breathing <span>9</span></summary>
+    <summary>Breathing <span>11</span></summary>
     <dl class="words">
       <div><dt>Naturally aspirated</dt><dd>An engine with no turbo or supercharger: it draws in air on its own, at ambient pressure. Its response is instant.</dd></div>
       <div><dt>Forced induction</dt><dd>Pushing more air into the engine than it would draw in on its own, with a turbo or a supercharger. More air, more fuel, more power.</dd></div>
       <div><dt>Boost pressure (bar)</dt><dd>The extra pressure the turbo adds in the intake. &quot;0.7 bar&quot;: the air goes in at 70% more pressure than the surrounding air.</dd></div>
       <div><dt>Sequential or parallel twin-turbo</dt><dd>Two turbos. In parallel they blow together, each for part of the cylinders. Sequential: one works at low revs and the second joins higher up, for less lag.</dd></div>
       <div><dt>Turbo lag</dt><dd>The delay between pressing the throttle and the turbo really blowing: the exhaust gases first have to spin it fast enough.</dd></div>
-      <div><dt>Dump valve and wastegate</dt><dd>Two turbo valves. The wastegate, on the exhaust side, diverts gases to limit boost. The dump (blow-off) valve, on the intake side, releases compressed air when you lift off: the &quot;pssh&quot;.</dd></div>
+      <div><dt>Dump valve and wastegate</dt><dd>Two turbo valves. The wastegate, on the exhaust side, diverts gases to limit boost. The dump (blow-off) valve, on the intake side, releases compressed air when you lift off: the &quot;pssh&quot;. Many factory cars recirculate it into the intake instead, silently.</dd></div>
       <div><dt>Direct or port injection</dt><dd>Port injection: fuel is sprayed into the intake port, before the valve. Direct injection: it is sprayed into the combustion chamber, at very high pressure, which lets it be metered more precisely.</dd></div>
+      <div><dt>Variable-geometry turbo</dt><dd>Movable vanes around the turbine close at low revs to speed up the gases: the turbo blows earlier without losing flow at high revs.</dd></div>
+      <div><dt>Injection pump, unit injector, common rail</dt><dd>Three ways of pressurizing diesel fuel. The injection pump delivers it to each injector in turn; a unit injector has its own pump in each injector; common rail keeps fuel at very high pressure for all the injectors, which are electronically controlled.</dd></div>
       <div><dt>Plenum</dt><dd>The shared air box just before the runners that lead to each cylinder.</dd></div>
       <div><dt>Variable intake</dt><dd>Flaps that change the air&#x27;s path through the intake with engine speed, to fill the cylinders better at both low and high revs.</dd></div>
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>The valvetrain <span>5</span></summary>
+    <summary>The valvetrain <span>7</span></summary>
     <dl class="words">
       <div><dt>Overhead cams (SOHC, DOHC)</dt><dd>The camshafts sit in the cylinder head, above the valves. One camshaft (SOHC) or two per bank (DOHC), one for intake and one for exhaust.</dd></div>
       <div><dt>Pushrod (overhead valve)</dt><dd>A single camshaft in the middle of the block works the valves through pushrods and rocker arms. A more compact, lower engine, but one that revs less.</dd></div>
       <div><dt>Variable valve timing</dt><dd>Shifting when the valves open with engine speed: earlier or later, to breathe better across the rev range.</dd></div>
       <div><dt>Valve lift</dt><dd>How far a valve opens. The more lift, the more air flows. Honda&#x27;s VTEC changes lift by switching cams.</dd></div>
+      <div><dt>Valve clearance</dt><dd>The small gap left between the cam (or rocker) and the valve, so the valve still closes once the metal expands with heat. Too small and the valve leaks; too big and the valvetrain ticks.</dd></div>
+      <div><dt>Tensioner and idler</dt><dd>The parts that keep the timing belt or chain taut. When worn, they whine or tick.</dd></div>
       <div><dt>Lifters and followers</dt><dd>The parts between the cam and the valve. Hydraulic ones take up the clearance on their own; solid ones are lighter, and the clearance is set by hand. Roller followers cut friction.</dd></div>
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>Combustion <span>7</span></summary>
+    <summary>Combustion <span>14</span></summary>
     <dl class="words">
-      <div><dt>Top dead center</dt><dd>The point where the piston is at the very top of its stroke. The spark comes just before.</dd></div>
+      <div><dt>Four-stroke cycle</dt><dd>The four steps each cylinder repeats: intake, compression, combustion, exhaust. They take two turns of the crankshaft.</dd></div>
+      <div><dt>Top and bottom dead center</dt><dd>The two points where the piston stops for an instant before reversing: at the very top of its stroke (top dead center) and at the very bottom (bottom dead center). The spark comes just before top dead center.</dd></div>
+      <div><dt>Combustion chamber</dt><dd>The small space at the top of the cylinder, under the head, where the mixture is squeezed and then burns.</dd></div>
+      <div><dt>Ignition timing (advance)</dt><dd>The spark is fired a little before the piston reaches the top, so combustion has time to build. It is measured in degrees of crankshaft rotation.</dd></div>
+      <div><dt>Pre-ignition</dt><dd>The mixture lights before the spark even fires, because of a hot spot in the cylinder. Even more violent than knock.</dd></div>
+      <div><dt>Ignition delay</dt><dd>On a diesel, the short moment between the start of injection and the fuel igniting. The longer it is, the more fuel burns at once and the louder the clatter.</dd></div>
+      <div><dt>Pilot injection</dt><dd>A tiny shot of fuel just before the main injection: it shortens the ignition delay and softens the diesel noise.</dd></div>
+      <div><dt>Carbon deposits</dt><dd>The carbon left by combustion on pistons, valves or seals. It builds up mostly when the engine is always driven gently.</dd></div>
       <div><dt>Knock</dt><dd>Part of the mixture ignites on its own, too early, from heat and pressure. It sounds like marbles rattling, and it can hole a piston.</dd></div>
       <div><dt>Misfire</dt><dd>A cylinder fails to burn its mixture on one cycle: you hear a gap in the rhythm.</dd></div>
       <div><dt>Rich or lean mixture</dt><dd>The ratio of air to fuel. Rich: too much fuel, black smoke and high consumption. Lean: too much air, it runs hot and risks knock.</dd></div>
@@ -199,13 +217,43 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>Driving and tuning <span>6</span></summary>
+    <summary>Materials <span>7</span></summary>
+    <dl class="words">
+      <div><dt>Cast iron</dt><dd>An iron alloy poured into a mold. Heavy but very strong and cheap: used for blocks such as the 2JZ&#x27;s or the RB26&#x27;s.</dd></div>
+      <div><dt>Aluminium</dt><dd>Much lighter than cast iron and better at shedding heat, but softer: liners are often added in the cylinders.</dd></div>
+      <div><dt>Forged</dt><dd>A part shaped by pressing hot metal, instead of pouring it into a mold. Stronger: crankshafts, rods and pistons of sports engines.</dd></div>
+      <div><dt>Sintered (powdered metal)</dt><dd>A part made of metal powder pressed and then heated. Precise and cheap to make, like the LS3&#x27;s rods.</dd></div>
+      <div><dt>Hypereutectic</dt><dd>An aluminium alloy very rich in silicon, more wear-resistant and expanding less: used for pistons.</dd></div>
+      <div><dt>Ceramic</dt><dd>A light material that handles heat very well, but is brittle. Ceramic turbine wheels spin up faster, but can shatter.</dd></div>
+      <div><dt>Sodium-filled valves</dt><dd>Valves with a hollow stem partly filled with sodium: it melts and carries heat from the valve head to the stem, which passes it to the head.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Around the engine <span>10</span></summary>
+    <dl class="words">
+      <div><dt>Catalytic converter</dt><dd>In the exhaust, it turns the most harmful gases (carbon monoxide, hydrocarbons, nitrogen oxides) into less dangerous ones.</dd></div>
+      <div><dt>Euro standards</dt><dd>The emission limits for new cars sold in Europe, stricter each time (Euro 1, Euro 2… Euro 6).</dd></div>
+      <div><dt>Secondary air injection</dt><dd>At cold start, a pump blows air into the exhaust to burn unburnt fuel and warm the catalytic converter faster.</dd></div>
+      <div><dt>Alternator and starter</dt><dd>The alternator, belt-driven, makes electricity while the engine runs. The starter, an electric motor, cranks the engine when you turn the key.</dd></div>
+      <div><dt>Accessory belt</dt><dd>The belt that drives the alternator, steering pump or air conditioning. When it slips, it squeals.</dd></div>
+      <div><dt>Clutch</dt><dd>It connects or disconnects the engine and gearbox, to pull away and change gear.</dd></div>
+      <div><dt>Dual-mass flywheel</dt><dd>A two-part flywheel joined by springs that filters the engine&#x27;s pulses before the gearbox. Common on diesels.</dd></div>
+      <div><dt>Rear, front or all-wheel drive</dt><dd>Which wheels get the engine&#x27;s force: the rear (rear-wheel drive), the front (front-wheel drive) or all four (all-wheel drive).</dd></div>
+      <div><dt>Manual or automatic gearbox</dt><dd>Manual: you change gear yourself with the clutch. Automatic: the gearbox picks the gear on its own.</dd></div>
+      <div><dt>Decibel (dB)</dt><dd>The unit of sound level. A 10 dB difference is heard roughly as twice as loud.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Driving and tuning <span>9</span></summary>
     <dl class="words">
       <div><dt>Neutral</dt><dd>No gear engaged: the engine runs without driving the wheels. That&#x27;s the site&#x27;s &quot;Neutral&quot; mode.</dd></div>
       <div><dt>Gear</dt><dd>One of the gearbox&#x27;s speeds. First gear multiplies force to pull away; the higher gears let the car go faster at the same engine speed.</dd></div>
       <div><dt>Engine braking</dt><dd>When you lift off, the engine slows the car through its own friction and the air it compresses.</dd></div>
+      <div><dt>Kick-down</dt><dd>On an automatic, flooring the throttle makes it drop one or more gears to accelerate harder.</dd></div>
       <div><dt>Tuning</dt><dd>Modifying an engine for more power: a bigger turbo, more boost, reprogrammed electronics. A tuner is the person who does it.</dd></div>
       <div><dt>Engine swap</dt><dd>Fitting an engine into a car that didn&#x27;t have it from the factory, for example an LS3 in an old Japanese car.</dd></div>
+      <div><dt>The 280 PS agreement</dt><dd>A voluntary agreement among Japanese makers that capped the advertised power of their cars at 280 PS, from the late 1980s to the mid-2000s. Many actually had more.</dd></div>
+      <div><dt>GTE (Le Mans)</dt><dd>A Le Mans class for grand touring cars derived from road models: GTE Pro for professional drivers, GTE Am for amateurs.</dd></div>
       <div><dt>Group A</dt><dd>A racing class for modified production cars. A minimum number had to be sold to race: hence very sporty road versions, such as the Skyline GT-R.</dd></div>
     </dl>
   </details>
@@ -801,7 +849,7 @@
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
 <script src="../assets/engine-audio.js?v=321f74ec"></script>
-<script src="../assets/page-parts.js?v=beb43697"></script>
+<script src="../assets/page-parts.js?v=579aa703"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>

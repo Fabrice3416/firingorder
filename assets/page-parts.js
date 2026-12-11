@@ -114,3 +114,47 @@
   if (!matchMedia("(max-width: 700px)").matches) return;
   document.querySelectorAll("details.words-group").forEach(d => { d.open = false; });
 })();
+
+// Search box: filters the parts and the vocabulary as you type (accents and case ignored).
+(function () {
+  const box = document.querySelector(".parts-search");
+  if (!box) return;
+  box.hidden = false;
+  const en = document.documentElement.lang === "en";
+  const input = box.querySelector("input"), clear = box.querySelector(".ps-clear"), count = box.querySelector(".ps-count");
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
+  const entries = [...document.querySelectorAll("article.entry")].map(el => ({ el, text: norm(el.textContent) }));
+  const words = [...document.querySelectorAll(".words > div")].map(el => ({ el, text: norm(el.textContent) }));
+  const groups = [...document.querySelectorAll("details.words-group")];
+  const families = [...document.querySelectorAll("section.family")];
+  const hideWhenSearching = [document.querySelector(".toc"), document.getElementById("quatre-temps") || document.getElementById("four-strokes"), document.getElementById("references")].filter(Boolean);
+  const mots = document.getElementById("mots") || document.getElementById("words");
+  const lead = document.querySelector(".words-lead");
+  const groupState = groups.map(g => g.open);
+  function run() {
+    const q = norm(input.value.trim());
+    clear.hidden = !q;
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hit = t => terms.every(w => t.includes(w));
+    if (!terms.length) {
+      entries.forEach(e => e.el.hidden = false); words.forEach(w => w.el.hidden = false);
+      families.forEach(f => f.hidden = false); hideWhenSearching.forEach(x => x.hidden = false);
+      if (mots) mots.hidden = false; if (lead) lead.hidden = false;
+      groups.forEach((g, i) => { g.hidden = false; g.open = groupState[i]; });
+      count.textContent = ""; return;
+    }
+    let np = 0, nw = 0;
+    entries.forEach(e => { const on = hit(e.text); e.el.hidden = !on; if (on) np++; });
+    words.forEach(w => { const on = hit(w.text); w.el.hidden = !on; if (on) nw++; });
+    families.forEach(f => { f.hidden = !f.querySelector("article.entry:not([hidden])"); });
+    groups.forEach(g => { const any = !!g.querySelector(".words > div:not([hidden])"); g.hidden = !any; if (any) g.open = true; });
+    hideWhenSearching.forEach(x => x.hidden = true);
+    if (mots) mots.hidden = nw === 0; if (lead) lead.hidden = true;
+    count.textContent = np + nw === 0
+      ? (en ? "Nothing found. Try another word." : "Aucun résultat. Essayez un autre mot.")
+      : en ? `${nw} word${nw === 1 ? "" : "s"} and ${np} part${np === 1 ? "" : "s"} found` : `${nw} mot${nw > 1 ? "s" : ""} et ${np} pièce${np > 1 ? "s" : ""} trouvé${np + nw > 1 ? "s" : ""}`;
+  }
+  input.addEventListener("input", run);
+  clear.addEventListener("click", () => { input.value = ""; run(); input.focus(); });
+  input.addEventListener("keydown", e => { if (e.key === "Escape") { input.value = ""; run(); } });
+})();

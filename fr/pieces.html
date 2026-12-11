@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=01ad49a0">
+<link rel="stylesheet" href="../assets/style.css?v=9fd8cb73">
 </head>
 <body>
 
@@ -48,6 +48,11 @@
     <div class="eyebrow"><b>●</b> Les pièces, sans jargon</div>
     <h1 style="margin-top:18px">Le moteur, expliqué à <em>tout le monde.</em></h1>
     <p class="lead" style="max-width:46ch">Pas besoin d'être mécanicien. Pour chaque pièce : à quoi elle sert, pourquoi on ne peut pas s'en passer, ce qui arrive quand elle lâche, et le bruit qu'elle fait en bonne santé comme en panne.</p>
+    <div class="parts-search" role="search" hidden>
+      <label for="parts-q">Chercher une pièce ou un mot</label>
+      <div class="ps-row"><input id="parts-q" type="search" placeholder="Ex. : turbo, point mort, cliquetis" autocomplete="off" spellcheck="false"><button type="button" class="ps-clear" aria-label="Effacer la recherche" hidden>×</button></div>
+      <p class="ps-count" aria-live="polite"></p>
+    </div>
   </div>
   <nav class="toc" aria-label="Sommaire">
     <div class="toc-group"><span>Le principe</span><a href="#quatre-temps">Les 4 temps</a><a href="#mots">Les mots à connaître</a></div>
@@ -146,7 +151,7 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>L&#x27;architecture <span>12</span></summary>
+    <summary>L&#x27;architecture <span>14</span></summary>
     <dl class="words">
       <div><dt>En ligne</dt><dd>Les cylindres sont alignés les uns derrière les autres. Simple, et naturellement très doux en 6 cylindres.</dd></div>
       <div><dt>En V</dt><dd>Deux rangées de cylindres qui forment un V et entraînent le même vilebrequin. Beaucoup de cylindres dans un moteur court.</dd></div>
@@ -156,6 +161,8 @@
       <div><dt>Manetons et paliers</dt><dd>Les manetons sont les « coudes » du vilebrequin où s&#x27;attachent les bielles ; les paliers sont les points où le vilebrequin tourne dans le bloc. Plus de paliers, c&#x27;est un vilebrequin mieux tenu.</dd></div>
       <div><dt>Bloc fermé, ouvert, semi-fermé</dt><dd>Le haut du bloc autour des cylindres. Fermé : il est plein, très rigide (bon pour le turbo). Ouvert : l&#x27;eau circule librement autour des cylindres, plus simple à fabriquer et mieux refroidi. Semi-fermé : un compromis.</dd></div>
       <div><dt>Chemise</dt><dd>Le tube dans lequel glisse le piston, inséré dans le bloc : en fonte dans un bloc alu, ou en matériau spécial comme le métal renforcé de fibres (FRM) du Honda F20C.</dd></div>
+      <div><dt>Carter humide</dt><dd>La solution la plus courante : l&#x27;huile repose au fond du moteur, dans le carter d&#x27;huile, d&#x27;où la pompe la reprend.</dd></div>
+      <div><dt>Refroidissement par air ou par eau</dt><dd>Par eau : un liquide circule autour des cylindres et passe dans un radiateur. Par air : des ailettes sur les cylindres et un ventilateur évacuent la chaleur, comme sur les anciennes Porsche 911 ou la Coccinelle.</dd></div>
       <div><dt>Carter sec</dt><dd>L&#x27;huile n&#x27;attend pas au fond du moteur : des pompes la renvoient dans un réservoir à part. Le moteur peut être monté plus bas, et l&#x27;huile ne se déplace pas dans les virages.</dd></div>
       <div><dt>Arbre d&#x27;équilibrage</dt><dd>Un arbre à masselottes qui tourne pour annuler une partie des vibrations d&#x27;un moteur, souvent sur les 4 cylindres de grosse cylindrée.</dd></div>
       <div><dt>Porte-à-faux</dt><dd>Une masse placée au-delà d&#x27;un essieu, comme un moteur devant les roues avant. Elle rend la voiture moins agile.</dd></div>
@@ -163,33 +170,44 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>Respirer <span>9</span></summary>
+    <summary>Respirer <span>11</span></summary>
     <dl class="words">
       <div><dt>Atmosphérique</dt><dd>Un moteur sans turbo ni compresseur : il aspire l&#x27;air seul, à la pression ambiante. Sa réponse est immédiate.</dd></div>
       <div><dt>Suralimentation</dt><dd>Forcer plus d&#x27;air dans le moteur qu&#x27;il n&#x27;en aspirerait seul, avec un turbo ou un compresseur. Plus d&#x27;air, plus de carburant, plus de puissance.</dd></div>
       <div><dt>Pression de suralimentation (bar)</dt><dd>La pression supplémentaire que le turbo ajoute à l&#x27;admission. « 0,7 bar » : l&#x27;air entre avec 70 % de pression en plus que l&#x27;air ambiant.</dd></div>
       <div><dt>Biturbo séquentiel ou parallèle</dt><dd>Deux turbos. En parallèle, ils soufflent en même temps, chacun pour une partie des cylindres. En séquentiel, un seul souffle à bas régime et le second le rejoint plus haut : moins de temps de réponse.</dd></div>
       <div><dt>Temps de réponse (lag)</dt><dd>Le délai entre le moment où l&#x27;on accélère et celui où le turbo souffle vraiment : il faut d&#x27;abord que les gaz d&#x27;échappement le fassent tourner assez vite.</dd></div>
-      <div><dt>Dump valve et wastegate</dt><dd>Deux soupapes du turbo. La wastegate, côté échappement, détourne les gaz pour limiter la pression. La dump valve, côté admission, relâche l&#x27;air comprimé quand on lève le pied : le « pschitt ».</dd></div>
+      <div><dt>Dump valve et wastegate</dt><dd>Deux soupapes du turbo. La wastegate, côté échappement, détourne les gaz pour limiter la pression. La dump valve, côté admission, relâche l&#x27;air comprimé quand on lève le pied : le « pschitt ». Beaucoup de voitures d&#x27;origine le recyclent plutôt vers l&#x27;admission, sans bruit.</dd></div>
       <div><dt>Injection directe ou indirecte</dt><dd>Indirecte : le carburant est injecté dans le conduit d&#x27;admission, avant la soupape. Directe : il est injecté dans la chambre de combustion, à très haute pression, ce qui permet de mieux le doser.</dd></div>
+      <div><dt>Turbo à géométrie variable</dt><dd>Des ailettes mobiles autour de la turbine se ferment à bas régime pour accélérer les gaz : le turbo souffle plus tôt, sans perdre en débit à haut régime.</dd></div>
+      <div><dt>Pompe d&#x27;injection, injecteur-pompe, rampe commune</dt><dd>Trois façons de mettre le gazole sous pression. La pompe d&#x27;injection le distribue tour à tour aux injecteurs ; l&#x27;injecteur-pompe a sa propre pompe dans chaque injecteur ; la rampe commune (common rail) garde le gazole sous très haute pression pour tous les injecteurs, pilotés électroniquement.</dd></div>
       <div><dt>Plénum</dt><dd>La boîte d&#x27;air commune, juste avant les conduits qui mènent à chaque cylindre.</dd></div>
       <div><dt>Admission variable</dt><dd>Des volets qui changent le chemin de l&#x27;air dans l&#x27;admission selon le régime, pour mieux remplir les cylindres à bas comme à haut régime.</dd></div>
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>La distribution <span>5</span></summary>
+    <summary>La distribution <span>7</span></summary>
     <dl class="words">
       <div><dt>Arbres à cames en tête (SOHC, DOHC)</dt><dd>Les arbres à cames sont dans la culasse, au-dessus des soupapes. Un seul arbre (SOHC) ou deux par rangée de cylindres (DOHC), un pour l&#x27;admission et un pour l&#x27;échappement.</dd></div>
       <div><dt>Soupapes culbutées</dt><dd>Un seul arbre à cames au milieu du bloc pousse les soupapes par des tiges et des culbuteurs. Moteur plus compact et plus bas, mais qui tourne moins haut.</dd></div>
       <div><dt>Calage variable</dt><dd>Décaler l&#x27;ouverture des soupapes selon le régime : plus tôt ou plus tard, pour mieux respirer à tous les régimes.</dd></div>
       <div><dt>Levée</dt><dd>La hauteur à laquelle une soupape s&#x27;ouvre. Plus elle est grande, plus l&#x27;air passe. Le VTEC de Honda change la levée en changeant de came.</dd></div>
+      <div><dt>Jeu aux soupapes</dt><dd>Le petit espace laissé entre la came (ou le culbuteur) et la soupape, pour que la soupape se ferme bien une fois le métal dilaté par la chaleur. Trop petit, la soupape fuit ; trop grand, la distribution cliquette.</dd></div>
+      <div><dt>Tendeur et galet</dt><dd>Les pièces qui gardent la courroie ou la chaîne de distribution bien tendue. Usées, elles sifflent ou cliquettent.</dd></div>
       <div><dt>Poussoirs et linguets</dt><dd>Les pièces entre la came et la soupape. Hydrauliques, ils rattrapent le jeu tout seuls ; mécaniques, plus légers, le jeu se règle à la main. Les linguets à rouleaux réduisent le frottement.</dd></div>
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>La combustion <span>7</span></summary>
+    <summary>La combustion <span>14</span></summary>
     <dl class="words">
-      <div><dt>Point mort haut</dt><dd>La position où le piston est tout en haut de sa course. L&#x27;étincelle se produit juste avant.</dd></div>
+      <div><dt>Cycle à 4 temps</dt><dd>Les quatre étapes que répète chaque cylindre : admission, compression, combustion, échappement. Elles prennent deux tours de vilebrequin.</dd></div>
+      <div><dt>Point mort haut, point mort bas</dt><dd>Les deux positions où le piston s&#x27;arrête un instant avant de repartir : tout en haut de sa course (point mort haut) et tout en bas (point mort bas). L&#x27;étincelle se produit juste avant le point mort haut.</dd></div>
+      <div><dt>Chambre de combustion</dt><dd>Le petit espace en haut du cylindre, sous la culasse, où le mélange est comprimé puis brûle.</dd></div>
+      <div><dt>Avance à l&#x27;allumage</dt><dd>L&#x27;étincelle est déclenchée un peu avant que le piston arrive en haut, pour que la combustion ait le temps de se développer. Elle se mesure en degrés de rotation du vilebrequin.</dd></div>
+      <div><dt>Pré-allumage</dt><dd>Le mélange s&#x27;enflamme avant même l&#x27;étincelle, à cause d&#x27;un point trop chaud dans le cylindre. Plus brutal encore que le cliquetis.</dd></div>
+      <div><dt>Délai d&#x27;allumage</dt><dd>Sur un diesel, le court instant entre le début de l&#x27;injection et l&#x27;inflammation du gazole. Plus il est long, plus le carburant brûle d&#x27;un coup et plus le moteur claque.</dd></div>
+      <div><dt>Injection pilote</dt><dd>Une toute petite injection de gazole juste avant l&#x27;injection principale : elle raccourcit le délai d&#x27;allumage et adoucit le bruit du diesel.</dd></div>
+      <div><dt>Calamine</dt><dd>Les dépôts de carbone laissés par la combustion sur les pistons, les soupapes ou les joints. Ils s&#x27;accumulent surtout quand on roule toujours doucement.</dd></div>
       <div><dt>Cliquetis</dt><dd>Une partie du mélange s&#x27;enflamme toute seule, trop tôt, sous l&#x27;effet de la chaleur et de la pression. Ça fait un bruit de billes qui tapent, et ça peut percer un piston.</dd></div>
       <div><dt>Raté d&#x27;allumage</dt><dd>Un cylindre ne brûle pas son mélange à un cycle : on entend un « trou » dans le rythme.</dd></div>
       <div><dt>Mélange riche ou pauvre</dt><dd>La proportion d&#x27;air et de carburant. Riche : trop d&#x27;essence, le moteur fume noir et consomme. Pauvre : trop d&#x27;air, il chauffe et risque le cliquetis.</dd></div>
@@ -199,13 +217,43 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>La conduite et la préparation <span>6</span></summary>
+    <summary>Les matériaux <span>7</span></summary>
+    <dl class="words">
+      <div><dt>Fonte</dt><dd>Un alliage de fer coulé dans un moule. Lourde mais très solide et bon marché : utilisée pour des blocs comme ceux du 2JZ ou du RB26.</dd></div>
+      <div><dt>Aluminium</dt><dd>Bien plus léger que la fonte et meilleur pour évacuer la chaleur, mais moins dur : on ajoute souvent des chemises dans les cylindres.</dd></div>
+      <div><dt>Forgé</dt><dd>Une pièce mise en forme en écrasant du métal chaud, au lieu de le couler dans un moule. Plus résistante : vilebrequins, bielles et pistons de moteurs sportifs.</dd></div>
+      <div><dt>Fritté</dt><dd>Une pièce faite de poudre de métal compressée puis chauffée. Précise et économique à produire, comme les bielles du LS3.</dd></div>
+      <div><dt>Hypereutectique</dt><dd>Un alliage d&#x27;aluminium très riche en silicium, plus résistant à l&#x27;usure et qui se dilate moins : utilisé pour des pistons.</dd></div>
+      <div><dt>Céramique</dt><dd>Un matériau léger et très résistant à la chaleur, mais cassant. Les roues de turbine en céramique tournent plus vite au démarrage du turbo, mais peuvent éclater.</dd></div>
+      <div><dt>Soupapes au sodium</dt><dd>Des soupapes à tige creuse remplie en partie de sodium : il fond et transporte la chaleur de la tête de soupape vers la tige, qui la cède à la culasse.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Autour du moteur <span>10</span></summary>
+    <dl class="words">
+      <div><dt>Catalyseur</dt><dd>Dans l&#x27;échappement, il transforme les gaz les plus nocifs (monoxyde de carbone, hydrocarbures, oxydes d&#x27;azote) en gaz moins dangereux.</dd></div>
+      <div><dt>Normes Euro</dt><dd>Les limites de pollution imposées aux voitures neuves vendues en Europe, de plus en plus sévères (Euro 1, Euro 2… Euro 6).</dd></div>
+      <div><dt>Injection d&#x27;air secondaire</dt><dd>Au démarrage à froid, une pompe souffle de l&#x27;air dans l&#x27;échappement pour brûler le carburant imbrûlé et chauffer plus vite le catalyseur.</dd></div>
+      <div><dt>Alternateur et démarreur</dt><dd>L&#x27;alternateur, entraîné par une courroie, produit l&#x27;électricité quand le moteur tourne. Le démarreur, un moteur électrique, lance le moteur à la clé.</dd></div>
+      <div><dt>Courroie d&#x27;accessoires</dt><dd>La courroie qui entraîne l&#x27;alternateur, la pompe de direction ou la climatisation. Quand elle patine, elle couine.</dd></div>
+      <div><dt>Embrayage</dt><dd>Il relie ou sépare le moteur et la boîte de vitesses, pour démarrer et changer de rapport.</dd></div>
+      <div><dt>Volant bimasse</dt><dd>Un volant moteur en deux parties reliées par des ressorts, qui filtre les à-coups du moteur avant la boîte. Courant sur les diesels.</dd></div>
+      <div><dt>Propulsion, traction, intégrale</dt><dd>Les roues qui reçoivent la force du moteur : les arrière (propulsion), les avant (traction) ou les quatre (transmission intégrale).</dd></div>
+      <div><dt>Boîte manuelle ou automatique</dt><dd>Manuelle : on change de rapport soi-même avec l&#x27;embrayage. Automatique : la boîte choisit le rapport seule.</dd></div>
+      <div><dt>Décibel (dB)</dt><dd>L&#x27;unité du niveau sonore. Un écart de 10 dB est perçu à peu près comme un son deux fois plus fort.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>La conduite et la préparation <span>9</span></summary>
     <dl class="words">
       <div><dt>Point mort</dt><dd>Aucun rapport engagé : le moteur tourne sans entraîner les roues. C&#x27;est le mode « Point mort » du site.</dd></div>
       <div><dt>Rapport</dt><dd>Une vitesse de la boîte. Le 1er rapport multiplie la force pour démarrer, les suivants laissent la voiture aller plus vite à régime égal.</dd></div>
       <div><dt>Frein moteur</dt><dd>Quand on lève le pied, le moteur freine la voiture par ses propres frottements et l&#x27;air qu&#x27;il comprime.</dd></div>
+      <div><dt>Kick-down</dt><dd>Sur une boîte automatique, écraser l&#x27;accélérateur fait rétrograder d&#x27;un ou plusieurs rapports pour relancer la voiture.</dd></div>
       <div><dt>Préparation</dt><dd>Modifier un moteur pour plus de puissance : turbo plus gros, pression plus haute, électronique reprogrammée. Le préparateur est celui qui le fait.</dd></div>
       <div><dt>Swap</dt><dd>Greffer un moteur dans une voiture qui ne l&#x27;avait pas d&#x27;origine, par exemple un LS3 dans une vieille japonaise.</dd></div>
+      <div><dt>Accord des 280 ch</dt><dd>Un accord volontaire entre constructeurs japonais qui limitait la puissance annoncée de leurs voitures à 280 ch, de la fin des années 1980 au milieu des années 2000. Beaucoup en avaient davantage en réalité.</dd></div>
+      <div><dt>GTE (Le Mans)</dt><dd>Une catégorie des 24 Heures du Mans pour les voitures de grand tourisme dérivées de modèles de route : GTE Pro pour les pilotes professionnels, GTE Am pour les amateurs.</dd></div>
       <div><dt>Groupe A</dt><dd>Une catégorie de course pour voitures de série modifiées. Il fallait en vendre un minimum pour pouvoir courir : d&#x27;où des versions de route très sportives, comme la Skyline GT-R.</dd></div>
     </dl>
   </details>
@@ -801,7 +849,7 @@
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
 <script src="../assets/engine-audio.js?v=321f74ec"></script>
-<script src="../assets/page-parts.js?v=beb43697"></script>
+<script src="../assets/page-parts.js?v=579aa703"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>
