@@ -2,7 +2,7 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Faits : Ferrari F136, Honda F20C (11 décembre 2026). Recommandés ensuite : Volkswagen 1.9 TDI, Porsche 6 cylindres à plat.
+Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026). Recommandé ensuite : Porsche 6 cylindres à plat.
 
 ## En ligne
 - Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
@@ -25,7 +25,7 @@ Faits : Ferrari F136, Honda F20C (11 décembre 2026). Recommandés ensuite : Vol
 - Mazda 20B-REW (Eunos Cosmo) — 3 rotors
 
 ## Nouvelles familles
-- Diesel : Volkswagen 1.9 TDI
+- ~~Diesel : Volkswagen 1.9 TDI~~ — fait
 - 3 cylindres : Ford 1.0 EcoBoost
 - W : Bugatti W16
 - Hybride / électrique : page « ce qui change »
