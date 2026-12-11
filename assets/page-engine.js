@@ -30,8 +30,8 @@
       model: null, names: (c, l) => FiringOrderIso.partNames(c, l),
       stockName: { fr: "Toyota 2JZ-GTE d'origine", en: "Stock Toyota 2JZ-GTE" },
       modName: { fr: "Moteur modifié — ce n'est plus un 2JZ-GTE d'origine", en: "Modified engine — no longer a stock 2JZ-GTE" },
-      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Acier", 8: "Fonte", 9: "—", 10: "Acier" },
-              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Steel", 8: "Cast iron", 9: "—", 10: "Steel" } },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Fonte", 6: "Acier forgé", 7: "Alu · acier", 8: "Fonte", 9: "—", 10: "Acier" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Alu · steel", 8: "Cast iron", 9: "—", 10: "Steel" } },
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
       tach: { max: 8000, red: 6800 }, limiter: 7000, iso: true,
@@ -48,15 +48,16 @@
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
     },
     "b18c": {
-      stock: { cyl: 4, turbo: "aucune", exhaust: "origine", vtec: true }, vtecAt: 5800,
-      model: null, names: (c, l) => FiringOrderIso.partNames(c, l),
+      stock: { cyl: 4, turbo: "aucune", exhaust: "origine", vtec: true }, vtecAt: 5700,
+      model: null, names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l),   // one coil inside a distributor
+        c.cyl === 4 ? { 2: l === "en" ? "Distributor and ignition coil" : "Allumeur et bobine" } : {}),
       stockName: { fr: "Honda B18C Type R d'origine", en: "Stock Honda B18C Type R" },
       modName: { fr: "Moteur modifié — ce n'est plus un B18C d'origine", en: "Modified engine — no longer a stock B18C" },
       mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · acier", 5: "Alu, chemises fonte", 6: "Acier forgé", 7: "Acier", 8: "Acier", 9: "—", 10: "Acier", 11: "Alu", 12: "Alu" },
               en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Alu, iron liners", 6: "Forged steel", 7: "Steel", 8: "Steel", 9: "—", 10: "Steel", 11: "Alu", 12: "Alu" } },
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "vtec", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
                en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
-      tach: { max: 10000, red: 8000 }, limiter: 8400, iso: true,
+      tach: { max: 10000, red: 8400 }, limiter: 8600, iso: true,
     },
     "ej20": {
       stock: { cyl: "b4", turbo: "simple", exhaust: "origine" },
@@ -210,7 +211,7 @@
       }; fall();
       return;
     }
-    engine.rpm = 300; // cranking, then settles at idle
+    engine.rpm = 300; engine.idle = engine.target = Number(rpm.value); // cranking, then settles at this engine's idle
     await engine.start();
     bStart.textContent = T.stop; bGas.disabled = false; rpm.disabled = false;
   };

@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=5871f818">
+<link rel="stylesheet" href="../assets/style.css?v=e3c32102">
 </head>
 <body data-engine="2jz">
 
@@ -47,7 +47,7 @@
 
 <section class="engine-head">
   <div>
-    <div class="eyebrow"><b>01</b> — Toyota · 1991 – 2002</div>
+    <div class="eyebrow"><b>01</b> — Toyota · 1991 – 2004</div>
     <h1 style="margin-top:14px">2JZ-GTE</h1>
     <div class="sub">6 cylindres en ligne · 3,0 L · biturbo séquentiel</div>
     <p style="max-width:52ch;font-size:18px;margin-top:18px">Le cœur de la Supra de quatrième génération. Un bloc en fonte construit avec une telle marge qu'il est devenu la référence des préparateurs du monde entier.</p>
@@ -59,7 +59,7 @@
     <div class="row"><span>Alésage × course</span><span>86 × 86 mm</span></div>
     <div class="row"><span>Compression</span><span>8,5 : 1</span></div>
     <div class="row"><span>Puissance</span><span>280 ch (Japon)</span></div>
-    <div class="row"><span>Couple</span><span>434 à 451 N·m</span></div>
+    <div class="row"><span>Couple</span><span>431 à 451 N·m (Japon)</span></div>
     <div class="row"><span>Ordre d'allumage</span><span>1-5-3-6-2-4</span></div>
     <div class="row"><span>Consommation officielle</span><span>13,1 L/100 km · Supra 1997, EPA</span></div>
   </div>
@@ -101,8 +101,8 @@
         <button type="button" id="b-start" class="btn">Démarrer</button>
         <button type="button" id="b-gas" class="btn ghost" disabled>Gaz <small>(maintenir · espace)</small></button>
       </div>
-      <label class="read" for="rpm" style="margin-top:12px"><span>Régime stabilisé</span><span id="target-read">850 tr/min</span></label>
-      <input type="range" id="rpm" min="850" max="6500" step="50" value="850" aria-label="Régime stabilisé" disabled>
+      <label class="read" for="rpm" style="margin-top:12px"><span>Régime stabilisé</span><span id="target-read">650 tr/min</span></label>
+      <input type="range" id="rpm" min="650" max="6500" step="50" value="650" aria-label="Régime stabilisé" disabled>
     </div>
   </aside>
 </section>
@@ -135,14 +135,24 @@
       <ol class="timeline">
         <li><span class="year">1991</span><p>Premier montage dans une berline, la Toyota Aristo, au Japon.</p></li>
         <li><span class="year">1993</span><p>Lancement de la Supra A80 : le 2JZ-GTE devient le cœur d'une icône.</p></li>
-        <li><span class="year">1997</span><p>Arrivée de la distribution variable VVT-i : le couple passe d'environ 434 à 451 N·m.</p></li>
+        <li><span class="year">1997</span><p>Arrivée de la distribution variable VVT-i : le couple passe de 431 à 451 N·m.</p></li>
         <li><span class="year">2001</span><p>Le film Fast &amp; Furious fait de la Supra orange une star mondiale de la préparation.</p></li>
         <li><span class="year">2002</span><p>Fin de la Supra A80. Le moteur continue dans l'Aristo jusqu'en 2004.</p></li>
         <li><span class="year">Aujourd'hui</span><p>Greffé dans toutes sortes de voitures, il reste une référence des préparateurs et des courses d'accélération.</p></li>
       </ol>
     </div>
   </div>
-  <p class="sources">Sources : <a href="https://toyotagazooracing.com/gr/heritage/a80_supra/" rel="noopener">Toyota Gazoo Racing — A80 Supra</a> · <a href="https://en.wikipedia.org/wiki/Toyota_JZ_engine" rel="noopener">Wikipedia — Toyota JZ engine</a> · <a href="https://www.hpacademy.com/technical-articles/everything-about-2jz-gte/" rel="noopener">HP Academy — 2JZ-GTE</a> · <a href="https://www.fueleconomy.gov/feg/noframes/13305.shtml" rel="noopener">EPA — Supra Turbo 1997</a></p>
+  <p class="sources">Sources : <a href="https://toyotagazooracing.com/gr/heritage/a80_supra/" rel="noopener">Toyota Gazoo Racing — A80 Supra</a> · <a href="https://en.wikipedia.org/wiki/Toyota_JZ_engine" rel="noopener">Wikipedia — Toyota JZ engine</a> · <a href="https://www.hpacademy.com/technical-articles/everything-about-2jz-gte/" rel="noopener">HP Academy — 2JZ-GTE</a> · <a href="https://www.fueleconomy.gov/feg/noframes/13305.shtml" rel="noopener">EPA — Supra Turbo 1997</a> · <a href="https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SUPRA/199305/1000917/" rel="noopener">Toyota — catalogue Supra 1993</a></p>
+    <div class="papers">
+    <div class="eyebrow">Pour aller plus loin</div>
+    <h3>Articles techniques et scientifiques</h3>
+    <p class="lead">Les publications d'ingénieurs et de chercheurs sur ce moteur ou sur ses technologies. Titres en langue originale ; certains sont payants (SAE) ou en japonais.</p>
+    <ol>
+      <li><a href="https://doi.org/10.4271/930881" rel="noopener">Development of Toyota JZ Type Engine Series</a><span class="meta">A. Tanke, T. Sugiyama, A. Kotani (Toyota) · SAE 930881, 1993</span><span class="what">La présentation du 2JZ par Toyota : bloc rigide optimisé par calcul, biturbo « two-way » à roues céramique qui passe d&#x27;un à deux turbos selon le régime, 431 N·m.</span></li>
+      <li><a href="https://doi.org/10.11458/tsj1973.25.606" rel="noopener">乗用車用ターボ付ガソリンエンジン (Turbocharged gasoline engines for passenger cars)</a><span class="meta">S. Sasaki, T. Nakakubo, A. Okuyama · Turbomachinery vol. 25 n° 11, 1997 (japonais / Japanese)</span><span class="what">Article de synthèse qui prend le 6 cylindres 3,0 L « 2WAY TWIN TURBO » comme exemple pour expliquer le biturbo séquentiel.</span></li>
+      <li><a href="https://doi.org/10.4271/910624" rel="noopener">Development of Sequential Twin Turbo System for Rotary Engine</a><span class="meta">S. Tashima, T. Tadokoro, H. Okimoto, Y. Niwa (Mazda) · SAE 910624, 1991</span><span class="what">Pour comparer : le biturbo séquentiel de Mazda, contemporain de celui de Toyota.</span></li>
+    </ol>
+  </div><!-- /papers -->
 </section>
 
 <section class="section" id="son" style="padding-top:0">
@@ -178,7 +188,7 @@
 <script src="../assets/iso.js?v=6861faf5"></script>
 <script src="../assets/engine3d.js?v=85a44cec"></script>
 <script src="../assets/engine-audio.js?v=2d32f12a"></script>
-<script src="../assets/page-engine.js?v=716f15d0"></script>
+<script src="../assets/page-engine.js?v=741f56eb"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>

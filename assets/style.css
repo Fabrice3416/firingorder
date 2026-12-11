@@ -382,3 +382,14 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
   .stage-lab-title { justify-self: start; }
   .lab-group { flex-wrap: wrap; }
 }
+
+/* Further reading: technical and scientific papers about the engine */
+.papers { margin-top: 40px; border-top: 2px solid var(--line); padding-top: 24px; }
+.papers h3 { font-family: var(--display); font-size: 28px; text-transform: uppercase; margin: 8px 0 6px; }
+.papers .lead { font-size: 15px; color: var(--ink-2); margin: 0 0 18px; max-width: 70ch; }
+.papers ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.papers li { padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.papers li a { font-weight: 600; color: var(--ink); }
+.papers .meta { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); margin: 4px 0; }
+.papers .what { display: block; font-size: 14.5px; }
+@media (max-width: 800px) { .papers ol { grid-template-columns: 1fr; } }
