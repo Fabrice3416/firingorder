@@ -2,7 +2,7 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Recommandés en premier : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI, Porsche 6 cylindres à plat.
+Fait : Ferrari F136 (11 décembre 2026). Recommandés ensuite : Honda F20C, Volkswagen 1.9 TDI, Porsche 6 cylindres à plat.
 
 ## En ligne
 - Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
@@ -12,7 +12,7 @@ Recommandés en premier : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI, Porsche 
 - Audi 5 cylindres turbo (RS3, Quattro) — un son à part
 
 ## En V
-- Ferrari F136 (458 Italia) — V8 à vilebrequin plat, à opposer au LS3
+- ~~Ferrari F136 (458 Italia)~~ — fait
 - Ford Coyote 5.0 (Mustang) — V8 américain à arbres à cames en tête
 - Nissan VR38DETT (GT-R R35) — le successeur du RB26
 - Lexus 1LR-GUE (LFA) — V10 réputé pour son son
