@@ -7,7 +7,7 @@
       partsPage: "pieces.html", label: "Moteur en vue éclatée, pièces numérotées",
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
-      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
+      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
@@ -16,7 +16,7 @@
       partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
-      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", seePart: "See the part →", close: "Close", dock: "Engine controls",
+      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
@@ -226,7 +226,7 @@
     }
     engine.rpm = 300; engine.idle = engine.target = Number(rpm.value); // cranking, then settles at this engine's idle
     await engine.start();
-    bStart.textContent = T.stop; setPedalEnabled(true); rpm.disabled = false;
+    bStart.textContent = T.stop; setPedalEnabled(true); rpm.disabled = engine.drive;
   };
   // ---- Throttle pedal: press the bar, further right = more throttle; it springs back when released ----
   const pedals = new Set();
@@ -266,13 +266,34 @@
   }
   wirePedal(bGas);
 
+  // ---- Neutral (free revving) or driving through a 6-speed automatic, to hear the gear changes ----
+  const modeBox = document.createElement("div");
+  modeBox.className = "drive-mode";
+  modeBox.innerHTML = `<div class="seg" role="group" aria-label="${T.modeLabel}"><button type="button" data-d="0" aria-pressed="true">${T.neutral}</button><button type="button" data-d="1" aria-pressed="false">${T.driving}</button></div><span class="gear-read" aria-live="polite">${T.gearN}</span>`;
+  bGas.before(modeBox);
+  const gearRead = modeBox.querySelector(".gear-read");
+  const hintEl = bGas.parentElement.querySelector(".pedal-hint"), hint0 = hintEl ? hintEl.textContent : "";
+  const gearText = () => engine.drive && engine.gear ? `${T.gearX(engine.gear)} · ${Math.round(engine.speed)}${T.kmh}` : T.gearN;
+  function setDrive(on) {
+    engine.drive = on; engine.gear = on ? 1 : 0; engine.shiftT = 0;
+    if (on && engine.running) engine.rpm = Math.max(engine.idle, Math.min(engine.rpm, 2500));
+    modeBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.d === "1") === on)));
+    rpm.disabled = on || !engine.running;
+    if (hintEl) hintEl.textContent = on ? T.driveHint(cfg.turbo && cfg.turbo !== "aucune") : hint0;
+    document.querySelectorAll(".d-mode").forEach(b => b.setAttribute("aria-pressed", String(on)));
+    gearRead.textContent = gearText();
+  }
+  modeBox.addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) setDrive(b.dataset.d === "1"); });
+  let lastGear = "";
+  engine.onTick(() => { const g = gearText(); if (g !== lastGear) { lastGear = g; gearRead.textContent = g; document.querySelectorAll(".d-gear").forEach(x => x.textContent = g); } });
+
   // Phones: a control bar fixed at the bottom while the 3D view is on screen, so you can rev
   // the engine and watch it at the same time.
   const stage = document.querySelector(".stage");
   if (stage && "IntersectionObserver" in window) {
     const dock = document.createElement("div");
     dock.className = "dock"; dock.hidden = true; dock.setAttribute("role", "group"); dock.setAttribute("aria-label", T.dock);
-    dock.innerHTML = `<button type="button" class="btn d-start"></button><div class="pedal d-gas" role="slider" tabindex="0" aria-label="${T.gas}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-disabled="true"><span class="pedal-fill"></span><span class="pedal-txt">${T.gasShort}</span><span class="pedal-pct">0 %</span></div><span class="d-rpm"></span>`;
+    dock.innerHTML = `<button type="button" class="btn d-start"></button><button type="button" class="btn ghost d-mode" aria-pressed="false">${T.driveShort}</button><div class="pedal d-gas" role="slider" tabindex="0" aria-label="${T.gas}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-disabled="true"><span class="pedal-fill"></span><span class="pedal-txt">${T.gasShort}</span><span class="pedal-pct">0 %</span></div><span class="d-read"><span class="d-rpm"></span><span class="d-gear">N</span></span>`;
     document.body.append(dock);
     const dStart = dock.querySelector(".d-start"), dGas = dock.querySelector(".d-gas"), dRpm = dock.querySelector(".d-rpm");
     wirePedal(dGas);
@@ -282,6 +303,7 @@
     new MutationObserver(() => { dRpm.textContent = read.textContent; }).observe(read, { childList: true, characterData: true, subtree: true });
     sync(); dRpm.textContent = read.textContent;
     dStart.onclick = () => bStart.click();
+    dock.querySelector(".d-mode").onclick = () => setDrive(!engine.drive);
     const small = matchMedia("(max-width: 900px)");
     let onScreen = false;
     const show = () => { dock.hidden = !(small.matches && onScreen); document.body.classList.toggle("has-dock", !dock.hidden); };

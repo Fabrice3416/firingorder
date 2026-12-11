@@ -100,7 +100,15 @@
     // Exhaust line: pipe + silencer, shape set by cfg.exhaust
     parts.push({ id: 10, dy: 44, dz: -6, call: { side: "l", at: [4, W + 13, 6] }, draw: g => {
       const ex = cfg.exhaust || "origine";
-      dr.box(g, 2, W + 11, 4, L - 4, 3, 3, COL.dark);
+      // The pipe stops where the muffler starts and starts again where it ends, so the two never overlap
+      // (a pipe running through a box can't be drawn in a fixed order from every angle).
+      const pipe = (x0, x1, y, z, s, gap) => {
+        if (!gap) return dr.box(g, x0, y, z, x1 - x0, s, s, COL.dark);
+        if (gap[0] > x0) dr.box(g, x0, y, z, gap[0] - x0, s, s, COL.dark);
+        if (x1 > gap[1]) dr.box(g, gap[1], y, z, x1 - gap[1], s, s, COL.dark);
+      };
+      const muff = ex === "origine" ? [L * 0.3, L * 0.72] : ex === "sport" ? [L * 0.45, L * 0.69] : null;
+      pipe(2, L - 2, W + 11, 4, 3, muff);
       if (ex === "origine") dr.box(g, L * 0.3, W + 8, 1, L * 0.42, 9, 9, COL.iron);
       if (ex === "sport") dr.box(g, L * 0.45, W + 9, 2, L * 0.24, 7, 7, COL.alu);
       dr.cyl(g, 3, W + 12.5, 7, 2.2, 1.5, COL.black);

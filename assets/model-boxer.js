@@ -76,7 +76,15 @@
 
     parts.push({ id: 10, dz: -32, call: { side: "r", at: [L + 14, -4, -2] }, draw: g => {
       const ex = cfg.exhaust || "origine";
-      dr.box(g, L * 0.6, -5, -3, L + 4, 3, 3, COL.dark);
+      // The pipe stops where the muffler starts and starts again where it ends, so the two never overlap
+      // (a pipe running through a box can't be drawn in a fixed order from every angle).
+      const pipe = (x0, x1, y, z, s, gap) => {
+        if (!gap) return dr.box(g, x0, y, z, x1 - x0, s, s, COL.dark);
+        if (gap[0] > x0) dr.box(g, x0, y, z, gap[0] - x0, s, s, COL.dark);
+        if (x1 > gap[1]) dr.box(g, gap[1], y, z, x1 - gap[1], s, s, COL.dark);
+      };
+      const muff = ex === "origine" ? [L, L * 1.5] : ex === "sport" ? [L * 1.1, L * 1.4] : null;
+      pipe(L * 0.6, L * 1.6 + 4, -5, -3, 3, muff);
       if (ex === "origine") dr.box(g, L, -8, -6, L * 0.5, 9, 9, COL.iron);
       if (ex === "sport") dr.box(g, L * 1.1, -7, -5, L * 0.3, 7, 7, COL.alu);
     } });

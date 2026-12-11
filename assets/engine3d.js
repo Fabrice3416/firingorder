@@ -171,13 +171,13 @@
     return c;
   }
   // How near a solid's front surface is at a screen point (z of its visible face there).
-  function depthAt(S, c) {
+  function depthAt(S, c, strict) {
     let z = -Infinity;
     for (const f of S.vf) if (inside(f.pts, c[0], c[1])) {
       const o = f.pts[0], n = f.n;
       z = Math.max(z, o[2] - (n[0] * (c[0] - o[0]) + n[1] * (c[1] - o[1])) / n[2]);
     }
-    return z === -Infinity ? S.depth : z;
+    return z === -Infinity ? (strict ? null : S.depth) : z;
   }
 
   function create(canvas, opts) {
@@ -313,7 +313,7 @@
       const n = list.length;
       list.forEach(S => {
         const pts = S.vf.flatMap(f => f.pts);
-        S.hull = hull(pts); S.after = []; S.need = 0;
+        S.hull = hull(pts); S.after = []; S.need = 0; S.needW = 0;
         S.box = [Math.min(...pts.map(q => q[0])), Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[0])), Math.max(...pts.map(q => q[1]))];
         S.depth = pts.reduce((d, q) => d + q[2], 0) / pts.length;
       });
@@ -321,20 +321,28 @@
         const A = list[i], B = list[j], a = A.box, b = B.box;
         if (a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1]) continue;
         const P = clip(A.hull, B.hull);
-        if (P.length < 3 || area(P) < 1e-3) continue;
+        const w = P.length < 3 ? 0 : area(P);
+        if (w < 1e-3) continue;
+        // Compare at the centre of the overlap; if a face edge makes that point ambiguous, try points
+        // part-way towards the overlap's corners.
         const c = [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
-        const za = depthAt(A, c), zb = depthAt(B, c);
-        if (za < zb) { A.after.push(B); B.need++; }            // A is farther: draw it first
-        else if (zb < za) { B.after.push(A); A.need++; }
+        const probes = [c, ...P.map(q => [c[0] + (q[0] - c[0]) * 0.6, c[1] + (q[1] - c[1]) * 0.6])];
+        let za = null, zb = null;
+        for (const q of probes) { za = depthAt(A, q, true); zb = depthAt(B, q, true); if (za != null && zb != null) break; }
+        if (za == null || zb == null) { za = depthAt(A, c); zb = depthAt(B, c); }
+        if (za < zb) { A.after.push([B, w]); B.need++; B.needW += w; }       // A is farther: draw it first
+        else if (zb < za) { B.after.push([A, w]); A.need++; A.needW += w; }
       }
-      // Topological sort, farthest first among the solids that are free to go; break cycles by depth.
+      // Topological sort, farthest first among the solids that are free to go. When solids overlap
+      // in a loop (A over B over C over A), no order is right everywhere: release the solid whose
+      // pending overlaps are the smallest, so the error covers as few pixels as possible.
       const out = [], left = new Set(list);
       while (left.size) {
         let pick = null;
         for (const S of left) if (S.need === 0 && (!pick || S.depth < pick.depth)) pick = S;
-        if (!pick) for (const S of left) if (!pick || S.depth < pick.depth) pick = S;
+        if (!pick) for (const S of left) if (!pick || S.needW < pick.needW || (S.needW === pick.needW && S.depth < pick.depth)) pick = S;
         left.delete(pick); out.push(pick);
-        for (const T of pick.after) T.need--;
+        for (const [T, w] of pick.after) { T.need--; T.needW -= w; }
       }
       return out;
     }

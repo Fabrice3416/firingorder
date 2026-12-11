@@ -78,11 +78,16 @@
     w.curve = c; return w;
   }
 
+  // 6-speed gearbox ratios (a typical sports car spread)
+  const GEARS = [3.3, 2.1, 1.5, 1.15, 0.92, 0.76];
+
   class EngineAudio {
     constructor() {
       this.ctx = null; this.running = false;
       this.rpm = 850; this.target = 850; this.idle = 850; this.redline = 6800; this.limiter = 7000;
-      this.throttle = 0; this.pedal = 0; this.gas = false; this.boost = 0; this.boost2 = 0; this.cut = false;
+      this.throttle = 0; this.pedal = 0; this.gas = false;
+      this.drive = false; this.gear = 0; this.speed = 0; this.shiftT = 0; this.shiftTo = 0; // driving with a 6-speed automatic
+      this.boost = 0; this.boost2 = 0; this.cut = false; // (turbo boost and limiter state)
       this.cyl = 6; this.turboMode = "biseq"; this.exhaustMode = "origine";
       this.faults = {};
       this.enabled = { explosions: true, admission: true, distribution: false, turbos: true, echappement: true };
@@ -231,24 +236,56 @@
     loop() {
       if (!this.running) { this.looping = false; return; }
       const now = performance.now(), dt = Math.min(0.05, ((now - (this.last || now)) / 1000)); this.last = now;
-      // Free-revving engine (in neutral), driven by a progressive throttle pedal (0 to 1).
-      // `gas` is a full-throttle shortcut kept for the parts page demos; `target` is a hand throttle
-      // that holds a minimum opening for a steady speed.
+      // Throttle pedal (0 to 1). `gas` is a full-throttle shortcut kept for the parts page demos;
+      // `target` is a hand throttle that holds a minimum opening for a steady speed (in neutral).
       const top = this.limiter + 400, idle = this.idle;
       const openFor = r => Math.pow(Math.max(0, Math.min(1, (r - idle) / (top - idle))), 1 / 0.8);
-      const pedal = Math.max(this.gas ? 1 : this.pedal, this.target > idle ? openFor(this.target) : 0);
+      const hand = !this.drive && this.target > idle ? openFor(this.target) : 0;
+      let pedal = Math.max(this.gas ? 1 : this.pedal, hand);
+      if (this.drive && this.shiftT > 0) pedal = 0;                         // gear change: throttle shut for a moment
       const closing = pedal < this.throttle - 0.3;
-      this.throttle += (pedal - this.throttle) * Math.min(1, dt * 12);       // throttle plate follows the foot
+      this.throttle += (pedal - this.throttle) * Math.min(1, dt * (pedal < this.throttle ? 25 : 12));
       const plate = this.throttle;
-      const steady = idle + (top - idle) * Math.pow(plate, 0.8);            // speed this opening settles at
       const Tm = TURBO[this.turboMode], turbo = Tm && !Tm.sc;
       const push = turbo ? 0.5 + 0.5 * Math.min(1, this.boost + this.boost2 * 0.5) : 1; // lag until boost builds
-      if (this.rpm < steady) {
-        const acc = (1400 + 4600 * plate) * push * Math.max(0.15, Math.min(1, (steady - this.rpm) / 900));
-        this.rpm = Math.min(steady, this.rpm + acc * dt);
+
+      if (!this.drive) {
+        // In neutral: each opening settles at a speed; the engine's own inertia and engine braking.
+        this.gear = 0; this.speed = 0;
+        const steady = idle + (top - idle) * Math.pow(plate, 0.8);
+        if (this.rpm < steady) {
+          const acc = (1400 + 4600 * plate) * push * Math.max(0.15, Math.min(1, (steady - this.rpm) / 900));
+          this.rpm = Math.min(steady, this.rpm + acc * dt);
+        } else {
+          const brake = (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
+          this.rpm = Math.max(steady, this.rpm - brake * dt);
+        }
       } else {
-        const brake = (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
-        this.rpm = Math.max(steady, this.rpm - brake * dt);
+        // Driving: the car's mass is behind the gearbox, so each higher gear pulls the revs up more slowly.
+        const R = GEARS, C = 0.0283;                                     // km/h per (rpm / ratio)
+        if (!this.gear) this.gear = 1;
+        const g = this.gear, ratio = R[g - 1];
+        const shiftAt = this.redline - 100;
+        if (this.shiftT > 0) {
+          this.shiftT -= dt;                                               // revs fall to the next gear's speed
+          this.rpm += (this.shiftTo - this.rpm) * Math.min(1, dt * 14);
+        } else {
+          const speedFrac = (this.rpm / ratio * C) / 260;
+          const drive = plate * push;
+          const resist = 0.05 + 0.25 * speedFrac * speedFrac + 0.45 * (1 - plate) * Math.min(1, this.rpm / 3000);
+          const k = 2600 * Math.pow(ratio / R[0], 1.7);
+          this.rpm += k * (drive - resist) * dt;
+          if (g === 1 && this.rpm < idle + 150 && plate < 0.05) this.rpm = Math.max(this.rpm, idle); // stopped, clutch in
+          this.rpm = Math.max(idle, this.rpm);
+          if (this.rpm >= shiftAt && plate > 0.5 && g < R.length) {        // upshift
+            this.shiftT = 0.32; this.shiftTo = this.rpm * R[g] / ratio; this.gear = g + 1;
+          } else if (g > 1 && plate < 0.3 && this.rpm < 1700) {             // coasting: downshift
+            this.gear = g - 1; this.rpm = Math.min(this.redline - 600, this.rpm * R[g - 2] / ratio);
+          } else if (g > 1 && plate > 0.85 && this.rpm < 3600 && this.rpm * R[g - 2] / ratio < this.redline - 900) { // kick-down
+            this.gear = g - 1; this.rpm = this.rpm * R[g - 2] / ratio;
+          }
+        }
+        this.speed = this.rpm <= idle + 1 && this.gear === 1 && plate < 0.05 ? 0 : this.rpm / R[this.gear - 1] * C;
       }
       this.cut = this.rpm >= this.limiter;
       if (this.cut) this.rpm = this.limiter - 120 * Math.random(); // bounce on the limiter
