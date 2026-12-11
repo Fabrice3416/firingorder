@@ -108,3 +108,9 @@
     new IntersectionObserver(es => { a.hidden = es[0].isIntersecting || es[0].boundingClientRect.top > 0; }).observe(toc);
   }
 })();
+
+// Phones: vocabulary themes start closed (they stay open on larger screens).
+(function () {
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  document.querySelectorAll("details.words-group").forEach(d => { d.open = false; });
+})();

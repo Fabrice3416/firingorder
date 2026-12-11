@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=c6673d39">
+<link rel="stylesheet" href="../assets/style.css?v=01ad49a0">
 </head>
 <body>
 
@@ -122,14 +122,92 @@
 <section class="section" id="words" style="padding-top:0">
   <div class="eyebrow">Vocabulary</div>
   <h2 style="margin:10px 0 24px">The words you hear everywhere</h2>
-  <dl class="words">
-    <div><dt>Displacement</dt><dd>The total volume of air all the cylinders can draw in. "3.0 L" means 3 liters. The bigger it is, the more fuel the engine can burn each cycle.</dd></div>
-    <div><dt>rpm</dt><dd>Revolutions per minute: how fast the engine is turning. Around 800 at idle. 7,000 or more flat out on a sports car.</dd></div>
-    <div><dt>Firing order</dt><dd>The order in which the cylinders fire, for example 1-5-3-6-2-4. It spreads the pushes on the crankshaft and sets its rhythm, and so its sound.</dd></div>
-    <div><dt>Power (hp)</dt><dd>The ability to go fast. Horsepower tells you how quickly, and up to what speed, the engine can push the car.</dd></div>
-    <div><dt>Torque (N·m)</dt><dd>The twisting force, the one that pins you to your seat as soon as you accelerate. Lots of torque means an engine that pulls without needing high revs.</dd></div>
-    <div><dt>Rev limiter</dt><dd>The electronic speed limit. When the engine hits it, the electronics briefly cut the fuel (or the spark, on many tuned cars) to protect it: that's the "brrap-brrap" you hear.</dd></div>
-  </dl>
+  <p class="words-lead">Every technical term used on the site, grouped by theme.</p>
+  <details class="words-group" open>
+    <summary>The spec sheet <span>17</span></summary>
+    <dl class="words">
+      <div><dt>Displacement</dt><dd>The total volume of air all the cylinders can draw in. &quot;3.0 L&quot; means 3 liters. The bigger it is, the more fuel the engine can burn each cycle.</dd></div>
+      <div><dt>Bore × stroke</dt><dd>The bore is a cylinder&#x27;s diameter, the stroke the distance the piston travels from top to bottom. &quot;86 × 86 mm&quot;: a cylinder 86 mm wide, a piston that travels 86 mm.</dd></div>
+      <div><dt>Short stroke, long stroke</dt><dd>A stroke shorter than the bore means the piston travels less, so the engine can rev higher. A longer stroke gives more low-down torque but a lower rev ceiling.</dd></div>
+      <div><dt>Compression ratio</dt><dd>How much the mixture is squeezed before it burns. &quot;12.5 : 1&quot;: the air takes up 12.5 times less room at the top than at the bottom. The higher it is, the better the engine uses its fuel, but the more it risks knock.</dd></div>
+      <div><dt>rpm</dt><dd>Revolutions per minute: how fast the engine is turning. Around 800 at idle. 7,000 or more flat out on a sports car.</dd></div>
+      <div><dt>Idle</dt><dd>The lowest speed at which the engine keeps running on its own, foot off the pedal, car standing still.</dd></div>
+      <div><dt>Redline</dt><dd>The band marked in red on the rev counter: above it, the maker doesn&#x27;t want the engine to run for long.</dd></div>
+      <div><dt>Rev limiter</dt><dd>The electronic speed limit. When the engine hits it, the electronics briefly cut the fuel (or the spark, on many tuned cars) to protect it: that&#x27;s the &quot;brrap-brrap&quot; you hear.</dd></div>
+      <div><dt>Power (hp)</dt><dd>The ability to go fast. Horsepower says how far and how quickly the engine can push the car. It is worked out from torque and engine speed.</dd></div>
+      <div><dt>hp, PS and kW</dt><dd>Units of power. The metric PS (or French ch) is slightly smaller than the US/UK hp (1 hp = 1.014 PS); the kW is the official unit (1 kW = 1.36 PS). Figures also differ with each country&#x27;s test standard.</dd></div>
+      <div><dt>Torque (N·m)</dt><dd>The twisting force, the one that pins you to your seat as you accelerate. Lots of torque means an engine that pulls without needing high revs.</dd></div>
+      <div><dt>Specific output</dt><dd>Power divided by displacement, in hp (or PS) per liter. It shows what an engine gets from each liter: 125 PS/L with no turbo is exceptional.</dd></div>
+      <div><dt>Piston speed</dt><dd>The average speed at which the piston travels up and down, in meters per second. The higher it is, the harder the parts work: it caps the maximum revs.</dd></div>
+      <div><dt>Firing order</dt><dd>The order in which the cylinders fire, for example 1-5-3-6-2-4. It spreads the pushes on the crankshaft and sets its rhythm, and so its sound.</dd></div>
+      <div><dt>&quot;16 v.&quot;, &quot;24 v.&quot;</dt><dd>The total number of valves. 16 valves on a four-cylinder means four per cylinder: two to let air in and two to let gases out.</dd></div>
+      <div><dt>Official fuel use</dt><dd>The fuel used on a standard test run, in a lab. Each region has its own (European cycle, US EPA cycle, Japanese 10·15 cycle): the figures can&#x27;t be compared directly, and real-world use is often higher.</dd></div>
+      <div><dt>L/100 km and mpg</dt><dd>Two ways of saying the same thing upside down. In liters per 100 km, lower is better; in miles per gallon (mpg), higher is better. 20 US mpg is about 11.8 L/100 km.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>The layout <span>12</span></summary>
+    <dl class="words">
+      <div><dt>Inline</dt><dd>The cylinders stand in one row. Simple, and naturally very smooth as a six.</dd></div>
+      <div><dt>V engine</dt><dd>Two banks of cylinders forming a V and driving one crankshaft. Lots of cylinders in a short engine.</dd></div>
+      <div><dt>Flat (boxer)</dt><dd>Two banks of cylinders lying flat, face to face, the pistons moving in and out opposite each other like boxers. A low, compact engine.</dd></div>
+      <div><dt>Rotary (Wankel)</dt><dd>No pistons: triangular rotors spin inside a pinched-oval housing (a trochoid) and form three chambers that grow and shrink.</dd></div>
+      <div><dt>Flat-plane or cross-plane crank</dt><dd>On a V8 the crankpins can sit at 180° (flat-plane) or 90° (cross-plane). Flat-plane: firing alternates from bank to bank, the engine howls and revs high. Cross-plane: an uneven beat per bank, the American V8 rumble, and more smoothness.</dd></div>
+      <div><dt>Crankpins and main bearings</dt><dd>Crankpins are the crankshaft&#x27;s offsets where the rods attach; main bearings are where the crankshaft turns in the block. More main bearings mean a better-supported crank.</dd></div>
+      <div><dt>Closed, open, semi-closed deck</dt><dd>The top of the block around the cylinders. Closed: solid and very stiff (good for turbos). Open: coolant flows freely around the cylinders, easier to make and better cooled. Semi-closed: a compromise.</dd></div>
+      <div><dt>Cylinder liner (sleeve)</dt><dd>The tube the piston slides in, fitted into the block: cast iron in an aluminium block, or a special material such as the fiber-reinforced metal (FRM) of the Honda F20C.</dd></div>
+      <div><dt>Dry sump</dt><dd>The oil doesn&#x27;t sit at the bottom of the engine: pumps send it to a separate tank. The engine can sit lower, and the oil doesn&#x27;t slosh around in corners.</dd></div>
+      <div><dt>Balance shaft</dt><dd>A weighted shaft that spins to cancel some of an engine&#x27;s vibration, often on large four-cylinders.</dd></div>
+      <div><dt>Overhang</dt><dd>A mass sitting beyond an axle, such as an engine ahead of the front wheels. It makes the car less agile.</dd></div>
+      <div><dt>Weight distribution</dt><dd>How the weight is split between the front and rear of the car. 50/50 is the ideal balance for a sports car.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Breathing <span>9</span></summary>
+    <dl class="words">
+      <div><dt>Naturally aspirated</dt><dd>An engine with no turbo or supercharger: it draws in air on its own, at ambient pressure. Its response is instant.</dd></div>
+      <div><dt>Forced induction</dt><dd>Pushing more air into the engine than it would draw in on its own, with a turbo or a supercharger. More air, more fuel, more power.</dd></div>
+      <div><dt>Boost pressure (bar)</dt><dd>The extra pressure the turbo adds in the intake. &quot;0.7 bar&quot;: the air goes in at 70% more pressure than the surrounding air.</dd></div>
+      <div><dt>Sequential or parallel twin-turbo</dt><dd>Two turbos. In parallel they blow together, each for part of the cylinders. Sequential: one works at low revs and the second joins higher up, for less lag.</dd></div>
+      <div><dt>Turbo lag</dt><dd>The delay between pressing the throttle and the turbo really blowing: the exhaust gases first have to spin it fast enough.</dd></div>
+      <div><dt>Dump valve and wastegate</dt><dd>Two turbo valves. The wastegate, on the exhaust side, diverts gases to limit boost. The dump (blow-off) valve, on the intake side, releases compressed air when you lift off: the &quot;pssh&quot;.</dd></div>
+      <div><dt>Direct or port injection</dt><dd>Port injection: fuel is sprayed into the intake port, before the valve. Direct injection: it is sprayed into the combustion chamber, at very high pressure, which lets it be metered more precisely.</dd></div>
+      <div><dt>Plenum</dt><dd>The shared air box just before the runners that lead to each cylinder.</dd></div>
+      <div><dt>Variable intake</dt><dd>Flaps that change the air&#x27;s path through the intake with engine speed, to fill the cylinders better at both low and high revs.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>The valvetrain <span>5</span></summary>
+    <dl class="words">
+      <div><dt>Overhead cams (SOHC, DOHC)</dt><dd>The camshafts sit in the cylinder head, above the valves. One camshaft (SOHC) or two per bank (DOHC), one for intake and one for exhaust.</dd></div>
+      <div><dt>Pushrod (overhead valve)</dt><dd>A single camshaft in the middle of the block works the valves through pushrods and rocker arms. A more compact, lower engine, but one that revs less.</dd></div>
+      <div><dt>Variable valve timing</dt><dd>Shifting when the valves open with engine speed: earlier or later, to breathe better across the rev range.</dd></div>
+      <div><dt>Valve lift</dt><dd>How far a valve opens. The more lift, the more air flows. Honda&#x27;s VTEC changes lift by switching cams.</dd></div>
+      <div><dt>Lifters and followers</dt><dd>The parts between the cam and the valve. Hydraulic ones take up the clearance on their own; solid ones are lighter, and the clearance is set by hand. Roller followers cut friction.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Combustion <span>6</span></summary>
+    <dl class="words">
+      <div><dt>Top dead center</dt><dd>The point where the piston is at the very top of its stroke. The spark comes just before.</dd></div>
+      <div><dt>Knock</dt><dd>Part of the mixture ignites on its own, too early, from heat and pressure. It sounds like marbles rattling, and it can hole a piston.</dd></div>
+      <div><dt>Misfire</dt><dd>A cylinder fails to burn its mixture on one cycle: you hear a gap in the rhythm.</dd></div>
+      <div><dt>Rich or lean mixture</dt><dd>The ratio of air to fuel. Rich: too much fuel, black smoke and high consumption. Lean: too much air, it runs hot and risks knock.</dd></div>
+      <div><dt>Compression ignition</dt><dd>The diesel principle: no spark plug; the air is squeezed so hard that it gets hot enough to ignite the diesel fuel as soon as it is injected.</dd></div>
+      <div><dt>ECU (engine computer)</dt><dd>The engine&#x27;s computer. It decides when to inject, when to spark, and protects the engine.</dd></div>
+    </dl>
+  </details>
+  <details class="words-group" open>
+    <summary>Driving and tuning <span>6</span></summary>
+    <dl class="words">
+      <div><dt>Neutral</dt><dd>No gear engaged: the engine runs without driving the wheels. That&#x27;s the site&#x27;s &quot;Neutral&quot; mode.</dd></div>
+      <div><dt>Gear</dt><dd>One of the gearbox&#x27;s speeds. First gear multiplies force to pull away; the higher gears let the car go faster at the same engine speed.</dd></div>
+      <div><dt>Engine braking</dt><dd>When you lift off, the engine slows the car through its own friction and the air it compresses.</dd></div>
+      <div><dt>Tuning</dt><dd>Modifying an engine for more power: a bigger turbo, more boost, reprogrammed electronics. A tuner is the person who does it.</dd></div>
+      <div><dt>Engine swap</dt><dd>Fitting an engine into a car that didn&#x27;t have it from the factory, for example an LS3 in an old Japanese car.</dd></div>
+      <div><dt>Group A</dt><dd>A racing class for modified production cars. A minimum number had to be sold to race: hence very sporty road versions, such as the Skyline GT-R.</dd></div>
+    </dl>
+  </details>
 </section>
 
 <!-- ============ BOTTOM END ============ -->
@@ -721,7 +799,7 @@
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
 <script src="../assets/engine-audio.js?v=834e7b08"></script>
-<script src="../assets/page-parts.js?v=fa1950fb"></script>
+<script src="../assets/page-parts.js?v=beb43697"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>
 </html>

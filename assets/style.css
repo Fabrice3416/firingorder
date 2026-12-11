@@ -656,3 +656,13 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
 .dock .btn.d-start, .dock .btn.d-mode { padding: 12px 8px; font-size: 12.5px; }
 .dock .d-mode[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .dock .d-rpm { min-width: 0; font-size: 13px; }
+
+/* Vocabulary grouped by theme */
+.words-lead { margin: -8px 0 18px; color: var(--ink-2); }
+.words-group { margin-bottom: 18px; }
+.words-group summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 24px; text-transform: uppercase; padding: 8px 0; }
+.words-group summary::-webkit-details-marker { display: none; }
+.words-group summary::before { content: "▸"; font-size: 18px; transition: transform .15s; }
+.words-group[open] summary::before { transform: rotate(90deg); }
+.words-group summary span { font: 500 12px var(--mono); background: var(--accent); padding: 2px 7px; }
+@media (max-width: 700px) { .words { grid-template-columns: 1fr; } .words dt { font-size: 20px; } .words-group summary { font-size: 20px; } }
