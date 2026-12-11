@@ -586,3 +586,35 @@ body.has-dock footer { padding-bottom: 80px; }
   #engine { height: clamp(340px, 100vw, 460px); max-height: none; min-height: 0; }
   #engine .engine3d { min-height: 0; height: 100%; width: 100%; display: block; }
 }
+
+/* Parts page on phones: compact entries with folded details, compact contents */
+.to-toc { position: fixed; right: 10px; bottom: 12px; z-index: 40; font: 600 13px var(--mono); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 10px 12px; text-decoration: none; border: 2px solid var(--line); }
+.to-toc[hidden] { display: none; }
+article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.folded .seen { display: none; }
+@media (max-width: 700px) {
+  .toc { grid-template-columns: 1fr; }
+  .toc-group { padding: 10px 12px; gap: 6px; border-right: 0 !important; }
+  .toc-group a { font-size: 14px; border: 1.5px solid var(--line); padding: 3px 8px; background: var(--paper); }
+  .family-head { grid-template-columns: 1fr; }
+  .entry { grid-template-columns: 56px 1fr; gap: 12px; padding: 16px 0; scroll-margin-top: 8px; }
+  .entry svg { width: 56px; height: 56px; padding: 3px; }
+  .entry h3 { font-size: 24px; }
+  .entry p.one { font-size: 15.5px; margin-top: 4px; }
+  .entry > div { min-width: 0; }
+  .entry dl.facts { grid-template-columns: 1fr; }
+  .entry .fold-btn { margin-top: 10px; }
+  .listen { margin-top: 10px; gap: 6px; }
+  .listen .play { padding: 7px 10px; font-size: 12.5px; }
+  .strokes figure { padding: 12px; }
+  .words { gap: 0; }
+}
+@media (max-width: 700px) {
+  .strokes { grid-template-columns: 1fr 1fr !important; }
+  .strokes figure { border-right: 2px solid var(--line) !important; border-bottom: 2px solid var(--line) !important; padding: 10px; margin: 0; }
+  .strokes figure:nth-child(2n) { border-right: 0 !important; }
+  .strokes svg { max-height: 120px; width: 100%; }
+  .strokes figcaption { font-size: 13px; }
+  .strokes figcaption b, .strokes h3 { font-size: 17px; }
+  .listen .lbl { display: none; }
+  .listen .play { padding: 7px 9px; font-size: 12px; }
+}

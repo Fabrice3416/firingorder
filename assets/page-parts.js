@@ -71,3 +71,40 @@
     timers.push(setTimeout(stop, 6500));
   });
 })();
+
+// Phones: each part shows its name, one-line summary and listen buttons; the details fold away.
+// Opening a part from the table of contents (or a link with #part) unfolds it.
+(function () {
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  const en = document.documentElement.lang === "en";
+  const entries = [...document.querySelectorAll("article.entry")];
+  const setOpen = (art, open) => {
+    art.classList.toggle("folded", !open);
+    const b = art.querySelector(".fold-btn");
+    if (b) { b.setAttribute("aria-expanded", String(open)); b.textContent = open ? (en ? "Hide details ▴" : "Masquer le détail ▴") : (en ? "Why, failures, sound ▾" : "Pourquoi, pannes, bruit ▾"); }
+  };
+  entries.forEach(art => {
+    const anchor = art.querySelector(".imagine") || art.querySelector("dl.facts");
+    if (!anchor) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fold-btn";
+    b.addEventListener("click", () => setOpen(art, art.classList.contains("folded")));
+    anchor.before(b); setOpen(art, false);
+  });
+  const openHash = () => {
+    const art = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (art && art.matches("article.entry")) { setOpen(art, true); art.scrollIntoView({ block: "start" }); }
+  };
+  addEventListener("hashchange", openHash); openHash();
+
+  // "Back to contents" button once the contents are out of sight
+  const toc = document.querySelector(".toc");
+  if (toc && "IntersectionObserver" in window) {
+    toc.id = toc.id || "sommaire";
+    const a = document.createElement("a");
+    a.className = "to-toc"; a.href = "#" + toc.id; a.textContent = en ? "↑ Contents" : "↑ Sommaire"; a.hidden = true;
+    a.addEventListener("click", e => { e.preventDefault(); toc.scrollIntoView({ block: "start" }); });
+    document.body.append(a);
+    new IntersectionObserver(es => { a.hidden = es[0].isIntersecting || es[0].boundingClientRect.top > 0; }).observe(toc);
+  }
+})();
