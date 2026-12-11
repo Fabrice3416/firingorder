@@ -269,3 +269,35 @@
     updateLab(); drawEngine(); updatePhases();
   }));
 })();
+
+// Phones: keep the page short. Long lists start folded behind a button; the current engine is
+// scrolled into view in the "switch engine" bar.
+(function () {
+  const en = document.documentElement.lang === "en";
+  const sw = document.querySelector(".engine-switch");
+  const cur = sw && sw.querySelector('[aria-current="page"]');
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  if (cur) sw.scrollLeft = Math.max(0, cur.offsetLeft - 16);
+  function fold(box, list, label) {
+    if (!box || !list) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fold-btn"; b.setAttribute("aria-expanded", "false");
+    const set = open => {
+      box.classList.toggle("folded", !open); b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.textContent = (open ? (en ? "Hide" : "Masquer") : label) + (open ? " ▴" : " ▾");
+    };
+    b.addEventListener("click", () => set(box.classList.contains("folded")));
+    list.before(b); set(false);
+  }
+  const parts = document.querySelector(".panel .parts");
+  if (parts) fold(parts.parentElement, parts, en ? `Show the ${parts.children.length} parts` : `Voir les ${parts.children.length} pièces`);
+  const more = document.querySelector(".more");
+  if (more) fold(more, more.querySelector("ul"), en ? `Show the ${more.querySelectorAll("li").length} facts` : `Voir les ${more.querySelectorAll("li").length} faits`);
+  const papers = document.querySelector(".papers");
+  if (papers) fold(papers, papers.querySelector(".lead"), en ? `Show the ${papers.querySelectorAll("li").length} papers` : `Voir les ${papers.querySelectorAll("li").length} articles`);
+  const src = document.querySelector("#verdict p.sources");
+  if (src) {
+    const wrap = document.createElement("div"); wrap.className = "src-fold"; src.before(wrap); wrap.append(src);
+    fold(wrap, src, en ? `Sources (${src.querySelectorAll("a").length})` : `Sources (${src.querySelectorAll("a").length})`);
+  }
+})();

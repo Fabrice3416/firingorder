@@ -451,3 +451,105 @@ mark.todo { background: var(--accent); color: var(--ink); padding: 0 4px; font-f
 .pager-family { margin-top: 14px; font-size: 15px; }
 @media (max-width: 600px) { .pager-tiles { grid-template-columns: 1fr; } .pager-tiles a.prev { border-right: 0; border-bottom: 2px solid var(--line); } .pager-tiles a.next { text-align: left; } .pager-name { font-size: 26px; } }
 .fiche[hidden], .cat-group[hidden], .cat-filter[hidden], .cat-none[hidden] { display: none; }
+
+/* The "sources" line under a section is plain text, not the sound-source grid that shares its name */
+p.sources { display: block; border: 0; grid-template-columns: none; }
+
+/* Folding buttons (phones only, added by page-engine.js) */
+.fold-btn { display: block; width: 100%; margin: 10px 0 0; padding: 11px 14px; font: 500 13px var(--mono); text-transform: uppercase; text-align: left; background: var(--paper); color: var(--ink); border: 2px solid var(--line); cursor: pointer; }
+.fold-btn[aria-expanded="false"] { background: var(--accent); }
+.panel .fold-btn { width: auto; margin: 10px 16px; }
+.panel.folded .parts, .more.folded ul, .papers.folded .lead, .papers.folded ol, .src-fold.folded p.sources { display: none; }
+
+/* ---------- Phones: tighter, shorter, controls close to the engine ---------- */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  h1 { font-size: clamp(44px, 13vw, 60px); }
+  h2 { font-size: clamp(30px, 9vw, 40px); }
+  .section { padding: 36px var(--pad); }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 18px; }
+  .eyebrow { font-size: 11.5px; }
+
+  /* switch engine: one compact row you can swipe */
+  .engine-switch { flex-direction: row; align-items: center; gap: 10px; padding: 8px var(--pad); overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .engine-switch::-webkit-scrollbar { display: none; }
+  .sw-label, .sw-cat { display: none; }
+  .sw-groups { flex-wrap: nowrap; gap: 6px; }
+  .sw-group { flex-direction: row; }
+  .sw-list a { font-size: 15px; padding: 4px 9px; }
+  .sw-list a small { font-size: 9.5px; }
+  .crumbs { padding-top: 10px; padding-bottom: 10px; font-size: 12px; }
+
+  /* engine header */
+  .engine-head { gap: 18px; padding: 16px var(--pad) 20px; }
+  .engine-head p { font-size: 16px !important; margin-top: 12px !important; }
+  .engine-head .sub { font-size: 13px; margin-top: 10px; }
+  .specs { font-size: 13px; }
+  .specs .row { padding: 6px 10px; }
+
+  /* viewer: big model, buttons on top, controls right after */
+  .stage { min-height: 0; }
+  #engine { min-height: 330px; height: 62vw; max-height: 420px; padding: 46px 0 0; }
+  .stage-tools { left: 10px; top: 10px; }
+  .stage-tools button { font-size: 12px; padding: 6px 9px; }
+  .motion-note { top: auto; bottom: 8px; right: 8px; font-size: 10px; padding: 3px 6px; }
+  .stage { position: relative; }
+  .stage-lab { grid-template-columns: 1fr; padding: 10px 12px; gap: 8px; }
+  .stage-lab-title { font-size: 16px; justify-self: start; }
+  .lab-groups { gap: 8px 14px; }
+  .stage-note { padding: 4px 12px 8px; font-size: 11px; }
+  .panel .tacho { order: -1; margin-top: 0; border-top: 0; border-bottom: 2px solid var(--line); padding: 12px; }
+  .tacho svg { max-height: 150px; }
+  .engine-ctl { grid-template-columns: 1fr 1fr !important; }
+
+  /* reputation, criticisms, timeline, facts, papers */
+  .why div { padding: 16px 0 6px; }
+  .why h3 { font-size: 24px; }
+  .split { gap: 28px; }
+  .gripes li { grid-template-columns: 34px 1fr; column-gap: 10px; padding: 10px 0; }
+  .gripes li::before { font-size: 20px; padding: 4px 0; }
+  .gripes b { font-size: 19px; }
+  .more, .papers { margin-top: 28px; padding-top: 16px; }
+  .more h3, .papers h3 { font-size: 22px; }
+  .more li { padding: 10px 0 10px 12px; }
+  .more b { font-size: 17px; }
+
+  /* listen to each source: compact rows */
+  div.sources { grid-template-columns: 1fr; }
+  .source { display: grid; grid-template-columns: 1fr 110px; grid-template-areas: "head head" "name wave" "text wave"; column-gap: 12px; padding: 10px 12px; }
+  .source .head { grid-area: head; }
+  .source .name { grid-area: name; font-size: 20px; margin: 4px 0 2px; }
+  .source p { grid-area: text; font-size: 13px; }
+  .source canvas { grid-area: wave; width: 110px; height: 44px; align-self: center; }
+
+  /* previous / next */
+  .pager-name { font-size: 24px; }
+  .pager-tiles a { padding: 12px 14px; }
+
+  /* home: hero and compact catalogue cards, two per row */
+  .hero { padding: 28px var(--pad) 20px; gap: 12px; }
+  .hero p.lead { font-size: 17px; margin: 14px 0 18px; }
+  #hero-engine svg { max-height: 230px; }
+  .cat-group { margin-bottom: 24px; }
+  .cat-head h3 { font-size: 24px; }
+  .cat-head p { font-size: 13.5px; }
+  .catalog, .cat-group .catalog { grid-template-columns: 1fr 1fr; }
+  .fiche { min-height: 0; padding: 12px; gap: 4px; }
+  .fiche .top .tag, .fiche dl { display: none; }
+  .fiche h3 { font-size: 24px; }
+  .fiche .glyph { height: 28px; width: auto; max-width: 100%; }
+  .cat-filter button { padding: 8px 11px; font-size: 12.5px; }
+  .way { padding: 14px 0 !important; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; }
+  .way .n { font-size: 40px !important; grid-row: span 2; }
+  .way h3 { margin-top: 0 !important; font-size: 24px; }
+  .way p { grid-column: 2; margin-top: 4px; font-size: 15px; }
+  .band { padding: 32px var(--pad); }
+}
+@media (max-width: 700px) {
+  .consent { left: 8px; right: 8px; bottom: 8px; padding: 12px 14px; gap: 10px; }
+  .consent h2 { font-size: 18px; margin-bottom: 2px; }
+  .consent p { font-size: 13px; line-height: 1.4; }
+  .consent-actions { gap: 6px; }
+  .consent-actions .btn { flex: 1; padding: 9px 10px; font-size: 13px; text-align: center; }
+}

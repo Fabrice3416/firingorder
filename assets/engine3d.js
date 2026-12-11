@@ -230,7 +230,8 @@
       const e0 = ease(state.t), [fa, fe] = frames;
       centre = fa.c.map((v, i) => v + (fe.c[i] - v) * e0);
       radius = fa.r + (fe.r - fa.r) * e0;
-      const margin = 20 + 50 * e0;
+      const narrow = w < 520;                              // phones: no numbered labels, the model gets the room
+      const margin = narrow ? 8 : 20 + 50 * e0;
       const scale = Math.max(1, Math.min((w - 2 * margin) / (2 * radius), (h - 20) / (2 * radius)));
       const ox = w / 2, oy = h / 2;
       const toScreen = v => [ox + v[0] * scale, oy - v[1] * scale];
@@ -273,7 +274,7 @@
         drawn.push({ id: f.id, path });
       }
       ctx.globalAlpha = 1;
-      if (state.t > 0.92) drawCallouts(scale, toScreen, focus);
+      if (state.t > 0.92 && !narrow) drawCallouts(scale, toScreen, focus);
     }
 
     // Numbered labels in two columns, joined to their part by a leader line.
