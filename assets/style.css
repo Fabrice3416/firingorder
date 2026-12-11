@@ -493,7 +493,7 @@ p.sources { display: block; border: 0; grid-template-columns: none; }
   #engine { min-height: 330px; height: 62vw; max-height: 420px; padding: 46px 0 0; }
   .stage-tools { left: 10px; top: 10px; }
   .stage-tools button { font-size: 12px; padding: 6px 9px; }
-  .motion-note { top: auto; bottom: 8px; right: 8px; font-size: 10px; padding: 3px 6px; }
+  .motion-note { top: 50px; bottom: auto; right: 8px; font-size: 10px; padding: 3px 6px; }
   .stage { position: relative; }
   .stage-lab { grid-template-columns: 1fr; padding: 10px 12px; gap: 8px; }
   .stage-lab-title { font-size: 16px; justify-self: start; }
@@ -553,3 +553,28 @@ p.sources { display: block; border: 0; grid-template-columns: none; }
   .consent-actions { gap: 6px; }
   .consent-actions .btn { flex: 1; padding: 9px 10px; font-size: 13px; text-align: center; }
 }
+
+/* Part card on the 3D view (phones and tablets) */
+#engine { position: relative; }
+.part-card { position: relative; margin: 0 8px 8px; display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center;
+  background: var(--paper); border: 2px solid var(--line); padding: 8px 8px 8px 10px; }
+.part-card[hidden] { display: none; }
+.part-card .num { font: 600 15px var(--mono); width: 30px; height: 30px; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.part-card .pc-text { display: flex; flex-direction: column; min-width: 0; }
+.part-card b { font-family: var(--display); font-size: 19px; text-transform: uppercase; line-height: 1.05; }
+.part-card small { font: 500 11px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.part-card a { font: 600 12px var(--mono); text-transform: uppercase; color: var(--ink); background: var(--accent); padding: 7px 8px; text-decoration: none; white-space: nowrap; }
+.part-card .pc-close { font-size: 22px; line-height: 1; width: 32px; height: 32px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; color: var(--ink); }
+@media (min-width: 901px) { .part-card { display: none !important; } }
+@media (max-width: 420px) { .part-card { grid-template-columns: auto 1fr auto; } .part-card a { grid-column: 2 / 4; justify-self: start; } .part-card .pc-close { grid-row: 1; grid-column: 3; } }
+
+/* Engine control bar fixed at the bottom (phones and tablets, while the 3D view is on screen) */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px; align-items: center;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--line); }
+.dock[hidden] { display: none; }
+.dock .btn { padding: 12px 10px; font-size: 14px; text-align: center; justify-content: center; }
+.dock .d-gas { font-size: 16px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dock .d-gas[aria-pressed="true"] { background: var(--accent) !important; color: var(--ink) !important; }
+.dock .d-gas:disabled { opacity: .4; }
+.dock .d-rpm { font: 600 14px var(--mono); min-width: 92px; text-align: right; }
+body.has-dock footer { padding-bottom: 80px; }

@@ -7,7 +7,7 @@
       partsPage: "pieces.html", label: "Moteur en vue éclatée, pièces numérotées",
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
-      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper",
+      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Gaz", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
       names: { aucune: "atmosphérique", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
@@ -16,7 +16,7 @@
       partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
-      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop",
+      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
       names: { aucune: "naturally aspirated", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
@@ -103,10 +103,23 @@
   const use3d = window.FiringOrder3D && FiringOrder3D.supported;
   let exploded = true, view = { highlight() {}, setMode() {}, setExploded() {} };
   const markLegend = id => document.querySelectorAll("#parts li").forEach(li => li.classList.toggle("active", li.dataset.id == id));
+  // Card shown on the 3D view when a part is tapped (phones and tablets, where the parts list is out of sight)
+  const card = document.createElement("div");
+  card.className = "part-card"; card.hidden = true; card.setAttribute("role", "status");
+  const showCard = id => {
+    if (id == null || !use3d) { card.hidden = true; return; }
+    const names = P.names(cfg, LANG);
+    if (!names[id]) { card.hidden = true; return; }
+    card.innerHTML = `<span class="num">${id}</span><div class="pc-text"><b>${names[id]}</b><small>${P.mats[LANG][id] || ""}</small></div>` +
+      `<a href="${T.partsPage}#${P.gloss[LANG][id]}">${T.seePart}</a><button type="button" class="pc-close" aria-label="${T.close}">×</button>`;
+    card.hidden = false;
+    card.querySelector(".pc-close").onclick = () => { view.highlight(null); markLegend(null); card.hidden = true; };
+  };
 
   if (use3d) {
     host.innerHTML = `<canvas class="engine3d" tabindex="0" role="img" aria-label="${T.label}"></canvas>`;
-    view = FiringOrder3D.create(host.querySelector("canvas"), { cfg, exploded, model: P.model, onSelect: markLegend, onHover: markLegend });
+    view = FiringOrder3D.create(host.querySelector("canvas"), { cfg, exploded, model: P.model, onSelect: id => { markLegend(id); showCard(id); }, onHover: markLegend });
+    host.after(card);                                    // right under the 3D view, so it never hides the part
     $("b-reset").hidden = false;
     $("b-reset").onclick = () => view.resetView();
   } else if (!P.iso) {
@@ -218,6 +231,31 @@
   const gas = on => { if (!engine.running) return; engine.gas = on; bGas.setAttribute("aria-pressed", on ? "true" : "false"); };
   bGas.addEventListener("pointerdown", e => { e.preventDefault(); gas(true); });
   ["pointerup", "pointerleave", "pointercancel"].forEach(ev => bGas.addEventListener(ev, () => gas(false)));
+
+  // Phones: a control bar fixed at the bottom while the 3D view is on screen, so you can rev
+  // the engine and watch it at the same time.
+  const stage = document.querySelector(".stage");
+  if (stage && "IntersectionObserver" in window) {
+    const dock = document.createElement("div");
+    dock.className = "dock"; dock.hidden = true; dock.setAttribute("role", "group"); dock.setAttribute("aria-label", T.dock);
+    dock.innerHTML = `<button type="button" class="btn d-start"></button><button type="button" class="btn ghost d-gas">${T.gas}</button><span class="d-rpm"></span>`;
+    document.body.append(dock);
+    const dStart = dock.querySelector(".d-start"), dGas = dock.querySelector(".d-gas"), dRpm = dock.querySelector(".d-rpm");
+    const sync = () => { dStart.textContent = bStart.textContent; dGas.disabled = bGas.disabled; dGas.setAttribute("aria-pressed", bGas.getAttribute("aria-pressed") || "false"); };
+    new MutationObserver(sync).observe(bStart, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(sync).observe(bGas, { attributes: true });
+    new MutationObserver(() => { dRpm.textContent = read.textContent; }).observe(read, { childList: true, characterData: true, subtree: true });
+    sync(); dRpm.textContent = read.textContent;
+    dStart.onclick = () => bStart.click();
+    dGas.addEventListener("pointerdown", e => { e.preventDefault(); gas(true); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => dGas.addEventListener(ev, () => gas(false)));
+    dGas.addEventListener("contextmenu", e => e.preventDefault());
+    const small = matchMedia("(max-width: 900px)");
+    let onScreen = false;
+    const show = () => { dock.hidden = !(small.matches && onScreen); document.body.classList.toggle("has-dock", !dock.hidden); };
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting; show(); }, { threshold: 0.35 }).observe(document.getElementById("engine"));
+    small.addEventListener("change", show);
+  }
   addEventListener("keydown", e => { if (e.code === "Space" && engine.running && !e.repeat && e.target === document.body) { e.preventDefault(); gas(true); } });
   addEventListener("keyup", e => { if (e.code === "Space") gas(false); });
   rpm.oninput = () => { engine.target = Number(rpm.value); targetRead.textContent = Number(rpm.value).toLocaleString(T.locale) + T.rpm; };
