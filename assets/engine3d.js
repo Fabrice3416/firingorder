@@ -65,17 +65,6 @@
     return { pts: f.pts, n: f.n, col: f.col };
   }
 
-  // Bounding box of everything a face covers during a cycle (cached on the face).
-  function sweep(f) {
-    if (f.sw) return f.sw;
-    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-    const add = pts => { for (const q of pts) for (let k = 0; k < 3; k++) { if (q[k] < lo[k]) lo[k] = q[k]; if (q[k] > hi[k]) hi[k] = q[k]; } };
-    add(f.pts);
-    const moves = f.anim && f.anim.type !== "spark" && f.anim.type !== "vtec";
-    if (moves) for (let a = 0; a < 2160; a += 15) add(animate(f, { angle: a, phases: {}, period: 720 }).pts); // rotors turn at 1/3 speed
-    return (f.sw = { lo, hi });
-  }
-
   // Turn an engine model into polygon faces, part by part.
   // model(drawer, cfg) returns parts; default is the piston engine of FiringOrderIso.
   function collect(cfg, model) {
@@ -150,6 +139,47 @@
     });
   }
 
+  // ---- 2D helpers for draw ordering (screen plane of the view space) ----
+  const cross2 = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  function hull(pts) {                                   // convex hull, counter-clockwise
+    const p = pts.map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const lo = [], up = [];
+    for (const q of p) { while (lo.length > 1 && cross2(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+    for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length > 1 && cross2(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  function clip(subject, by) {                           // part of a convex polygon inside another (both CCW)
+    let out = subject;
+    for (let i = 0; i < by.length && out.length; i++) {
+      const a = by[i], b = by[(i + 1) % by.length], inp = out; out = [];
+      for (let k = 0; k < inp.length; k++) {
+        const p = inp[k], q = inp[(k + 1) % inp.length], dp = cross2(a, b, p), dq = cross2(a, b, q);
+        if (dp >= 0) out.push(p);
+        if ((dp >= 0) !== (dq >= 0)) { const t = dp / (dp - dq); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+      }
+    }
+    return out;
+  }
+  const area = P => Math.abs(P.reduce((s, q, i) => s + cross2([0, 0], q, P[(i + 1) % P.length]), 0)) / 2;
+  function inside(poly, x, y) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  // How near a solid's front surface is at a screen point (z of its visible face there).
+  function depthAt(S, c) {
+    let z = -Infinity;
+    for (const f of S.vf) if (inside(f.pts, c[0], c[1])) {
+      const o = f.pts[0], n = f.n;
+      z = Math.max(z, o[2] - (n[0] * (c[0] - o[0]) + n[1] * (c[1] - o[1])) / n[2]);
+    }
+    return z === -Infinity ? S.depth : z;
+  }
+
   function create(canvas, opts) {
     const ctx = canvas.getContext("2d");
     const state = {
@@ -210,8 +240,6 @@
       // Group faces by solid. Each solid is convex, so its visible faces never overlap each other;
       // only the order between solids matters.
       const e = ease(state.t), shapes = new Map();
-      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-      const toward = [sy * cp, cy * cp, sp];                      // world direction pointing at the viewer
       for (const p of parts) {
         if (p.inner && e < 0.35) continue; // pistons and crank are hidden inside the block when assembled
         for (const f of p.faces) {
@@ -220,21 +248,15 @@
           const world = A.pts.map(q => [q[0] + o[0] - centre[0], q[1] + o[1] - centre[1], q[2] + o[2] - centre[2]]);
           const key = p.id + ":" + f.shape;
           let S = shapes.get(key);
-          if (!S) { S = { id: p.id, faces: [], lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity] }; shapes.set(key, S); }
-          // Order with the space the face sweeps over a whole cycle, not where it is right now:
-          // the order between solids then stays the same while the engine runs.
-          const sw = sweep(f);
-          for (let k = 0; k < 3; k++) {
-            const lo = sw.lo[k] + o[k] - centre[k], hi = sw.hi[k] + o[k] - centre[k];
-            if (lo < S.lo[k]) S.lo[k] = lo; if (hi > S.hi[k]) S.hi[k] = hi;
-          }
+          if (!S) { S = { id: p.id, faces: [], vf: [] }; shapes.set(key, S); }
           const nv = viewDir(A.n);
           if (nv[2] <= 0.0001) continue; // facing away
-          const b = dot(nv, LIGHT);
-          S.faces.push({ id: p.id, pts: world.map(q => toScreen(view(q))), col: A.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2], soft: f.soft });
+          const vp = world.map(view), b = dot(nv, LIGHT);
+          S.vf.push({ pts: vp, n: nv });
+          S.faces.push({ id: p.id, pts: vp.map(toScreen), col: A.col[b > 0.55 ? 0 : b > 0.12 ? 1 : 2], soft: f.soft });
         }
       }
-      const list = orderShapes([...shapes.values()], toward).flatMap(S => S.faces);
+      const list = orderShapes([...shapes.values()].filter(S => S.vf.length)).flatMap(S => S.faces);
 
       drawn = [];
       const focus = state.highlight ?? state.hover;
@@ -282,22 +304,27 @@
       ctx.globalAlpha = 1;
     }
 
-    // Order solids back to front. If two bounding boxes are apart along an axis, the one on the
-    // viewer's side of that gap is in front (exact for an orthographic view). Otherwise (parts that
-    // sit inside one another) fall back to the depth of their centres.
-    function orderShapes(list, v) {
-      const n = list.length, EPS = 0.05;
-      list.forEach(S => { S.depth = [0, 1, 2].reduce((d, k) => d + v[k] * (S.lo[k] + S.hi[k]) / 2, 0); S.after = []; S.need = 0; });
+    // Order solids back to front (view space: x right, y up, z toward the viewer).
+    // Two solids only need an order where they cover the same spot on screen: take a point in the
+    // overlap of their outlines and compare how near each one is there. Each solid is convex, so
+    // that one point settles the order for the whole overlap.
+    function orderShapes(list) {
+      const n = list.length;
+      list.forEach(S => {
+        const pts = S.vf.flatMap(f => f.pts);
+        S.hull = hull(pts); S.after = []; S.need = 0;
+        S.box = [Math.min(...pts.map(q => q[0])), Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[0])), Math.max(...pts.map(q => q[1]))];
+        S.depth = pts.reduce((d, q) => d + q[2], 0) / pts.length;
+      });
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        const A = list[i], B = list[j];
-        let best = 0, order = 0;
-        for (let k = 0; k < 3; k++) {
-          const w = Math.abs(v[k]); if (w < 1e-6 || w <= best) continue;
-          if (A.hi[k] <= B.lo[k] + EPS) { best = w; order = v[k] > 0 ? -1 : 1; }      // A below B on this axis
-          else if (B.hi[k] <= A.lo[k] + EPS) { best = w; order = v[k] > 0 ? 1 : -1; }
-        }
-        if (order === -1) { A.after.push(B); B.need++; }        // draw A, then B
-        else if (order === 1) { B.after.push(A); A.need++; }
+        const A = list[i], B = list[j], a = A.box, b = B.box;
+        if (a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1]) continue;
+        const P = clip(A.hull, B.hull);
+        if (P.length < 3 || area(P) < 1e-3) continue;
+        const c = [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
+        const za = depthAt(A, c), zb = depthAt(B, c);
+        if (za < zb) { A.after.push(B); B.need++; }            // A is farther: draw it first
+        else if (zb < za) { B.after.push(A); A.need++; }
       }
       // Topological sort, farthest first among the solids that are free to go; break cycles by depth.
       const out = [], left = new Set(list);
