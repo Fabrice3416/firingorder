@@ -117,6 +117,8 @@ footer { border-top: 2px solid var(--line); padding: 22px var(--pad); display: f
 .specs .row { display: flex; justify-content: space-between; padding: 7px 12px; border-bottom: 1px solid var(--hair); }
 .specs .row:last-child { border-bottom: 0; }
 .specs .row span:first-child { color: var(--ink-2); text-transform: uppercase; }
+.specs .row { gap: 16px; }
+.specs .row span:last-child { text-align: right; }
 .specs .title { background: var(--ink); color: var(--paper); text-transform: uppercase; padding: 6px 12px; display: flex; justify-content: space-between; }
 
 .viewer { border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); display: grid; grid-template-columns: 1fr 320px; min-height: 560px; }
