@@ -21,6 +21,13 @@ Status: mockup v0.1, in French and English. Spec figures still to be checked.
 
 Run `python3 tools/stamp-assets.py` before committing. It adds a content fingerprint to each script and stylesheet URL, so visitors get the new files at once despite the long browser cache.
 
+## Adding an engine
+
+1. Add the engine to `tools/engines.json`: its slug (page file name), catalogue number, maker, name, family (`inline`, `v`, `flat`, `rotary`, or a new family added to `categories`), induction (`turbo` or `na`), the card drawing and the FR/EN spec lines.
+2. Create `fr/<slug>.html` and `en/<slug>.html` from an existing engine page, and add a profile in `assets/page-engine.js`.
+3. Run `python3 tools/build-nav.py`. It rebuilds the grouped catalogue on both home pages and the "switch engine" bar and previous/next links on every engine page.
+4. Add the pages to `sitemap.xml`, then run `python3 tools/stamp-assets.py` before committing.
+
 ## Before going live
 
 1. Upload the folder to the subdomain on Hostinger (e.g. `firingorder.dev-dynamics.org`) and turn on the free SSL certificate.
