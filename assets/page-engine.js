@@ -9,6 +9,9 @@
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
+      warmOff: "Témoins orange : ils guident la chauffe du moteur, comme dans la M3.",
+      warmCold: r => `Huile froide : restez sous ${r} tr/min. Chauffe accélérée pour la démonstration.`,
+      warmHot: "Huile chaude : vous pouvez monter dans les tours.",
       names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
@@ -18,6 +21,9 @@
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
+      warmOff: "Orange lights: they guide the engine's warm-up, as in the M3.",
+      warmCold: r => `Cold oil: stay below ${r} rpm. Warm-up is sped up for this demo.`,
+      warmHot: "Warm oil: you can use all the revs.",
       names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
@@ -45,6 +51,22 @@
               en: { 1: "Alu", 2: "—", 3: "Alu", 4: "Alu · steel", 5: "Cast iron", 6: "Forged steel", 7: "Steel", 8: "Cast iron", 9: "—", 10: "Steel", 11: "Alu", 12: "Alu" } },
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
+      tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
+    },
+    "s54": {
+      stock: { cyl: 6, turbo: "aucune", exhaust: "origine", itb: true },
+      // Orange lights on the rev counter while the oil is cold (BMW press kit, 2000). Real warm-up takes minutes; here, seconds.
+      warmup: { from: 4000, to: 7500, red: [8000, 8500], seconds: 28 },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 7: "Oil pan with two pickups", 9: "Double timing chain, VANOS" } : { 7: "Carter d'huile à deux aspirations", 9: "Distribution par chaîne double, VANOS" },
+        c.turbo === "aucune" ? { 8: l === "en" ? "Two 3-into-1 exhaust manifolds" : "Deux collecteurs d'échappement 3 en 1" } : {}),
+      stockName: { fr: "BMW S54 d'origine (M3 E46)", en: "Stock BMW S54 (E46 M3)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un S54 d'origine", en: "Modified engine — no longer a stock S54" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "Alu coulé · acier forgé", 5: "Fonte", 6: "Acier forgé", 7: "—", 8: "Inox", 9: "—", 10: "—", 12: "—" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "Cast alu · forged steel", 5: "Cast iron", 6: "Forged steel", 7: "—", 8: "Stainless", 9: "—", 10: "—", 12: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 12: "individual-throttles" } },
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: true,
     },
     "b18c": {
@@ -247,8 +269,8 @@
   bA.onclick = () => setExploded(false);
   bE.onclick = () => setExploded(true);
 
-  // ---- Tachometer: 0 to max over 240 degrees, red zone from the redline ----
-  const MAX = P.tach.max, A0 = -120, A1 = 120, CX = 120, CY = 120;
+  // ---- Tachometer: 0 to max over the half circle drawn in the page, red zone from the redline ----
+  const MAX = P.tach.max, A0 = -90, A1 = 90, CX = 120, CY = 120;
   const ang = r => A0 + (A1 - A0) * r / MAX;
   const pt = (deg, rad) => [CX + rad * Math.sin(deg * Math.PI / 180), CY - rad * Math.cos(deg * Math.PI / 180)];
   const ticks = $("ticks"), labels = $("labels");
@@ -306,6 +328,27 @@
   if (P.vtecAt) {
     lamp = document.createElement("span"); lamp.className = "vtec-lamp"; lamp.textContent = "VTEC";
     $("rpm-read").parentElement.appendChild(lamp);
+  }
+  // Warm-up lights around the dial: orange ones go out one by one as the oil warms, the last orange and the reds stay
+  if (P.warmup) {
+    const W = P.warmup, svg = needle.ownerSVGElement, dots = [], note = document.createElement("p");
+    const dot = (r, cls) => {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"), [x, y] = pt(ang(r), 109);
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 4); c.setAttribute("class", "warm " + cls); svg.appendChild(c); return c;
+    };
+    for (let r = W.from; r <= W.to; r += 500) dots.push(dot(r, "amber"));
+    const reds = W.red.map(r => dot(r, "red"));
+    note.className = "warm-note"; $("rpm-read").parentElement.after(note);
+    let t0 = 0, shown = "";
+    const tick = () => {
+      if (!engine.running) t0 = 0; else if (!t0) t0 = performance.now();
+      const out = t0 ? Math.min(dots.length - 1, Math.floor((performance.now() - t0) / 1000 / W.seconds * dots.length)) : 0;
+      dots.forEach((d, i) => d.classList.toggle("on", !!t0 && i >= out));
+      reds.forEach(d => d.classList.toggle("on", !!t0));
+      const text = !t0 ? T.warmOff : out < dots.length - 1 ? T.warmCold((W.from + out * 500).toLocaleString(T.locale)) : T.warmHot;
+      if (text !== shown) note.textContent = shown = text;
+    };
+    tick(); setInterval(tick, 250);
   }
   const bStart = $("b-start"), bGas = $("b-gas"), targetRead = $("target-read");
   bStart.onclick = async () => {
