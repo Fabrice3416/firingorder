@@ -9,7 +9,7 @@
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
       locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
-      names: { aucune: "atmosphérique", vnt: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -18,7 +18,7 @@
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
       locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
-      names: { aucune: "naturally aspirated", vnt: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -94,6 +94,21 @@
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "tiges-culbuteurs", 10: "echappement", 11: "compresseur" },
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "supercharger" } },
       tach: { max: 8000, red: 6600 }, limiter: 6600, iso: true,
+    },
+    "ecoboost": {
+      stock: { cyl: 3, turbo: "petit", exhaust: "origine" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), c.cyl === 3 ? (l === "en"
+        ? { 3: "Cylinder head, 12 valves, built-in manifold", 8: c.turbo === "petit" ? "Exhaust outlet and small turbo" : "Exhaust outlet", 9: "Timing belt in oil" }
+        : { 3: "Culasse 12 soupapes, collecteur intégré", 8: c.turbo === "petit" ? "Sortie d'échappement et petit turbo" : "Sortie d'échappement", 9: "Courroie de distribution dans l'huile" }) : {}),
+      stockName: { fr: "Ford 1.0 EcoBoost 125 ch d'origine", en: "Stock Ford 1.0 EcoBoost 125 PS" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 1.0 EcoBoost d'origine", en: "Modified engine — no longer a stock 1.0 EcoBoost" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Fonte", 6: "Fonte", 7: "—", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Cast iron", 6: "Cast iron", 7: "—", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
+      // Approximate dial: peak power comes at 6,000 rpm; no official red line was found.
+      tach: { max: 8000, red: 6500 }, limiter: 6500, iso: true,
     },
     "tdi": {
       stock: { cyl: "d4", turbo: "vnt", exhaust: "origine" },

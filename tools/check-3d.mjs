@@ -17,6 +17,7 @@ const B = window.FiringOrderBoxer.buildBoxer, R = window.FiringOrderRotary.build
 const CASES = {
   "2jz": [{ cyl: 6, turbo: "biseq" }], rb26: [{ cyl: 6, turbo: "bi", itb: true }], ls3: [{ cyl: 8, turbo: "aucune", ohv: true }],
   "ls3-sc": [{ cyl: 8, turbo: "compresseur", ohv: true }], f136: [{ cyl: "v8f", turbo: "aucune" }], b18c: [{ cyl: 4, turbo: "aucune", vtec: true }],
+  inline3: [{ cyl: 3, turbo: "petit" }], "inline3-na": [{ cyl: 3, turbo: "aucune", exhaust: "sport" }],
   tdi: [{ cyl: "d4", turbo: "vnt" }], ej20: [{ cyl: "b4", turbo: "simple" }, B], flat6: [{ cyl: "b6", turbo: "aucune" }, B],
   "flat6-bi": [{ cyl: "b6", turbo: "bi", exhaust: "sport" }, B], "13b": [{ cyl: "r2", turbo: "biseq" }, R], "13b-r4": [{ cyl: "r4", turbo: "aucune" }, R],
 };

@@ -96,6 +96,17 @@
    "induction": "turbo"
   },
   {
+   "slug": "ecoboost",
+   "num": "11",
+   "maker": "Ford",
+   "name": "1.0 EcoBoost",
+   "glyph": "<svg class=\"glyph\" viewBox=\"0 0 200 56\" aria-hidden=\"true\"><rect x=\"2\" y=\"14\" width=\"196\" height=\"28\" fill=\"none\" stroke=\"#141414\" stroke-width=\"2\"/><g fill=\"#e4e6e9\" stroke=\"#141414\" stroke-width=\"2\"><circle cx=\"45\" cy=\"28\" r=\"9\"/><circle cx=\"100\" cy=\"28\" r=\"9\"/><circle cx=\"155\" cy=\"28\" r=\"9\"/></g></svg>",
+   "dl_fr": "<dl><dt>Architecture</dt><dd>3 en ligne</dd><dt>Cylindrée</dt><dd>999 cm³</dd><dt>Suralim.</dt><dd>Turbo</dd><dt>Puissance</dt><dd>125 ch</dd></dl>",
+   "dl_en": "<dl><dt>Layout</dt><dd>Inline-3</dd><dt>Displacement</dt><dd>999 cc</dd><dt>Induction</dt><dd>Turbo</dd><dt>Power</dt><dd>125 PS</dd></dl>",
+   "category": "inline",
+   "induction": "turbo"
+  },
+  {
    "slug": "ls3",
    "num": "04",
    "maker": "General Motors",

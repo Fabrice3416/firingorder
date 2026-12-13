@@ -48,6 +48,12 @@
       return { label: en ? "inline-4 diesel" : "4 en ligne diesel", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.95, 1, 0.96], tau: [0.8, 0.8, 0.8, 0.8], rasp: 0.4, clatter: 1 };
     }
+    if (cyl === 3) {
+      // Inline-3: evenly spaced but only three beats per cycle, one every 240 degrees, so the pulses
+      // stand apart: a deep, off-beat thrum low down that smooths into a growl.
+      return { label: en ? "inline-3" : "3 en ligne", order: en ? "one combustion every two thirds of a turn" : "une explosion tous les deux tiers de tour", phaseOrder: "1-2-3",
+        fires: [0, 240, 480], amp: [1.05, 0.95, 1], tau: [1.25, 1.25, 1.25], rasp: 0.26, lope: 0.12 };
+    }
     if (cyl === 4) {
       return { label: en ? "inline-4" : "4 en ligne", order: "1-3-4-2",
         fires: [0, 180, 360, 540], amp: [1, 0.94, 1, 0.97], tau: [1.1, 1.1, 1.1, 1.1] };
@@ -83,6 +89,8 @@
   const TURBO = {
     aucune: null,
     simple: { spoolFrom: 3200, spoolSpan: 2200, lag: 0.7, pitch: [1800, 7200], units: 1 },
+    // Very small petrol turbo (Ford 1.0 EcoBoost): little inertia, boost from low revs, a high whistle.
+    petit:  { spoolFrom: 1100, spoolSpan: 900, lag: 0.3, pitch: [2800, 9000], units: 1 },
     // Small diesel turbo (variable geometry on many TDIs): boost from low revs, a softer whistle.
     vnt:    { spoolFrom: 1300, spoolSpan: 1400, lag: 0.45, pitch: [1500, 6000], units: 1 },
     biseq:  { spoolFrom: 1600, spoolSpan: 2400, lag: 0.35, pitch: [2400, 8400], units: 2, second: 4000 },
