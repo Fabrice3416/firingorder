@@ -166,6 +166,20 @@
                en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
     },
+    "vr38": {
+      stock: { cyl: "v6", turbo: "bi", exhaust: "origine" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en" ? { 9: "Timing chains" } : { 9: "Distribution par chaîne" },
+        c.cyl === "v6" ? { 5: l === "en" ? "V6 block, cylinders without liners" : "Bloc V6, cylindres sans chemises" } : {},
+        c.cyl === "v6" && c.turbo === "bi" ? { 8: l === "en" ? "Two manifolds with built-in turbos" : "Deux collecteurs à turbo intégré" } : {}),
+      stockName: { fr: "Nissan VR38DETT d'origine (GT-R R35)", en: "Stock Nissan VR38DETT (R35 GT-R)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un VR38DETT d'origine", en: "Modified engine — no longer a stock VR38DETT" },
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
+      tach: { max: 8000, red: 7000 }, limiter: 7000, iso: true,
+    },
     "lfa": {
       stock: { cyl: 10, turbo: "aucune", exhaust: "origine", itb: true },
       quick: 2.4,                                        // Lexus quotes 0.6 s from idle to 9,000 rpm

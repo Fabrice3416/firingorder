@@ -2,7 +2,7 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54 (13 décembre 2026).
+Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54, Nissan VR38DETT (13 décembre 2026).
 
 ## En ligne
 - Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
@@ -14,7 +14,7 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsch
 ## En V
 - ~~Ferrari F136 (458 Italia)~~ — fait
 - Ford Coyote 5.0 (Mustang) — V8 américain à arbres à cames en tête
-- Nissan VR38DETT (GT-R R35) — le successeur du RB26
+- ~~Nissan VR38DETT (GT-R R35)~~ — fait
 - ~~Lexus 1LR-GUE (LFA)~~ — fait
 
 ## À plat

@@ -68,6 +68,12 @@
         fires: [0, 90, 180, 270, 360, 450, 540, 630],
         amp: [1, 0.97, 1, 0.97, 1, 0.97, 1, 0.97], tau: [0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72], rasp: 0.3 };
     }
+    if (cyl === "v6") {
+      // 60-degree V6 (Nissan VR38DETT, firing order from the owner's manual): one combustion every 120 degrees, the banks taking turns. Each bank is a
+      // three-cylinder with its own exhaust, so the note is rougher and deeper than an inline-6's.
+      return { label: "V6", order: "1-2-3-4-5-6",
+        fires: [0, 120, 240, 360, 480, 600], amp: [1.02, 0.82, 1.02, 0.82, 1.02, 0.82], tau: [1.0, 1.2, 1.0, 1.2, 1.0, 1.2], rasp: 0.22 };
+    }
     if (cyl === 10) {
       // 72-degree V10 (Lexus LFA): ten evenly spaced combustions, one every 72 degrees, the banks taking
       // turns. Short, close pulses make a very high, pure note. phaseOrder is a valid even sequence in the
