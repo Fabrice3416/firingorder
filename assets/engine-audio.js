@@ -34,6 +34,13 @@
         amp: uneq ? [1.05, 0.74, 1.1, 0.8] : [1, 0.97, 1, 0.97],
         tau: uneq ? [0.95, 1.35, 0.9, 1.4] : [1.05, 1.05, 1.05, 1.05], lope: uneq ? 0.25 : 0 };
     }
+    if (cyl === "b6") {
+      // Flat-six (Porsche): evenly spaced, the two banks taking turns. Each bank is a three-cylinder
+      // with its own headers; the slight difference between them gives the raspy flat-six note.
+      // phaseOrder drives the animation: opposite pistons (1-4, 2-5, 3-6) move out together.
+      return { label: en ? "flat-6 boxer" : "6 à plat (boxer)", order: "1-6-2-4-3-5", phaseOrder: "1-6-2-4-3-5",
+        fires: [0, 120, 240, 360, 480, 600], amp: [1, 0.86, 1, 0.86, 1, 0.86], tau: [0.74, 0.9, 0.74, 0.9, 0.74, 0.9], rasp: 0.32 };
+    }
     if (cyl === "d4") {
       // Inline-4 diesel: compression ignition. No spark: the injected fuel lights on its own after a
       // short delay and burns all at once, hence the metallic clatter (clatter) on top of the beat.

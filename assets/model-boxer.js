@@ -1,14 +1,17 @@
-// Firing Order — flat-four "boxer" model (Subaru EJ20). Same contract as FiringOrderIso.buildEngine.
+// Firing Order — "boxer" model: flat-four (Subaru EJ20) and flat-six (Porsche). Same contract as FiringOrderIso.buildEngine.
 // x runs along the crank; the cylinders lie flat on each side (y+ right bank, y- left bank); z is up.
 // Subaru numbering: cylinders 1 and 3 on the right bank, 2 and 4 on the left; firing order 1-3-2-4.
 (function () {
   const { COL } = window.FiringOrderIso;
-  const L = 34, Z = 15;                                   // block length, crank height
-  const CYL = [{ n: 1, x: 8, side: 1 }, { n: 2, x: 12, side: -1 }, { n: 3, x: 22, side: 1 }, { n: 4, x: 26, side: -1 }];
+  const Z = 15;                                           // crank height
+  const FOUR = { L: 34, CYL: [{ n: 1, x: 8, side: 1 }, { n: 2, x: 12, side: -1 }, { n: 3, x: 22, side: 1 }, { n: 4, x: 26, side: -1 }] };
+  // Flat-six, cfg.cyl "b6": cylinders 1-3 on one bank, 4-6 on the other.
+  const SIX = { L: 48, CYL: [1, 2, 3, 4, 5, 6].map(n => ({ n, x: 8 + ((n - 1) % 3) * 14 + (n > 3 ? 4 : 0), side: n > 3 ? -1 : 1 })) };
+  const turbos = cfg => cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : cfg.turbo === "simple" ? 1 : 0;
 
   function buildBoxer(dr, cfg) {
-    const unequal = cfg.cyl !== "b4e";
-    const nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const six = cfg.cyl === "b6", { L, CYL } = six ? SIX : FOUR;
+    const unequal = cfg.cyl === "b4", nT = turbos(cfg);
     const parts = [];
     const side = (g, s, spread, fn) => { g.spread = spread.map(v => v * s); fn(); g.spread = null; };
 
@@ -16,8 +19,9 @@
 
     parts.push({ id: 6, dz: -14, inner: true, call: { side: "r", at: [L - 3, 0, Z] }, draw: g => {
       g.anim = { type: "spin", axis: [0, Z] };
-      for (let i = 0; i < 5; i++) dr.box(g, 1 + i * 7.6, -1.5, Z - 1.5, 2.6, 3, 3, COL.alu);
-      for (let i = 0; i < 4; i++) dr.box(g, 3.6 + i * 7.6, -3, Z - 3.5, 5, 6, 7, COL.iron);
+      const n = CYL.length, pitch = (L - 3.6) / n;
+      for (let i = 0; i <= n; i++) dr.box(g, 1 + i * pitch, -1.5, Z - 1.5, 2.6, 3, 3, COL.alu);
+      for (let i = 0; i < n; i++) dr.box(g, 3.6 + i * pitch, -3, Z - 3.5, pitch - 2.6, 6, 7, COL.iron);
       g.anim = null;
     } });
 
@@ -56,7 +60,7 @@
     parts.push({ id: 11, dz: 34, call: { side: "l", at: [4, -6, 27] }, draw: g => dr.box(g, 4, -6, 23, L - 8, 12, 5, COL.alu) });
 
     // Top-mount intercooler (turbo versions): fed through the hood scoop.
-    if (nT) parts.push({ id: 13, dz: 52, call: { side: "r", at: [L - 4, 6, 34] }, draw: g => {
+    if (nT && !six) parts.push({ id: 13, dz: 52, call: { side: "r", at: [L - 4, 6, 34] }, draw: g => {
       dr.box(g, 2, -10, 31, L - 4, 20, 3, COL.iron);
       dr.box(g, 4, -8, 34, L - 8, 16, 0.6, COL.dark);
     } });
@@ -65,11 +69,12 @@
     // Exhaust headers run under the engine, below the oil pan. Each cylinder's pipe drops sideways,
     // then runs back to the collector in its own lane, under the others, so no two pipes cross.
     parts.push({ id: 8, dz: -14, call: { side: "l", at: [8, -18, -2] }, draw: g => {
-      const collector = unequal ? L * 0.78 : L * 0.5;
+      const collector = six ? L * 0.88 : unequal ? L * 0.78 : L * 0.5;
       CYL.forEach(c => {
         const y = c.side > 0 ? 0 : -18;
         dr.box(g, c.x - 1.5, y, -4, 3, 18, 3, COL.dark);
-        const lane = c.side > 0 ? (c.n > 2 ? 3 : 1) : (c.n > 2 ? -4.4 : -2.4);
+        const k = six ? (c.n - 1) % 3 : c.n > 2 ? 1 : 0;                // place in its bank, front to back
+        const lane = c.side > 0 ? 1 + 2 * k : -2.4 - 2 * k;
         const x0 = Math.min(c.x, collector), x1 = Math.max(c.x, collector);
         dr.box(g, x0, lane, -6.4, x1 - x0 + 1.5, 1.4, 2.2, COL.dark);
       });
@@ -87,7 +92,7 @@
         if (x1 > gap[1]) dr.box(g, gap[1], y, z, x1 - gap[1], s, s, COL.dark);
       };
       const muff = ex === "origine" ? [L, L * 1.5] : ex === "sport" ? [L * 1.1, L * 1.4] : null;
-      pipe(L * 0.84, L * 1.6 + 4, -5, -3, 3, muff);           // starts after the headers' collector
+      pipe(six ? L * 0.93 : L * 0.84, L * 1.6 + 4, -5, -3, 3, muff);           // starts after the headers' collector
       if (ex === "origine") dr.box(g, L, -8, -6, L * 0.5, 9, 9, COL.iron);
       if (ex === "sport") dr.box(g, L * 1.1, -7, -5, L * 0.3, 7, 7, COL.alu);
     } });
@@ -96,22 +101,23 @@
   }
 
   function boxerNames(cfg, lang) {
-    const unequal = cfg.cyl !== "b4e", nT = cfg.turbo === "biseq" ? 2 : cfg.turbo === "simple" ? 1 : 0;
+    const unequal = cfg.cyl === "b4", nT = turbos(cfg), n = cfg.cyl === "b6" ? 6 : 4;
     const en = lang === "en";
     const names = en ? {
-      1: "Valve covers ×2 (one per side)", 2: "Ignition coils ×4", 3: "Cylinder heads ×2 (one per side)", 4: "Pistons and rods ×4, lying flat",
+      1: "Valve covers ×2 (one per side)", 2: `Ignition coils ×${n}`, 3: "Cylinder heads ×2 (one per side)", 4: `Pistons and rods ×${n}, lying flat`,
       5: "Flat crankcase", 6: "Crankshaft, 5 main bearings", 7: "Oil pan",
       8: `${unequal ? "Unequal-length" : "Equal-length"} exhaust manifold${nT === 2 ? " and 2 turbos" : nT === 1 ? " and turbo" : ""}`,
       9: "Timing belt (4 camshafts)", 10: cfg.exhaust === "droit" ? "Straight-pipe exhaust" : cfg.exhaust === "sport" ? "Sport exhaust" : "Exhaust and muffler",
       11: "Intake manifold",
     } : {
-      1: "Couvre-culasses ×2 (un par côté)", 2: "Bobines d'allumage ×4", 3: "Culasses ×2 (une par côté)", 4: "Pistons et bielles ×4, à plat",
+      1: "Couvre-culasses ×2 (un par côté)", 2: `Bobines d'allumage ×${n}`, 3: "Culasses ×2 (une par côté)", 4: `Pistons et bielles ×${n}, à plat`,
       5: "Carter-cylindres à plat", 6: "Vilebrequin, 5 paliers", 7: "Carter d'huile",
       8: `Collecteur à longueurs ${unequal ? "inégales" : "égales"}${nT === 2 ? " et 2 turbos" : nT === 1 ? " et turbo" : ""}`,
       9: "Distribution par courroie (4 arbres à cames)", 10: cfg.exhaust === "droit" ? "Échappement droit" : cfg.exhaust === "sport" ? "Échappement sport" : "Échappement et silencieux",
       11: "Collecteur d'admission",
     };
-    if (nT) names[13] = en ? "Top-mount intercooler" : "Échangeur sur le dessus (intercooler)";
+    if (n === 6) Object.assign(names, en ? { 6: "Crankshaft", 8: `Exhaust headers, one set per side${nT ? ` and ${nT} turbo${nT > 1 ? "s" : ""}` : ""}` } : { 6: "Vilebrequin", 8: `Collecteurs d'échappement, un par côté${nT ? ` et ${nT} turbo${nT > 1 ? "s" : ""}` : ""}` });
+    if (nT && n === 4) names[13] = en ? "Top-mount intercooler" : "Échangeur sur le dessus (intercooler)";
     return names;
   }
 

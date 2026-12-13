@@ -677,3 +677,4 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
 .ps-row:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ps-clear { border: 0; border-left: 2px solid var(--line); background: var(--paper); font-size: 22px; width: 48px; cursor: pointer; color: var(--ink); }
 .ps-count { margin: 8px 0 0; font: 500 13px var(--mono); text-transform: uppercase; min-height: 1em; }
+.d-read { width: 98px; flex: none; overflow: hidden; } /* fixed, so the pedal never moves under the finger */
