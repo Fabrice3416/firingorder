@@ -85,6 +85,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/f136.html"/>
   </url>
   <url>
+    <loc>https://firingorder.dev-dynamics.org/fr/lfa.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/lfa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/lfa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/lfa.html"/>
+  </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/en/lfa.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/lfa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/lfa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/lfa.html"/>
+  </url>
+  <url>
     <loc>https://firingorder.dev-dynamics.org/fr/rb26dett.html</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/rb26dett.html"/>

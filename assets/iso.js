@@ -55,8 +55,8 @@
   // dr = drawer: { box(g, x, y, z, w, d, h, colors), cyl(g, cx, cy, z, r, h, colors, ring) }.
   // The SVG view draws with it; the 3D view collects the same shapes as polygons.
   function buildEngine(dr, cfg) {
-    const cylN = cfg.cyl === "v8f" ? 8 : cfg.cyl === "d4" ? 4 : (cfg.cyl || 6), V = cylN === 8;   // "v8f": flat-plane V8, "d4": inline-4 diesel
-    const L = cylN === 3 ? 33 : cylN === 4 ? 42 : V ? 46 : 60;     // length along the crank
+    const cylN = cfg.cyl === "v8f" ? 8 : cfg.cyl === "d4" ? 4 : (cfg.cyl || 6), V = cylN >= 8;   // "v8f": flat-plane V8, "d4": inline-4 diesel, 10: V10
+    const L = cylN === 3 ? 33 : cylN === 4 ? 42 : cylN === 10 ? 57 : V ? 46 : 60;     // length along the crank
     const W = V ? 30 : 20;                        // width across the engine
     const perBank = V ? cylN / 2 : cylN;
     const step = (L - 12) / Math.max(1, perBank - 1);
@@ -128,16 +128,25 @@
           } });
     }
 
-    // Individual throttle bodies (RB26DETT): one throttle and trumpet per cylinder, on the intake side.
-    if (cfg.itb) parts.push({ id: 12, dy: -20, call: { side: "l", at: [6, -5, 31] }, draw: g => {
-      rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) {
-          const x = 6 + i * step + (V && r ? 3 : 0), yy = V ? (r ? W + 1 : -5) : -5;
-          dr.box(g, x - 2, yy, 25, 4, 4, 5, COL.dark);
-          dr.cyl(g, x, yy + 2, 30, 1.9, 3.5, COL.alu, "#ffc400");
-        }
-      });
-    } });
+    // Individual throttle bodies, one throttle and trumpet per cylinder: on the intake side of an inline
+    // engine (RB26DETT), down in the valley of a V engine (Lexus LFA).
+    if (cfg.itb) parts.push(V
+      ? { id: 12, dz: 48, call: { side: "r", at: [L - 6, W / 2, 43] }, draw: g => {
+          rows.forEach((y, r) => {
+            for (let i = 0; i < perBank; i++) {
+              const x = 6 + i * step + (r ? 3 : 0), yy = W / 2 + (r ? 1.6 : -1.6);
+              dr.box(g, x - 1.3, yy - 1.3, 37.2, 2.6, 2.6, 2.8, COL.dark);
+              dr.cyl(g, x, yy, 40, 1.4, 3, COL.alu, "#ffc400");
+            }
+          });
+        } }
+      : { id: 12, dy: -20, call: { side: "l", at: [6, -5, 31] }, draw: g => {
+          for (let i = 0; i < perBank; i++) {
+            const x = 6 + i * step;
+            dr.box(g, x - 2, -5, 25, 4, 4, 5, COL.dark);
+            dr.cyl(g, x, -3, 30, 1.9, 3.5, COL.alu, "#ffc400");
+          }
+        } });
 
     const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit"].includes(cfg.turbo) ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * 0.3 : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
@@ -169,24 +178,24 @@
   function basePartNames(cfg, lang) {
     const n = cfg.cyl === "v8f" ? 8 : cfg.cyl === "d4" ? 4 : (cfg.cyl || 6), nT = cfg.turbo === "biseq" ? 2 : ["simple", "vnt", "petit"].includes(cfg.turbo) ? 1 : 0;
     if (lang === "en") return {
-      1: n === 8 ? "Valve covers ×2" : "Valve cover",
+      1: n >= 8 ? "Valve covers ×2" : "Valve cover",
       2: `Ignition coils ×${n}`,
-      3: cfg.ohv ? `Cylinder heads${n === 8 ? " ×2" : ""}, ${n * 2} valves${n === 8 ? ", and intake" : ""}` : n === 8 ? "Cylinder heads ×2 and intake" : `Cylinder head, ${n * 4} valves`,
+      3: cfg.ohv ? `Cylinder heads${n >= 8 ? " ×2" : ""}, ${n * 2} valves${n >= 8 ? ", and intake" : ""}` : n >= 8 ? "Cylinder heads ×2 and intake" : `Cylinder head, ${n * 4} valves`,
       4: `Pistons and connecting rods ×${n}`,
-      5: n === 8 ? "V engine block" : "Engine block",
-      6: `Crankshaft, ${n === 8 ? 5 : n + 1} main bearings`,
+      5: n >= 8 ? "V engine block" : "Engine block",
+      6: `Crankshaft, ${n >= 8 ? n / 2 + 1 : n + 1} main bearings`,
       7: "Oil pan",
       8: nT === 2 ? "Manifold and 2 turbos" : nT === 1 ? "Manifold and 1 turbo" : "Exhaust manifold",
       9: cfg.ohv ? "Timing chain and cam-in-block (pushrods)" : "Timing belt",
       10: cfg.exhaust === "droit" ? "Straight-pipe exhaust" : cfg.exhaust === "sport" ? "Sport exhaust" : "Exhaust and muffler",
     };
     return {
-      1: n === 8 ? "Couvre-culasses ×2" : "Couvre-culasse",
+      1: n >= 8 ? "Couvre-culasses ×2" : "Couvre-culasse",
       2: `Bobines d'allumage ×${n}`,
-      3: cfg.ohv ? `Culasse${n === 8 ? "s ×2" : ""}, ${n * 2} soupapes${n === 8 ? ", et admission" : ""}` : n === 8 ? "Culasses ×2 et admission" : `Culasse ${n * 4} soupapes`,
+      3: cfg.ohv ? `Culasse${n >= 8 ? "s ×2" : ""}, ${n * 2} soupapes${n >= 8 ? ", et admission" : ""}` : n >= 8 ? "Culasses ×2 et admission" : `Culasse ${n * 4} soupapes`,
       4: `Pistons et bielles ×${n}`,
-      5: n === 8 ? "Bloc moteur en V" : "Bloc moteur",
-      6: `Vilebrequin, ${n === 8 ? 5 : n + 1} paliers`,
+      5: n >= 8 ? "Bloc moteur en V" : "Bloc moteur",
+      6: `Vilebrequin, ${n >= 8 ? n / 2 + 1 : n + 1} paliers`,
       7: "Carter d'huile",
       8: nT === 2 ? "Collecteur et 2 turbos" : nT === 1 ? "Collecteur et 1 turbo" : "Collecteur d'échappement",
       9: cfg.ohv ? "Distribution par chaîne, arbre à cames central (culbuteurs)" : "Distribution par courroie",

@@ -144,6 +144,21 @@
                en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
     },
+    "lfa": {
+      stock: { cyl: 10, turbo: "aucune", exhaust: "origine", itb: true },
+      quick: 2.4,                                        // Lexus quotes 0.6 s from idle to 9,000 rpm
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 3: `Cylinder heads ×2 (${c.cyl * 4} valves) and intake`, 7: "Dry-sump oil system", 9: "Gears and timing chains" }
+        : { 3: `Culasses ×2 (${c.cyl * 4} soupapes) et admission`, 7: "Carter sec", 9: "Distribution par pignons et chaînes" }),
+      stockName: { fr: "Lexus 1LR-GUE d'origine (LFA)", en: "Stock Lexus 1LR-GUE (LFA)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 1LR-GUE d'origine", en: "Modified engine — no longer a stock 1LR-GUE" },
+      mats: { fr: { 1: "Magnésium", 2: "—", 3: "Alu", 4: "Alu forgé · titane", 5: "Alu", 6: "—", 7: "—", 8: "Inox", 9: "—", 10: "Titane", 12: "—" },
+              en: { 1: "Magnesium", 2: "—", 3: "Alu", 4: "Forged alu · titanium", 5: "Alu", 6: "—", 7: "—", 8: "Stainless", 9: "—", 10: "Titanium", 12: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 12: "individual-throttles" } },
+      tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
+    },
     "f136": {
       stock: { cyl: "v8f", turbo: "aucune", exhaust: "origine" },
       model: null,
@@ -282,7 +297,7 @@
 
   // ---- Sound ----
   const engine = new FiringOrderAudio.EngineAudio();
-  engine.limiter = P.limiter; engine.redline = P.tach.red;
+  engine.limiter = P.limiter; engine.redline = P.tach.red; engine.quick = P.quick || 1;
   engine.setCylinders(cfg.cyl); engine.setTurbo(cfg.turbo); engine.setExhaust(cfg.exhaust); engine.setItb(cfg.itb);
   const vtecSetting = () => engine.setVtec(cfg.vtec && P.vtecAt ? { at: P.vtecAt } : null);
   vtecSetting();

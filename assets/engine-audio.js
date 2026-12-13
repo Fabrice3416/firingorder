@@ -68,6 +68,13 @@
         fires: [0, 90, 180, 270, 360, 450, 540, 630],
         amp: [1, 0.97, 1, 0.97, 1, 0.97, 1, 0.97], tau: [0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72, 0.72], rasp: 0.3 };
     }
+    if (cyl === 10) {
+      // 72-degree V10 (Lexus LFA): ten evenly spaced combustions, one every 72 degrees, the banks taking
+      // turns. Short, close pulses make a very high, pure note. phaseOrder is a valid even sequence in the
+      // 3D model's numbering (odd cylinders on one bank, even on the other), used for the animation only.
+      return { label: "V10", order: en ? "one combustion every fifth of a turn" : "une explosion tous les cinquièmes de tour", phaseOrder: "1-2-3-4-7-8-9-10-5-6",
+        fires: Array.from({ length: 10 }, (_, k) => k * 72), amp: Array(10).fill(0.92), tau: Array(10).fill(0.6), rasp: 0.24 };
+    }
     if (cyl === 8) {
       // Cross-plane V8, 1-8-7-2-6-5-4-3. Odd cylinders on the left bank, even on the right:
       // the banks fire L R L R R L R L, an uneven pattern per pipe that makes the burble.
@@ -120,6 +127,7 @@
       this.ctx = null; this.running = false;
       this.rpm = 850; this.target = 850; this.idle = 850; this.redline = 6800; this.limiter = 7000;
       this.throttle = 0; this.pedal = 0; this.gas = false;
+      this.quick = 1;                                      // how fast it revs in neutral (1 = normal inertia)
       this.drive = false; this.gear = 0; this.speed = 0; this.shiftT = 0; this.shiftTo = 0; // driving with a 6-speed automatic
       this.boost = 0; this.boost2 = 0; this.cut = false; // (turbo boost and limiter state)
       this.cyl = 6; this.turboMode = "biseq"; this.exhaustMode = "origine";
@@ -291,10 +299,10 @@
         this.gear = 0; this.speed = 0;
         const steady = idle + (top - idle) * Math.pow(plate, 0.8);
         if (this.rpm < steady) {
-          const acc = (1400 + 4600 * plate) * push * Math.max(0.15, Math.min(1, (steady - this.rpm) / 900));
+          const acc = this.quick * (1400 + 4600 * plate) * push * Math.max(0.15, Math.min(1, (steady - this.rpm) / 900));
           this.rpm = Math.min(steady, this.rpm + acc * dt);
         } else {
-          const brake = (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
+          const brake = Math.sqrt(this.quick) * (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
           this.rpm = Math.max(steady, this.rpm - brake * dt);
         }
       } else {

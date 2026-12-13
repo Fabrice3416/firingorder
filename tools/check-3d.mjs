@@ -18,6 +18,7 @@ const CASES = {
   "2jz": [{ cyl: 6, turbo: "biseq" }], rb26: [{ cyl: 6, turbo: "bi", itb: true }], ls3: [{ cyl: 8, turbo: "aucune", ohv: true }],
   "ls3-sc": [{ cyl: 8, turbo: "compresseur", ohv: true }], f136: [{ cyl: "v8f", turbo: "aucune" }], b18c: [{ cyl: 4, turbo: "aucune", vtec: true }],
   inline3: [{ cyl: 3, turbo: "petit" }], "inline3-na": [{ cyl: 3, turbo: "aucune", exhaust: "sport" }],
+  v10: [{ cyl: 10, turbo: "aucune", itb: true }], "v10-bi": [{ cyl: 10, turbo: "bi", exhaust: "droit" }],
   tdi: [{ cyl: "d4", turbo: "vnt" }], ej20: [{ cyl: "b4", turbo: "simple" }, B], flat6: [{ cyl: "b6", turbo: "aucune" }, B],
   "flat6-bi": [{ cyl: "b6", turbo: "bi", exhaust: "sport" }, B], "13b": [{ cyl: "r2", turbo: "biseq" }, R], "13b-r4": [{ cyl: "r4", turbo: "aucune" }, R],
 };
@@ -31,7 +32,7 @@ const zAt = (f, X, Y) => { const o = f.pts[0], n = f.n; return o[2] - (n[0] * (X
 function order(parts, yaw, pitch, e, angle, errs) {
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const view = p => { const y1 = p[0] * sy + p[1] * cy; return [p[0] * cy - p[1] * sy, -y1 * sp + p[2] * cp, y1 * cp + p[2] * sp]; };
-  const shapes = new Map(), m = { angle, phases: { 1: 0, 2: 240, 3: 480, 4: 360, 5: 600, 6: 120, 7: 180, 8: 540 }, period: 720 };
+  const shapes = new Map(), m = { angle, phases: { 1: 0, 2: 240, 3: 480, 4: 360, 5: 600, 6: 120, 7: 180, 8: 540, 9: 300, 10: 660 }, period: 720 };
   for (const p of parts) {
     if (p.inner && e < 0.35) continue;
     for (const f of p.faces) {
