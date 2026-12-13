@@ -151,6 +151,18 @@
           }
         } });
 
+    // Two balance shafts inside the block of an inline-4, at different heights, turning twice as fast as the
+    // crank in opposite directions. Each carries its weight off-centre.
+    if (cfg.balance && cylN === 4) parts.push({ id: 13, inner: true, call: { side: "r", at: [L - 4, -17.5, 22] }, draw: g => {
+      [[2.5, 22, -2, -20], [W - 2.5, 13, 2, 14]].forEach(([y, z, rate, out]) => {
+        g.spread = [0, out, 0]; g.anim = { type: "spin", axis: [y, z], rate };
+        dr.box(g, 2, y - 0.8, z - 0.8, 8, 1.6, 1.6, COL.alu);
+        dr.box(g, 10, y - 1.6, z - 0.2, L - 20, 3.2, 2, COL.iron);
+        dr.box(g, L - 10, y - 0.8, z - 0.8, 8, 1.6, 1.6, COL.alu);
+      });
+      g.spread = null; g.anim = null;
+    } });
+
     const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit", "moyen"].includes(cfg.turbo) ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * (V && cfg.turbo === "bi" ? 0.5 : 0.3) : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
@@ -220,6 +232,7 @@
       names[3] = lang === "en" ? `Cylinder head, ${(cfg.cyl || 4) * 4} valves, VTEC` : `Culasse ${(cfg.cyl || 4) * 4} soupapes, VTEC`;
       names[9] = lang === "en" ? "Timing belt, VTEC camshafts" : "Distribution par courroie, arbres à cames VTEC";
     }
+    if (cfg.balance && cfg.cyl === 4) names[13] = lang === "en" ? "Balance shafts ×2" : "Arbres d'équilibrage ×2";
     if (cfg.itb) names[12] = lang === "en" ? `Individual throttle bodies ×${cfg.cyl || 6}` : `Papillons d'admission individuels ×${cfg.cyl || 6}`;
     return names;
   }

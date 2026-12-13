@@ -8,7 +8,7 @@
 (function () {
   // ---- Worklet: runs on the audio thread -------------------------------------------------
   // The worklet lives in its own file, next to this script.
-  const WORKLET_URL = new URL("engine-worklet.js?v=fcb56382", document.currentScript.src).href;
+  const WORKLET_URL = new URL("engine-worklet.js?v=dbb74f7b", document.currentScript.src).href;
 
   // ---- Engine layouts ---------------------------------------------------------------------
   // fires: crank angle (0–720°) of each combustion, in firing order.
@@ -278,6 +278,7 @@
       const s = shaper(this.ctx, e.drive); this.exDrive.curve = s.curve;
     }
     setTurbo(mode) { this.turboMode = mode; }
+    setAls(on) { this.als = !!on; }
     setItb(on) { this.itb = !!on; }
     // VTEC (Honda): above `at` rpm the engine switches to a wilder cam profile. null = no VTEC.
     setVtec(v) { this.vtec = v || null; if (!v) this.vtecOn = false; }
@@ -361,10 +362,16 @@
         b1 = this.faults.noBoost ? Math.min(spool, 0.15) : spool;
         b2 = T.parallel ? b1 : T.units === 2 ? Math.max(0, Math.min(1, (this.rpm - T.second) / 1200)) * this.throttle : 0;
       }
+      // Anti-lag (rally cars): throttle closed, the mixture burns in the exhaust manifold. Bangs, and the turbo keeps spinning.
+      const als = this.als && T && !T.sc && this.rpm > 2400;
+      if (als && this.throttle < 0.3) {
+        b1 = Math.max(b1, 0.7 * Math.min(1, this.rpm / 4500)); if (T.units === 2) b2 = Math.max(b2, b1);
+        if (Math.random() < dt * 20) this.core.port.postMessage({ bang: 1.6 + 2.4 * Math.random() });
+      }
       const k = T ? Math.min(1, dt / T.lag) : 1;
-      if (closing && this.boost > 0.35 && T && !T.sc) this.blowOff(this.boost);
-      this.boost += (b1 - this.boost) * (closing ? 1 : k);
-      this.boost2 += (b2 - this.boost2) * (closing ? 1 : k);
+      if (closing && !als && this.boost > 0.35 && T && !T.sc) this.blowOff(this.boost);
+      this.boost += (b1 - this.boost) * (closing && !als ? 1 : k);
+      this.boost2 += (b2 - this.boost2) * (closing && !als ? 1 : k);
 
       const t = this.ctx.currentTime, r = this.rpm;
       this.core.parameters.get("rpm").setTargetAtTime(r, t, 0.02);

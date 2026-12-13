@@ -166,6 +166,18 @@
                en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
     },
+    "4g63": {
+      stock: { cyl: 4, turbo: "moyen", exhaust: "origine", balance: true },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en" ? { 9: "Timing belt and balance shaft belt" } : { 9: "Courroies de distribution et d'équilibrage" }),
+      stockName: { fr: "Mitsubishi 4G63 d'origine (Evo IX)", en: "Stock Mitsubishi 4G63 (Evo IX)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 4G63 d'origine", en: "Modified engine — no longer a stock 4G63" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "Alu · acier forgé", 5: "Fonte", 6: "Acier forgé", 7: "—", 8: "—", 9: "—", 10: "—", 13: "—" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "Alu · forged steel", 5: "Cast iron", 6: "Forged steel", 7: "—", 8: "—", 9: "—", 10: "—", 13: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement", 13: "arbre-equilibrage" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 13: "balance-shaft" } },
+      tach: { max: 9000, red: 7000 }, limiter: 7600, iso: true,
+    },
     "audi5": {
       stock: { cyl: 5, turbo: "moyen", exhaust: "origine" },
       model: null,
@@ -237,7 +249,7 @@
   };
   const P = PROFILES[document.body.dataset.engine] || PROFILES["2jz"];
   const $ = id => document.getElementById(id);
-  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust && !!a.vtec === !!b.vtec;
+  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust && !!a.vtec === !!b.vtec && !!a.als === !!b.als;
 
   // ---- Drawing: a real 3D view, or the flat drawing if the browser can't do it ----
   const host = $("engine");
@@ -525,7 +537,7 @@
     const L0 = FiringOrderAudio.layout(engine.cyl, LANG);
     const L = P.orderLabel && engine.cyl === P.stock.cyl ? Object.assign({}, L0, { order: P.orderLabel[LANG] }) : L0;
     $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary) +
-      (P.vtecAt ? (LANG === "en" ? ` · VTEC ${cfg.vtec ? "from about " + P.vtecAt.toLocaleString("en-US") + " rpm" : "off"}` : ` · VTEC ${cfg.vtec ? "dès environ " + P.vtecAt.toLocaleString("fr-FR") + " tr/min" : "désactivé"}`) : "");
+      (P.vtecAt ? (LANG === "en" ? ` · VTEC ${cfg.vtec ? "from about " + P.vtecAt.toLocaleString("en-US") + " rpm" : "off"}` : ` · VTEC ${cfg.vtec ? "dès environ " + P.vtecAt.toLocaleString("fr-FR") + " tr/min" : "désactivé"}`) : "") + (cfg.als ? " · anti-lag" : "");
   };
   updateLab();
   document.querySelectorAll(".seg[data-mod]").forEach(seg => seg.querySelectorAll("button").forEach(b => b.onclick = () => {
@@ -534,6 +546,7 @@
     if (m === "cyl") { engine.setCylinders(v); cfg.cyl = v; }
     if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
     if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
+    if (m === "als") { engine.setAls(v === "on"); cfg.als = v === "on"; }
     if (m === "vtec") { cfg.vtec = v === "on"; vtecSetting(); }
     updateLab(); drawEngine(); updatePhases();
   }));

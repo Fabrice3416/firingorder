@@ -15,7 +15,10 @@
       this.ticks = [];
       this.clacks = [];                                  // diesel combustion knock ("clatter")
       this.cfg = null;
-      this.port.onmessage = e => { this.cfg = e.data; };
+      this.port.onmessage = e => {
+        if (e.data.bang) this.pulses.push({ t: 0, a: e.data.bang, tau: 0.0016 + 0.0016 * Math.random() });   // anti-lag: fuel burning in the exhaust
+        else this.cfg = e.data;
+      };
     }
     crossed(prev, now, a) {
       return now >= prev ? (a > prev && a <= now) : (a > prev || a <= now);

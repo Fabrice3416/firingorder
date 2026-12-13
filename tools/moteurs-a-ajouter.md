@@ -2,10 +2,10 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54, Nissan VR38DETT, Audi 2.5 TFSI (13 décembre 2026).
+Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54, Nissan VR38DETT, Audi 2.5 TFSI, Mitsubishi 4G63 (13 décembre 2026).
 
 ## En ligne
-- Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
+- ~~Mitsubishi 4G63T (Lancer Evolution)~~ — fait
 - ~~Honda F20C (S2000)~~ — fait
 - ~~BMW S54 (M3 E46)~~ — fait
 - Nissan SR20DET (Silvia) — le moteur du drift

@@ -46,7 +46,7 @@
       return { pts: f.pts.map(p => [p[0], p[1] + dy, p[2]]), n: f.n, col: hot ? FLASH : f.col };
     }
     if (a.type === "spin") {
-      const t = m.angle * DEG;
+      const t = m.angle * DEG * (a.rate || 1);                                  // rate: turns per crank turn (balance shafts: 2 and -2)
       return { pts: f.pts.map(p => rotYZ(p, a.axis, t)), n: rotN(f.n, t), col: f.col };
     }
     if (a.type === "vtec") return { pts: f.pts, n: f.n, col: m.vtec ? FLASH : f.col };
