@@ -2,7 +2,7 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026). Recommandé ensuite : Porsche 6 cylindres à plat.
+Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger (13 décembre 2026).
 
 ## En ligne
 - Mitsubishi 4G63T (Lancer Evolution) — le rival de l'EJ20 en rallye
@@ -18,7 +18,7 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026). Recomm
 - Lexus 1LR-GUE (LFA) — V10 réputé pour son son
 
 ## À plat
-- Porsche 6 cylindres à plat (911)
+- ~~Porsche 6 cylindres à plat (911 GT3, « Mezger »)~~ — fait
 - Volkswagen refroidi par air (Coccinelle)
 
 ## Rotatif

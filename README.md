@@ -24,9 +24,9 @@ Run `python3 tools/stamp-assets.py` before committing. It adds a content fingerp
 ## Adding an engine
 
 1. Add the engine to `tools/engines.json`: its slug (page file name), catalogue number, maker, name, family (`inline`, `v`, `flat`, `rotary`, or a new family added to `categories`), induction (`turbo` or `na`), the card drawing and the FR/EN spec lines.
-2. Create `fr/<slug>.html` and `en/<slug>.html` from an existing engine page, and add a profile in `assets/page-engine.js`.
+2. Write `tools/content/<slug>.py` (see `mezger.py`), run `python3 tools/new-engine.py <slug>` to create both pages and the sitemap entries, and add a profile in `assets/page-engine.js`.
 3. Run `python3 tools/build-nav.py`. It rebuilds the grouped catalogue on both home pages and the "switch engine" bar and previous/next links on every engine page.
-4. Add the pages to `sitemap.xml`, then run `python3 tools/stamp-assets.py` before committing.
+4. Check with `node tools/check-3d.mjs` (3D drawing) and `node tools/test-page.mjs <slug>` (pages in Chrome), then run `python3 tools/stamp-assets.py` before committing.
 
 ## Before going live
 

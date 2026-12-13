@@ -113,6 +113,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/ej20.html"/>
   </url>
   <url>
+    <loc>https://firingorder.dev-dynamics.org/fr/mezger.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/mezger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/mezger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/mezger.html"/>
+  </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/en/mezger.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/mezger.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/mezger.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/mezger.html"/>
+  </url>
+  <url>
     <loc>https://firingorder.dev-dynamics.org/fr/b18c.html</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/b18c.html"/>

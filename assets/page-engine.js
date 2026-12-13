@@ -70,6 +70,20 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "unequal-headers", 9: "timing", 10: "exhaust", 11: "intake", 13: "intercooler" } },
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: false,
     },
+    "mezger": {
+      stock: { cyl: "b6", turbo: "aucune", exhaust: "origine" },
+      model: window.FiringOrderBoxer && FiringOrderBoxer.buildBoxer,
+      names: (c, l) => Object.assign(FiringOrderBoxer.boxerNames(c, l), l === "en"
+        ? { 2: `Ignition ×${c.cyl === "b6" ? 6 : 4}`, 4: `Pistons and titanium rods ×${c.cyl === "b6" ? 6 : 4}`, 6: "Crankshaft", 7: "Dry-sump oil system", 9: "Timing chains (4 camshafts)", 11: "Resonance intake" }
+        : { 2: `Allumage ×${c.cyl === "b6" ? 6 : 4}`, 4: `Pistons et bielles en titane ×${c.cyl === "b6" ? 6 : 4}`, 6: "Vilebrequin", 7: "Carter sec", 9: "Distribution par chaînes (4 arbres à cames)", 11: "Admission à résonance" }),
+      stockName: { fr: "Porsche Mezger 3.8 d'origine (911 GT3)", en: "Stock Porsche Mezger 3.8 (911 GT3)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un Mezger d'origine", en: "Modified engine — no longer a stock Mezger" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "Alu forgé · titane", 5: "Alu, Nikasil", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 13: "—" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "Forged alu · titanium", 5: "Alu, Nikasil", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 13: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bougie", 3: "culasse", 4: "bielle", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "admission", 13: "intercooler" },
+               en: { 1: "valve-cover", 2: "spark-plug", 3: "cylinder-head", 4: "connecting-rod", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "intake", 13: "intercooler" } },
+      tach: { max: 10000, red: 8500 }, limiter: 8500, iso: false,
+    },
     "ls3": {
       stock: { cyl: 8, turbo: "aucune", exhaust: "origine", ohv: true },
       model: null, names: (c, l) => FiringOrderIso.partNames(Object.assign({ ohv: true }, c), l),

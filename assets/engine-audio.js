@@ -37,8 +37,9 @@
     if (cyl === "b6") {
       // Flat-six (Porsche): evenly spaced, the two banks taking turns. Each bank is a three-cylinder
       // with its own headers; the slight difference between them gives the raspy flat-six note.
+      // No Porsche document read gives the numbered firing order, so the page doesn't show one;
       // phaseOrder drives the animation: opposite pistons (1-4, 2-5, 3-6) move out together.
-      return { label: en ? "flat-6 boxer" : "6 à plat (boxer)", order: "1-6-2-4-3-5", phaseOrder: "1-6-2-4-3-5",
+      return { label: en ? "flat-6 boxer" : "6 à plat (boxer)", order: en ? "one combustion every third of a turn" : "une explosion tous les tiers de tour", phaseOrder: "1-6-2-4-3-5",
         fires: [0, 120, 240, 360, 480, 600], amp: [1, 0.86, 1, 0.86, 1, 0.86], tau: [0.74, 0.9, 0.74, 0.9, 0.74, 0.9], rasp: 0.32 };
     }
     if (cyl === "d4") {
