@@ -59,7 +59,7 @@
   // The SVG view draws with it; the 3D view collects the same shapes as polygons.
   function buildEngine(dr, cfg) {
     const cylN = count(cfg.cyl), V = isV(cfg.cyl);   // "v6": V6, "v8f": flat-plane V8, "d4": inline-4 diesel, 10: V10
-    const L = cylN === 3 ? 33 : cylN === 4 ? 42 : cylN === 10 ? 57 : V && cylN === 6 ? 36 : V ? 46 : 60;     // length along the crank
+    const L = cylN === 3 ? 33 : cylN === 4 ? 42 : cylN === 5 ? 51 : cylN === 10 ? 57 : V && cylN === 6 ? 36 : V ? 46 : 60;     // length along the crank
     const W = V ? 30 : 20;                        // width across the engine
     const perBank = V ? cylN / 2 : cylN;
     const step = (L - 12) / Math.max(1, perBank - 1);
@@ -151,7 +151,7 @@
           }
         } });
 
-    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit"].includes(cfg.turbo) ? 1 : 0;
+    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit", "moyen"].includes(cfg.turbo) ? 1 : 0;
     parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * (V && cfg.turbo === "bi" ? 0.5 : 0.3) : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
       if (V && cfg.turbo === "bi") {                                    // one turbo per bank, on the outside of the V
@@ -185,7 +185,7 @@
 
   // Names of each numbered part for a configuration (used by the page's legend).
   function basePartNames(cfg, lang) {
-    const n = count(cfg.cyl), vee = isV(cfg.cyl), nT = cfg.turbo === "biseq" ? 2 : ["simple", "vnt", "petit"].includes(cfg.turbo) ? 1 : 0;
+    const n = count(cfg.cyl), vee = isV(cfg.cyl), nT = cfg.turbo === "biseq" ? 2 : ["simple", "vnt", "petit", "moyen"].includes(cfg.turbo) ? 1 : 0;
     if (lang === "en") return {
       1: vee ? "Valve covers ×2" : "Valve cover",
       2: `Ignition coils ×${n}`,

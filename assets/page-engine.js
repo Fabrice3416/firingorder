@@ -12,7 +12,7 @@
       warmOff: "Témoins orange : ils guident la chauffe du moteur, comme dans la M3.",
       warmCold: r => `Huile froide : restez sous ${r} tr/min. Chauffe accélérée pour la démonstration.`,
       warmHot: "Huile chaude : vous pouvez monter dans les tours.",
-      names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", moyen: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -24,7 +24,7 @@
       warmOff: "Orange lights: they guide the engine's warm-up, as in the M3.",
       warmCold: r => `Cold oil: stay below ${r} rpm. Warm-up is sped up for this demo.`,
       warmHot: "Warm oil: you can use all the revs.",
-      names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", moyen: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -165,6 +165,19 @@
       gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "vtec", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "compresseur", 12: "papillons-individuels" },
                en: { 1: "valve-cover", 2: "coil", 3: "vtec", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger", 12: "individual-throttles" } },
       tach: { max: 10000, red: 9000 }, limiter: 9000, iso: true,
+    },
+    "audi5": {
+      stock: { cyl: 5, turbo: "moyen", exhaust: "origine" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en" ? { 9: "Timing chains, gearbox side" } : { 9: "Distribution par chaînes, côté boîte" },
+        c.cyl === 5 ? (l === "en" ? { 6: "Hollow-bored crankshaft, 6 main bearings" } : { 6: "Vilebrequin percé, 6 paliers" }) : {}),
+      stockName: { fr: "Audi 2.5 TFSI d'origine (400 ch)", en: "Stock Audi 2.5 TFSI (400 PS)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 2.5 TFSI d'origine", en: "Modified engine — no longer a stock 2.5 TFSI" },
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "Alu · acier forgé", 5: "Alu", 6: "Acier forgé", 7: "Magnésium · alu", 8: "—", 9: "—", 10: "—" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "Alu · forged steel", 5: "Alu", 6: "Forged steel", 7: "Magnesium · alu", 8: "—", 9: "—", 10: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
+      tach: { max: 8000, red: 7000 }, limiter: 7000, iso: true,   // 7,000 rpm redline: Car and Driver, 2022 RS 3
     },
     "vr38": {
       stock: { cyl: "v6", turbo: "bi", exhaust: "origine" },

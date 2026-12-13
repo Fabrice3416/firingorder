@@ -18,6 +18,7 @@ const CASES = {
   "2jz": [{ cyl: 6, turbo: "biseq" }], rb26: [{ cyl: 6, turbo: "bi", itb: true }], ls3: [{ cyl: 8, turbo: "aucune", ohv: true }],
   "ls3-sc": [{ cyl: 8, turbo: "compresseur", ohv: true }], f136: [{ cyl: "v8f", turbo: "aucune" }], b18c: [{ cyl: 4, turbo: "aucune", vtec: true }],
   vr38: [{ cyl: "v6", turbo: "bi" }], "v6-na": [{ cyl: "v6", turbo: "aucune", exhaust: "sport" }], "v6-simple": [{ cyl: "v6", turbo: "simple", exhaust: "droit" }], "f136-bi": [{ cyl: "v8f", turbo: "bi" }],
+  inline5: [{ cyl: 5, turbo: "moyen" }], "inline5-na": [{ cyl: 5, turbo: "aucune", exhaust: "droit" }],
   s54: [{ cyl: 6, turbo: "aucune", itb: true }], "s54-turbo": [{ cyl: 6, turbo: "simple", itb: true, exhaust: "sport" }],
   inline3: [{ cyl: 3, turbo: "petit" }], "inline3-na": [{ cyl: 3, turbo: "aucune", exhaust: "sport" }],
   v10: [{ cyl: 10, turbo: "aucune", itb: true }], "v10-bi": [{ cyl: 10, turbo: "bi", exhaust: "droit" }],
