@@ -685,3 +685,10 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
 .warm.amber.on { fill: var(--accent); }
 .warm.red.on { fill: #e10600; }
 .warm-note { margin: 8px 0 0; font-size: 13px; line-height: 1.4; min-height: 2.8em; color: var(--ink-2); }
+
+/* Phones: a lab choice with four options is laid out two by two */
+@media (max-width: 700px) {
+  .stage-lab .seg:has(button:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+  .stage-lab .seg:has(button:nth-child(4)) button:nth-child(3) { border-left: 0; }
+  .stage-lab .seg:has(button:nth-child(4)) button:nth-child(n+3) { border-top: 2px solid var(--line); }
+}

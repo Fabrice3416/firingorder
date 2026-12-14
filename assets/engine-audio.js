@@ -81,6 +81,15 @@
       return { label: "V6", order: "1-2-3-4-5-6",
         fires: [0, 120, 240, 360, 480, 600], amp: [1.02, 0.82, 1.02, 0.82, 1.02, 0.82], tau: [1.0, 1.2, 1.0, 1.2, 1.0, 1.2], rasp: 0.22 };
     }
+    if (cyl === "w16") {
+      // W16 (Bugatti): two narrow-angle V8s on one crank, sixteen combustions every two turns, one every
+      // 45 degrees. The pulses overlap: a deep, continuous roar rather than separate beats.
+      // Order printed by MOTOR magazine (Australia); it fits the crank: cylinders n and n+8 share a pin and fire
+      // 90 degrees apart. 1-8 is one bank, 9-16 the other, so each side beats unevenly (the growl).
+      const order = [1, 14, 9, 4, 7, 12, 15, 6, 13, 8, 3, 16, 11, 2, 5, 10];
+      return { label: "W16", order: order.join("-"),
+        fires: order.map((_, k) => k * 45), amp: order.map(c => c > 8 ? 0.62 : 0.92), tau: order.map(c => c > 8 ? 1.3 : 0.95), rasp: 0.26 };
+    }
     if (cyl === 10) {
       // 72-degree V10 (Lexus LFA): ten evenly spaced combustions, one every 72 degrees, the banks taking
       // turns. Short, close pulses make a very high, pure note. phaseOrder is a valid even sequence in the
@@ -120,6 +129,10 @@
     compresseur: { sc: true, lag: 0.05, units: 1 },
     // Parallel twin-turbo (Nissan RB26DETT): two identical turbos that spool together.
     bi:     { spoolFrom: 2800, spoolSpan: 2400, lag: 0.45, pitch: [2400, 8200], units: 2, parallel: true },
+    // Four identical turbos blowing together (Bugatti Veyron).
+    quad:   { spoolFrom: 1300, spoolSpan: 1400, lag: 0.6, pitch: [1700, 6400], units: 2, parallel: true },
+    // Two turbos at first, then the other two join in (Bugatti Chiron).
+    quadseq: { spoolFrom: 1200, spoolSpan: 900, lag: 0.4, pitch: [1600, 6200], units: 2, second: 3800 },
   };
 
   function makeNoise(ctx) {

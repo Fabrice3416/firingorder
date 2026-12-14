@@ -12,7 +12,7 @@
       warmOff: "Témoins orange : ils guident la chauffe du moteur, comme dans la M3.",
       warmCold: r => `Huile froide : restez sous ${r} tr/min. Chauffe accélérée pour la démonstration.`,
       warmHot: "Huile chaude : vous pouvez monter dans les tours.",
-      names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", moyen: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
+      names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", moyen: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", quad: "quatre turbos ensemble", quadseq: "deux turbos, puis quatre", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
       setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
     },
     en: {
@@ -24,7 +24,7 @@
       warmOff: "Orange lights: they guide the engine's warm-up, as in the M3.",
       warmCold: r => `Cold oil: stay below ${r} rpm. Warm-up is sped up for this demo.`,
       warmHot: "Warm oil: you can use all the revs.",
-      names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", moyen: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
+      names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", moyen: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", quad: "four turbos together", quadseq: "two turbos, then four", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
       setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
     },
   }[LANG];
@@ -205,6 +205,23 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust" } },
       tach: { max: 8000, red: 7000 }, limiter: 7000, iso: true,
     },
+    "w16": {
+      stock: { cyl: "w16", turbo: "quadseq", exhaust: "origine" },
+      variant: { cyl: "w16", turbo: "quad", exhaust: "origine" },      // also a factory setup: the Veyron
+      variantName: { fr: "Bugatti W16, turbos montés comme sur la Veyron", en: "Bugatti W16, turbos set up as on the Veyron" },
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 2: "Ignition ×" + (c.cyl === "w16" ? 16 : c.cyl), 7: "Dry-sump oil system", 9: "Timing chains" } : { 2: "Allumage ×" + (c.cyl === "w16" ? 16 : c.cyl), 7: "Carter sec", 9: "Distribution par chaîne" },
+        c.cyl === "w16" ? { 3: l === "en" ? "Cylinder heads ×2, 64 valves" : "Culasses ×2, 64 soupapes" } : {}),
+      stockName: { fr: "Bugatti W16 d'origine (Chiron)", en: "Stock Bugatti W16 (Chiron)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un W16 d'origine", en: "Modified engine — no longer a stock W16" },
+      // Veyron materials (Bugatti press kit, 2015); the carbon intake and titanium exhaust are the Chiron's.
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "Titane (bielles)", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "Titane", 11: "Carbone" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "Titanium (rods)", 5: "Alu", 6: "—", 7: "—", 8: "—", 9: "—", 10: "Titanium", 11: "Carbon" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bougie", 3: "culasse", 4: "bielle", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement", 11: "intercooler" },
+               en: { 1: "valve-cover", 2: "spark-plug", 3: "cylinder-head", 4: "connecting-rod", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 11: "intercooler" } },
+      tach: { max: 8000, red: 6800 }, limiter: 6800, iso: true,   // Bugatti: the Super Sport gained 300 rpm, to 7,100
+    },
     "lfa": {
       stock: { cyl: 10, turbo: "aucune", exhaust: "origine", itb: true },
       quick: 2.4,                                        // Lexus quotes 0.6 s from idle to 9,000 rpm
@@ -296,7 +313,7 @@
       li.onmouseleave = () => view.highlight(null);
     });
     $("parts-title").textContent = $("parts-title").textContent.replace(/\d+/, Object.keys(names).length);
-    $("stage-note").textContent = (use3d ? T.hint3d : T.hint2d) + " · " + (same(cfg, P.stock) ? P.stockName[LANG] : P.modName[LANG]);
+    $("stage-note").textContent = (use3d ? T.hint3d : T.hint2d) + " · " + (same(cfg, P.stock) ? P.stockName[LANG] : P.variant && same(cfg, P.variant) ? P.variantName[LANG] : P.modName[LANG]);
   };
   drawEngine();
   const bA = $("b-assembled"), bE = $("b-exploded");

@@ -12,7 +12,7 @@ import html, os, re, runpy, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 m = runpy.run_path(os.path.join(ROOT, "tools", "content", sys.argv[1] + ".py"))
 SLUG, TEMPLATE, C = m["SLUG"], m["TEMPLATE"], m["C"]
-e = lambda t: html.escape(t, quote=False)
+e = lambda t: re.sub(r"(?<=\d) (?=\d{3}\b)", "\u00a0", html.escape(t, quote=False))   # thousands never split across lines
 link = lambda u, t, cls="": f'<a {cls}href="{html.escape(u)}" rel="noopener">{e(t)}</a>'
 WORDS = {"fr": ("Moteurs", "Fiche technique", "Réputation", "Sources : ", "En détail", "Ce qu'il faut savoir en plus"),
          "en": ("Engines", "Spec sheet", "Reputation", "Sources: ", "In detail", "More worth knowing")}

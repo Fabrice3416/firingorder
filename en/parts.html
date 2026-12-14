@@ -29,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
-<link rel="stylesheet" href="../assets/style.css?v=d8fa64dd">
+<link rel="stylesheet" href="../assets/style.css?v=2ba61933">
 </head>
 <body>
 
@@ -129,7 +129,7 @@
   <h2 style="margin:10px 0 24px">The words you hear everywhere</h2>
   <p class="words-lead">Every technical term used on the site, grouped by theme.</p>
   <details class="words-group" open>
-    <summary>The spec sheet <span>17</span></summary>
+    <summary>The spec sheet <span>18</span></summary>
     <dl class="words">
       <div><dt>Displacement</dt><dd>The total volume of air all the cylinders can draw in. &quot;3.0 L&quot; means 3 liters. The bigger it is, the more fuel the engine can burn each cycle.</dd></div>
       <div><dt>Bore × stroke</dt><dd>The bore is a cylinder&#x27;s diameter, the stroke the distance the piston travels from top to bottom. &quot;86 × 86 mm&quot;: a cylinder 86 mm wide, a piston that travels 86 mm.</dd></div>
@@ -147,14 +147,17 @@
       <div><dt>Firing order</dt><dd>The order in which the cylinders fire, for example 1-5-3-6-2-4. It spreads the pushes on the crankshaft and sets its rhythm, and so its sound.</dd></div>
       <div><dt>&quot;16 v.&quot;, &quot;24 v.&quot;</dt><dd>The total number of valves. 16 valves on a four-cylinder means four per cylinder: two to let air in and two to let gases out.</dd></div>
       <div><dt>Official fuel use</dt><dd>The fuel used on a standard test run, in a lab. Each region has its own (European cycle, US EPA cycle, Japanese 10·15 cycle): the figures can&#x27;t be compared directly, and real-world use is often higher.</dd></div>
+      <div><dt>NEDC and WLTP</dt><dd>The two European test cycles. WLTP replaced NEDC from 2017. It is closer to real driving, so its figures are often higher.</dd></div>
       <div><dt>L/100 km and mpg</dt><dd>Two ways of saying the same thing upside down. In liters per 100 km, lower is better; in miles per gallon (mpg), higher is better. 20 US mpg is about 11.8 L/100 km.</dd></div>
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>The layout <span>17</span></summary>
+    <summary>The layout <span>19</span></summary>
     <dl class="words">
       <div><dt>Inline</dt><dd>The cylinders stand in one row. Simple, and naturally very smooth as a six.</dd></div>
       <div><dt>V engine</dt><dd>Two banks of cylinders forming a V and driving one crankshaft. Lots of cylinders in a short engine.</dd></div>
+      <div><dt>W engine</dt><dd>Two very narrow Vs side by side on a single crankshaft. This is the shape of the Bugatti Veyron and Chiron engine.</dd></div>
+      <div><dt>VR engine</dt><dd>A V so narrow (15° at Volkswagen) that its two rows of cylinders fit under a single cylinder head.</dd></div>
       <div><dt>Flat (boxer)</dt><dd>Two banks of cylinders lying flat, face to face, the pistons moving in and out opposite each other like boxers. A low, compact engine.</dd></div>
       <div><dt>Rotary (Wankel)</dt><dd>No pistons: triangular rotors spin inside a pinched-oval housing (a trochoid) and form three chambers that grow and shrink.</dd></div>
       <div><dt>Flat-plane or cross-plane crank</dt><dd>On a V8 the crankpins can sit at 180° (flat-plane) or 90° (cross-plane). Flat-plane: firing alternates from bank to bank, the engine howls and revs high. Cross-plane: an uneven beat per bank, the American V8 rumble, and more smoothness.</dd></div>
@@ -209,7 +212,7 @@
     </dl>
   </details>
   <details class="words-group" open>
-    <summary>Combustion <span>15</span></summary>
+    <summary>Combustion <span>16</span></summary>
     <dl class="words">
       <div><dt>Four-stroke cycle</dt><dd>The four steps each cylinder repeats: intake, compression, combustion, exhaust. They take two turns of the crankshaft.</dd></div>
       <div><dt>Top and bottom dead center</dt><dd>The two points where the piston stops for an instant before reversing: at the very top of its stroke (top dead center) and at the very bottom (bottom dead center). The spark comes just before top dead center.</dd></div>
@@ -220,6 +223,7 @@
       <div><dt>Pilot injection</dt><dd>A tiny shot of fuel just before the main injection: it shortens the ignition delay and softens the diesel noise.</dd></div>
       <div><dt>Carbon deposits</dt><dd>The carbon left by combustion on pistons, valves or seals. It builds up mostly when the engine is always driven gently.</dd></div>
       <div><dt>Knock</dt><dd>Part of the mixture ignites on its own, too early, from heat and pressure. It sounds like marbles rattling, and it can hole a piston.</dd></div>
+      <div><dt>Ion current</dt><dd>During combustion, the gases let a little current through. By measuring it at the spark plug, the engine computer knows whether everything burned properly.</dd></div>
       <div><dt>Misfire</dt><dd>A cylinder fails to burn its mixture on one cycle: you hear a gap in the rhythm.</dd></div>
       <div><dt>Rich or lean mixture</dt><dd>The ratio of air to fuel. Rich: too much fuel, black smoke and high consumption. Lean: too much air, it runs hot and risks knock.</dd></div>
       <div><dt>Compression ignition</dt><dd>The diesel principle: no spark plug; the air is squeezed so hard that it gets hot enough to ignite the diesel fuel as soon as it is injected.</dd></div>
@@ -371,7 +375,7 @@
         <div class="bad"><dt>Without it</dt><dd>The pistons would have nothing to turn: no useful motion at all.</dd></div>
         <div class="snd"><dt>The sound that gives it away</dt><dd>Worn main bearings make a deep rumble, a heavier knock than a rod knock, mostly under acceleration.</dd></div>
       </dl>
-      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="f136.html">F136</a>: flat-plane crank, pins at 180°: combustions alternate from bank to bank; lighter, it revs to 9,000 rpm but vibrates more.</li><li><a href="b18c.html">B18C</a>: on the Type R, a fully balanced crank with 8 counterweights.</li><li><a href="rb26dett.html">RB26DETT</a>: the oil pump drive on early engines could break, and above 8,000 rpm crank harmonics can shatter the stock pump.</li><li><a href="2jz-gte.html">2JZ-GTE</a>: very strong: the main bearing caps are the first to give, around 800 hp.</li><li><a href="audi5.html">2.5 TFSI</a>: bored hollow to save weight, in forged steel.</li><li><a href="4g63.html">4G63</a>: its thrust bearing could wear on the early versions. Mitsubishi changed it from the Evo V.</li></ul></div><!-- /seen -->
+      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="f136.html">F136</a>: flat-plane crank, pins at 180°: combustions alternate from bank to bank; lighter, it revs to 9,000 rpm but vibrates more.</li><li><a href="b18c.html">B18C</a>: on the Type R, a fully balanced crank with 8 counterweights.</li><li><a href="rb26dett.html">RB26DETT</a>: the oil pump drive on early engines could break, and above 8,000 rpm crank harmonics can shatter the stock pump.</li><li><a href="2jz-gte.html">2JZ-GTE</a>: very strong: the main bearing caps are the first to give, around 800 hp.</li><li><a href="audi5.html">2.5 TFSI</a>: bored hollow to save weight, in forged steel.</li><li><a href="4g63.html">4G63</a>: its thrust bearing could wear on the early versions. Mitsubishi changed it from the Evo V.</li><li><a href="w16.html">W16</a>: eight crankpins for sixteen cylinders: two rods on each.</li></ul></div><!-- /seen -->
                                           <div class="listen" data-part="crankshaft"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
@@ -405,7 +409,7 @@
         <div class="bad"><dt>Without it</dt><dd>No oil at all: parts rub, overheat and weld themselves together. The engine seizes very quickly.</dd></div>
         <div class="snd"><dt>The sound that gives it away</dt><dd>When oil runs short, the valves start to clatter, then the bottom of the engine starts to knock.</dd></div>
       </dl>
-      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="2jz-gte.html">2JZ-GTE</a>: aluminium pan with a built-in stiffener, to brace the bottom end.</li><li><a href="ls3.html">LS3</a>: the manual Corvette Grand Sport got a dry sump, like the LS7.</li><li><a href="mezger.html">Mezger</a>: a dry sump: pumps send the oil back to a separate tank.</li><li><a href="s54.html">S54</a>: two oil pickups, to stay lubricated in long bends.</li></ul></div><!-- /seen -->
+      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="2jz-gte.html">2JZ-GTE</a>: aluminium pan with a built-in stiffener, to brace the bottom end.</li><li><a href="ls3.html">LS3</a>: the manual Corvette Grand Sport got a dry sump, like the LS7.</li><li><a href="mezger.html">Mezger</a>: a dry sump: pumps send the oil back to a separate tank.</li><li><a href="s54.html">S54</a>: two oil pickups, to stay lubricated in long bends.</li><li><a href="w16.html">W16</a>: a dry sump, with an eight-stage oil pump.</li></ul></div><!-- /seen -->
                                           <div class="listen" data-part="oil-pan"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
@@ -567,7 +571,7 @@
         <div class="bad"><dt>Without it</dt><dd>No spark: that cylinder no longer fires, and the engine runs one cylinder short.</dd></div>
         <div class="snd"><dt>The sound that gives it away</dt><dd>A misfire is a "hole" in the engine's rhythm: a missing beat, very clear at idle.</dd></div>
       </dl>
-      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="tdi.html">1.9 TDI</a>: no spark plugs: it&#x27;s a diesel. Glow plugs only heat the chamber for cold starts.</li></ul></div><!-- /seen -->
+      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="tdi.html">1.9 TDI</a>: no spark plugs: it&#x27;s a diesel. Glow plugs only heat the chamber for cold starts.</li><li><a href="w16.html">W16</a>: they also act as ears: a tiny electric current in them watches each combustion.</li></ul></div><!-- /seen -->
       <div class="listen" data-part="spark-plug"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
@@ -691,7 +695,7 @@
         <div class="bad"><dt>Without it</dt><dd>The engine still runs, but like an engine without a turbo: much less power.</dd></div>
         <div class="snd"><dt>The sound that gives it away</dt><dd>A tired turbo howls, a high siren that rises with boost, and the engine runs out of breath.</dd></div>
       </dl>
-      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="2jz-gte.html">2JZ-GTE</a>: the &quot;Two-Way Twin Turbo&quot;: one turbo low down, both higher up; ceramic wheels in Japan, steel in the US; 0.62 to 0.76 bar stock.</li><li><a href="rb26dett.html">RB26DETT</a>: ceramic wheels on the road for quick response, metal in racing because ceramic can shatter.</li><li><a href="13b-rew.html">13B-REW</a>: the second turbo joins the first around 4,500 rpm.</li><li><a href="ecoboost.html">1.0 EcoBoost</a>: a tiny turbo, up to 248,000 rpm, blowing from 1,400 rpm.</li><li><a href="vr38.html">VR38DETT</a>: two turbos, one per bank, each forming a single unit with its manifold.</li><li><a href="4g63.html">4G63</a>: on the Evo VI RS, a titanium-aluminide turbine, half as dense as the usual metal.</li></ul></div><!-- /seen -->
+      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="2jz-gte.html">2JZ-GTE</a>: the &quot;Two-Way Twin Turbo&quot;: one turbo low down, both higher up; ceramic wheels in Japan, steel in the US; 0.62 to 0.76 bar stock.</li><li><a href="rb26dett.html">RB26DETT</a>: ceramic wheels on the road for quick response, metal in racing because ceramic can shatter.</li><li><a href="13b-rew.html">13B-REW</a>: the second turbo joins the first around 4,500 rpm.</li><li><a href="ecoboost.html">1.0 EcoBoost</a>: a tiny turbo, up to 248,000 rpm, blowing from 1,400 rpm.</li><li><a href="vr38.html">VR38DETT</a>: two turbos, one per bank, each forming a single unit with its manifold.</li><li><a href="4g63.html">4G63</a>: on the Evo VI RS, a titanium-aluminide turbine, half as dense as the usual metal.</li><li><a href="w16.html">W16</a>: four turbos. On the Chiron, two start alone and the other two join them at about 3,800 rpm.</li></ul></div><!-- /seen -->
                                           <div class="listen" data-part="turbo"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
@@ -725,7 +729,7 @@
         <div class="bad"><dt>Without it</dt><dd>The engine runs, but with hotter air: less power and more risk of knock.</dd></div>
         <div class="snd"><dt>The sound that gives it away</dt><dd>A boost leak makes a sharp whoosh under acceleration, and the turbo's push disappears.</dd></div>
       </dl>
-      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="ej20.html">EJ20</a>: in 1989 the first EJ20 turbo used a water-cooled intercooler.</li></ul></div><!-- /seen -->
+      <div class="seen"><span class="lbl">On our engines</span><ul><li><a href="ej20.html">EJ20</a>: in 1989 the first EJ20 turbo used a water-cooled intercooler.</li><li><a href="w16.html">W16</a>: two water-cooled units sitting right on the engine.</li></ul></div><!-- /seen -->
                                           <div class="listen" data-part="intercooler"><span class="lbl">Listen</span><button type="button" class="play" data-mode="normal">▶ Healthy</button><button type="button" class="play" data-mode="panne">▶ Failing</button></div>
     </div>
   </article>
@@ -883,7 +887,7 @@
   <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
 </footer>
 <script src="../assets/config.js?v=3525a0bb"></script>
-<script src="../assets/engine-audio.js?v=1c8796ab"></script>
+<script src="../assets/engine-audio.js?v=72c0160b"></script>
 <script src="../assets/page-parts.js?v=579aa703"></script>
 <script src="../assets/consent.js?v=8f60070a"></script>
 </body>

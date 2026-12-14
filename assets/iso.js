@@ -50,7 +50,7 @@
     if (ring) el("ellipse", { cx: tx, cy: ty, rx: rx * 0.55, ry: ry * 0.55, fill: ring, stroke: INK, "stroke-width": 1.4 }, g);
   }
 
-  const count = c => c === "v6" ? 6 : c === "v8f" ? 8 : c === "d4" ? 4 : (c || 6);   // number of cylinders
+  const count = c => c === "w16" ? 16 : c === "v6" ? 6 : c === "v8f" ? 8 : c === "d4" ? 4 : (c || 6);   // number of cylinders
   const isV = c => c === "v6" || count(c) >= 8;
 
   // Configurable engine, parts listed back to front.
@@ -58,13 +58,17 @@
   // dr = drawer: { box(g, x, y, z, w, d, h, colors), cyl(g, cx, cy, z, r, h, colors, ring) }.
   // The SVG view draws with it; the 3D view collects the same shapes as polygons.
   function buildEngine(dr, cfg) {
-    const cylN = count(cfg.cyl), V = isV(cfg.cyl);   // "v6": V6, "v8f": flat-plane V8, "d4": inline-4 diesel, 10: V10
+    const cylN = count(cfg.cyl), V = isV(cfg.cyl);   // "v6": V6, "v8f": flat-plane V8, "d4": inline-4 diesel, 10: V10, "w16": two narrow-angle V8s in a V
+    const w16 = cfg.cyl === "w16";
     const L = cylN === 3 ? 33 : cylN === 4 ? 42 : cylN === 5 ? 51 : cylN === 10 ? 57 : V && cylN === 6 ? 36 : V ? 46 : 60;     // length along the crank
-    const W = V ? 30 : 20;                        // width across the engine
+    const W = w16 ? 40 : V ? 30 : 20;                        // width across the engine
     const perBank = V ? cylN / 2 : cylN;
-    const step = (L - 12) / Math.max(1, perBank - 1);
-    const rows = V ? [7, W - 7] : [W / 2];        // piston rows (one per bank)
-    const banks = V ? [[0, 12], [W - 12, 12]] : [[0, W]]; // [y, width] of each head
+    const perRow = w16 ? 4 : perBank;
+    const step = w16 ? 9.6 : (L - 12) / Math.max(1, perBank - 1);
+    const rows = w16 ? [5, 11, W - 11, W - 5] : V ? [7, W - 7] : [W / 2];        // piston rows: one per bank, two staggered ones on a W16
+    const shift = r => w16 ? (r % 2) * 4.8 : V && r ? 3 : 0;                      // how far each row is offset along the crank
+    const num = (r, i) => w16 ? (r > 1 ? 8 : 0) + 2 * i + 1 + r % 2 : V ? 2 * i + 1 + r : i + 1;   // cylinder number, as used by phaseOrder
+    const banks = w16 ? [[0, 16], [W - 16, 16]] : V ? [[0, 12], [W - 12, 12]] : [[0, W]]; // [y, width] of each head
     const parts = [];
 
     parts.push({ id: 7, dz: -34, call: { side: "l", at: [6, W - 3, 3] },
@@ -84,9 +88,9 @@
 
     parts.push({ id: 4, dz: 16, inner: true, call: { side: "l", at: [6, rows[rows.length - 1], 28] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) {
-          g.anim = { type: "piston", cyl: V ? 2 * i + 1 + r : i + 1 };   // moves with the crank (3D view)
-          dr.cyl(g, 6 + i * step + (V && r ? 3 : 0), y, 20, V ? 3.4 : 3.7, 8, COL.alu);
+        for (let i = 0; i < perRow; i++) {
+          g.anim = { type: "piston", cyl: num(r, i) };   // moves with the crank (3D view)
+          dr.cyl(g, 6 + i * step + shift(r), y, 20, w16 ? 2.7 : V ? 3.4 : 3.7, 8, COL.alu);
         }
       });
       g.anim = null;
@@ -94,7 +98,7 @@
 
     parts.push({ id: 3, dz: 34, call: { side: "r", at: [L - 5, W / 2, 36] }, draw: g => {
       banks.forEach(([y, w]) => dr.box(g, 0, y, 28, L, w, 8, COL.alu));
-      if (V) dr.box(g, 4, 12, 30, L - 8, W - 24, 7, COL.dark); // intake in the valley
+      if (V) dr.box(g, 4, banks[0][1], 30, L - 8, W - 2 * banks[0][1], 7, COL.dark); // intake in the valley
     } });
 
     parts.push({ id: 9, dx: 22, call: { side: "r", at: [L + 3, W / 2, 30] },
@@ -163,14 +167,24 @@
       g.spread = null; g.anim = null;
     } });
 
-    const nT = cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit", "moyen"].includes(cfg.turbo) ? 1 : 0;
-    parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * (V && cfg.turbo === "bi" ? 0.5 : 0.3) : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
+    // Two water-cooled charge-air coolers feeding the two intake plenums, on top of the W16.
+    if (w16 && cfg.turbo !== "aucune") parts.push({ id: 11, dz: 88, call: { side: "r", at: [L - 8, W / 2, 47] }, draw: g => {
+      dr.box(g, 5, W / 2 - 5, 41, L / 2 - 6.5, 10, 6, COL.alu);
+      dr.box(g, L / 2 + 1.5, W / 2 - 5, 41, L / 2 - 6.5, 10, 6, COL.alu);
+      dr.box(g, 9, W / 2 - 3.5, 47, L / 2 - 14.5, 7, 1.2, COL.red);
+      dr.box(g, L / 2 + 5.5, W / 2 - 3.5, 47, L / 2 - 14.5, 7, 1.2, COL.red);
+    } });
+
+    const quad = cfg.turbo === "quad" || cfg.turbo === "quadseq";
+    const perSide = quad ? [0.26, 0.74] : [0.5];                        // turbos along each side of a V engine
+    const nT = quad ? 4 : cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : ["simple", "vnt", "petit", "moyen"].includes(cfg.turbo) ? 1 : 0;
+    parts.push({ id: 8, dy: 30, call: { side: "l", at: [nT ? L * (V && quad ? 0.26 : V && cfg.turbo === "bi" ? 0.5 : 0.3) : 8, W + (nT ? 8 : 2), nT ? 21 : 23] }, draw: g => {
       dr.box(g, 6, W, 20, L - 12, 3, 5, COL.dark);
-      if (V && cfg.turbo === "bi") {                                    // one turbo per bank, on the outside of the V
-        dr.cyl(g, L * 0.5, W + 8, 11, 4.2, 10, COL.iron, "#ffc400");
+      if (V && (cfg.turbo === "bi" || quad)) {                          // one or two turbos per bank, on the outside of the V
+        perSide.forEach(k => dr.cyl(g, L * k, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"));
         g.spread = [0, -60, 0];                                         // the far bank moves the other way when exploded
         dr.box(g, 6, -3, 20, L - 12, 3, 5, COL.dark);
-        dr.cyl(g, L * 0.5, -8, 11, 4.2, 10, COL.iron, "#ffc400");
+        perSide.forEach(k => dr.cyl(g, L * k, -8, 11, 4.2, 10, COL.iron, "#ffc400"));
         g.spread = null;
       } else if (nT === 2) { dr.cyl(g, L * 0.3, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); dr.cyl(g, L * 0.7, W + 8, 11, 4.2, 10, COL.iron, "#ffc400"); }
       if (nT === 1) dr.cyl(g, L * 0.5, W + 9, 10.2, 5.8, 11, COL.iron, "#ffc400");   // just above the muffler
@@ -184,9 +198,9 @@
 
     parts.push({ id: 2, dz: 70, call: { side: "l", at: [6, rows[0], 43.5] }, draw: g => {
       rows.forEach((y, r) => {
-        for (let i = 0; i < perBank; i++) {
-          g.anim = { type: "spark", cyl: V ? 2 * i + 1 + r : i + 1 };     // lights up when its cylinder fires
-          dr.box(g, 4 + i * step + (V && r ? 3 : 0), y - 2, 40, 4, 4, 3.5, COL.black);
+        for (let i = 0; i < perRow; i++) {
+          g.anim = { type: "spark", cyl: num(r, i) };     // lights up when its cylinder fires
+          dr.box(g, 4 + i * step + shift(r), y - 2, 40, 4, 4, 3.5, COL.black);
         }
         g.anim = null;
       });
@@ -228,6 +242,12 @@
     const names = basePartNames(cfg, lang);
     if (cfg.turbo === "compresseur") names[11] = lang === "en" ? "Supercharger (belt-driven)" : "Compresseur volumétrique (entraîné par courroie)";
     if (cfg.turbo === "bi") names[8] = lang === "en" ? "Manifold and 2 parallel turbos" : "Collecteur et 2 turbos en parallèle";
+    if (cfg.turbo === "quad" || cfg.turbo === "quadseq") names[8] = lang === "en" ? "Manifolds and 4 turbos" : "Collecteurs et 4 turbos";
+    if (cfg.cyl === "w16") {
+      names[5] = lang === "en" ? "W engine block" : "Bloc moteur en W";
+      names[6] = lang === "en" ? "Crankshaft, 8 crankpins" : "Vilebrequin, 8 manetons";
+      if (cfg.turbo !== "aucune") names[11] = lang === "en" ? "Intake and 2 charge-air coolers" : "Admission et 2 refroidisseurs d'air";
+    }
     if (cfg.vtec) {
       names[3] = lang === "en" ? `Cylinder head, ${(cfg.cyl || 4) * 4} valves, VTEC` : `Culasse ${(cfg.cyl || 4) * 4} soupapes, VTEC`;
       names[9] = lang === "en" ? "Timing belt, VTEC camshafts" : "Distribution par courroie, arbres à cames VTEC";
