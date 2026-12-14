@@ -2,13 +2,13 @@
 
 Chaque fait sera vérifié selon la méthode de recherche du projet avant d'être écrit (sources des constructeurs d'abord, pas de Wikipedia, deux sources par chiffre).
 
-Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54, Nissan VR38DETT, Audi 2.5 TFSI, Mitsubishi 4G63 (13 décembre 2026), Bugatti W16 (14 décembre 2026).
+Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsche Mezger, Ford 1.0 EcoBoost, Lexus 1LR-GUE, BMW S54, Nissan VR38DETT, Audi 2.5 TFSI, Mitsubishi 4G63 (13 décembre 2026), Bugatti W16, Nissan SR20DET (14 décembre 2026).
 
 ## En ligne
 - ~~Mitsubishi 4G63T (Lancer Evolution)~~ — fait
 - ~~Honda F20C (S2000)~~ — fait
 - ~~BMW S54 (M3 E46)~~ — fait
-- Nissan SR20DET (Silvia) — le moteur du drift
+- ~~Nissan SR20DET (Silvia)~~ — fait, avec un mode Drift
 - ~~Audi 5 cylindres turbo (2.5 TFSI, RS 3 et TT RS)~~ — fait. À revérifier de temps en temps : la décision d'Audi sur Euro 7
 
 ## En V

@@ -648,7 +648,7 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
 /* Neutral / driving switch and gear readout */
 .drive-mode { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 8px; }
 .drive-mode .seg button { font-size: 12.5px; padding: 6px 10px; }
-.gear-read { font: 700 14px var(--mono); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 5px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gear-read { font: 700 12px var(--mono); text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .d-read { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
 .d-gear { font: 600 11.5px var(--mono); text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 .drive-mode .seg button { white-space: nowrap; padding: 6px 8px; font-size: 12px; }
@@ -692,3 +692,7 @@ article.entry.folded .imagine, article.entry.folded dl.facts, article.entry.fold
   .stage-lab .seg:has(button:nth-child(4)) button:nth-child(3) { border-left: 0; }
   .stage-lab .seg:has(button:nth-child(4)) button:nth-child(n+3) { border-top: 2px solid var(--line); }
 }
+
+/* Three driving modes (Silvia: drift): buttons on their own line, gear readout below */
+.drive-mode:has([data-d="2"]) { flex-wrap: wrap; justify-content: flex-end; }
+.drive-mode:has([data-d="2"]) .seg { flex: 1 1 100%; }

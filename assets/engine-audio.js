@@ -253,6 +253,7 @@
         rattle: noisy("bandpass", 1100, 3),
         hiss: noisy("bandpass", 4200, 1.5),
         whine: tone("sine"),
+        tyres: noisy("bandpass", 1000, 7),                // rear tyres sliding (drift mode)
       };
       const sqf = ctx.createBiquadFilter(); sqf.type = "bandpass"; sqf.frequency.value = 3000; sqf.Q.value = 6;
       this.fx.squeal.g.disconnect(); this.fx.squeal.g.connect(sqf).connect(faultBus);
@@ -334,6 +335,18 @@
           const brake = Math.sqrt(this.quick) * (700 + 0.5 * this.rpm) * (1 - 0.75 * plate) * Math.max(0.45, Math.min(1, (this.rpm - steady) / 500));
           this.rpm = Math.max(steady, this.rpm - brake * dt);
         }
+      } else if (this.drift) {
+        // Drifting: second gear, rear wheels spinning. The engine is freed from the car's mass, so the revs follow
+        // the throttle quickly; a clutch kick every couple of seconds throws them up, then the tyres pull them down.
+        this.gear = 2; this.shiftT = 0;
+        const full = this.limiter - 250, hold = 2600 + (full - 2600) * Math.pow(plate, 0.7);
+        this.kickIn = (this.kickIn || 0) - dt;
+        if (plate < 0.35) this.kickIn = 0.9;
+        else if (this.kickIn <= 0) { this.kickIn = 1.5 + 1.3 * Math.random(); this.rpm = Math.min(this.limiter, this.rpm + 900); }
+        const want = plate < 0.05 ? idle : hold - 450 * plate * (1 + Math.sin(now / 310));
+        this.rpm += (want - this.rpm) * Math.min(1, dt * (want > this.rpm ? 3.2 * push : 2));
+        this.slide = Math.max(0, Math.min(1, (plate - 0.25) * 2)) * Math.max(0, Math.min(1, (this.rpm - 3000) / 1500));
+        this.speed += (62 * (plate > 0.05 ? 1 : 0) - this.speed) * Math.min(1, dt * 0.8);
       } else {
         // Driving: the car's mass is behind the gearbox, so each higher gear pulls the revs up more slowly.
         const R = GEARS, C = 0.0283;                                     // km/h per (rpm / ratio)
@@ -361,6 +374,7 @@
         }
         this.speed = this.rpm <= idle + 1 && this.gear === 1 && plate < 0.05 ? 0 : this.rpm / R[this.gear - 1] * C;
       }
+      if (!this.drift || !this.drive) this.slide = 0;
       this.cut = this.rpm >= this.limiter;
       if (this.cut) this.rpm = this.limiter - 120 * Math.random(); // bounce on the limiter
 
@@ -428,6 +442,9 @@
       fx.squeal.o.frequency.setTargetAtTime(2600 + r * 0.25 + 120 * Math.sin(now / 90), t, 0.02);
       fx.squeal.g.gain.setTargetAtTime((F.squeal || 0) * 0.12 * (0.6 + 0.4 * Math.abs(Math.sin(now / 400))), t, 0.03);
       fx.rattle.g.gain.setTargetAtTime(F.rattle && Math.random() < 0.55 ? F.rattle * 0.5 * (1.4 - r / 7000) : 0, t, 0.004);
+      const sl = this.slide || 0;
+      fx.tyres.bp.frequency.setTargetAtTime(820 + 420 * sl + 130 * Math.sin(now / 170) + 60 * Math.sin(now / 47), t, 0.03);
+      fx.tyres.g.gain.setTargetAtTime(sl * (0.5 + 0.15 * Math.sin(now / 230)), t, 0.06);
       fx.hiss.g.gain.setTargetAtTime((F.hiss || 0) * 0.25 * (0.4 + this.throttle + this.boost), t, 0.05);
       fx.whine.o.frequency.setTargetAtTime(3800 + this.boost * 5200 + 40 * Math.sin(now / 50), t, 0.05);
       fx.whine.g.gain.setTargetAtTime((F.whine || 0) * 0.06 * (0.25 + this.boost), t, 0.05);

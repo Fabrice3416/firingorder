@@ -36,7 +36,7 @@ try {
   for (const slug of args) for (const lang of ["fr", "en"]) for (const [dev, w, h] of [["desktop", 1400, 900], ["phone", 360, 780]]) {
     const p = await open(`http://127.0.0.1:${web}/${lang}/${slug}.html`, w, h), phone = w < 600;
     await p.shot(`${slug}-${lang}-${dev}-top`);
-    const over = await p.ev("document.documentElement.scrollWidth - document.documentElement.clientWidth");
+    let over = await p.ev("document.documentElement.scrollWidth - document.documentElement.clientWidth");
     await p.ev("document.querySelector('.stage').scrollIntoView({ block: 'start' })"); await wait(600);
     const btn = await p.ev("['b-assembled','b-exploded','b-reset'].every(i => { const b = document.getElementById(i), r = b.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b })");
     await p.ev(`document.querySelector('${phone ? ".dock .d-start" : "#b-start"}').click()`); await wait(2000);
@@ -47,7 +47,7 @@ try {
     const mouse = type => p.send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
     await mouse("mousePressed"); await wait(2800); const top = await rpm(); await p.shot(`${slug}-${lang}-${dev}-rev`); await mouse("mouseReleased"); await wait(300);
     await p.ev("document.querySelector('.drive-mode button[data-d=\"1\"]').click()"); await mouse("mousePressed"); await wait(7000);
-    const gear = await p.ev("document.querySelector('.gear-read').textContent"); await mouse("mouseReleased");
+    const gear = await p.ev("document.querySelector('.gear-read').textContent"); over = Math.max(over, await p.ev("document.documentElement.scrollWidth - document.documentElement.clientWidth")); await mouse("mouseReleased");
     const ok = over <= 0 && btn && top > idle * 2 && !p.errs.length && !/^(1e|Gear 1|N)\b/.test(gear);
     if (!ok) failed++;
     console.log(ok ? "ok  " : "FAIL", slug, lang, dev.padEnd(7), `idle ${idle}, full ${top}, after 7 s ${gear}`, over > 0 ? `overflow ${over}px` : "", btn ? "" : "view buttons covered", p.errs.join(" ; "));

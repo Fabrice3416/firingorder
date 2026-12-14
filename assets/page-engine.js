@@ -7,7 +7,7 @@
       partsPage: "pieces.html", label: "Moteur en vue éclatée, pièces numérotées",
       hint3d: "Faites glisser (ou flèches du clavier) pour tourner · cliquez une pièce pour l'isoler",
       hint2d: "Vue isométrique", no3d: "Votre navigateur ne peut pas afficher la vue 3D de ce moteur.",
-      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
+      locale: "fr-FR", rpm: " tr/min", start: "Démarrer", stop: "Couper", gas: "Accélérateur", gasShort: "Gaz", neutral: "Point mort", driving: "En roulant", drift: "Drift", driftHint: "En drift, la voiture reste en 2e et les roues arrière patinent : gardez le pied enfoncé, écoutez les pneus et les coups d'embrayage qui relancent le moteur.", modeLabel: "Moteur", gearN: "N", gearX: g => `${g}e`, kmh: " km/h", driveHint: turbo => `En roulant, la boîte automatique change de rapport : pied au plancher, écoutez ${turbo ? "la décharge du turbo puis son sifflement qui repart" : "le régime chuter puis remonter"} à chaque passage.`, driveShort: "Rouler", seePart: "Voir la pièce →", close: "Fermer", dock: "Commandes du moteur",
       slow: x => `Mouvement ralenti ×${x} pour rester lisible`,
       warmOff: "Témoins orange : ils guident la chauffe du moteur, comme dans la M3.",
       warmCold: r => `Huile froide : restez sous ${r} tr/min. Chauffe accélérée pour la démonstration.`,
@@ -19,7 +19,7 @@
       partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
       hint3d: "Drag (or use the arrow keys) to rotate · click a part to isolate it",
       hint2d: "Isometric view", no3d: "Your browser can't display the 3D view of this engine.",
-      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
+      locale: "en-US", rpm: " rpm", start: "Start", stop: "Stop", gas: "Throttle", gasShort: "Gas", neutral: "Neutral", driving: "Driving", drift: "Drift", driftHint: "Drifting, the car stays in second gear with its rear wheels spinning: keep your foot down and listen to the tires, and to the clutch kicks that throw the revs back up.", modeLabel: "Engine", gearN: "N", gearX: g => `Gear ${g}`, kmh: " km/h", driveHint: turbo => `Driving, the automatic gearbox changes gear: floor it and listen to ${turbo ? "the dump valve, then the turbo spooling up again" : "the revs drop and climb again"} at every shift.`, driveShort: "Drive", seePart: "See the part →", close: "Close", dock: "Engine controls",
       slow: x => `Motion slowed down ×${x} so you can follow it`,
       warmOff: "Orange lights: they guide the engine's warm-up, as in the M3.",
       warmCold: r => `Cold oil: stay below ${r} rpm. Warm-up is sped up for this demo.`,
@@ -178,6 +178,22 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 13: "balance-shaft" } },
       tach: { max: 9000, red: 7000 }, limiter: 7600, iso: true,
     },
+    "sr20det": {
+      stock: { cyl: 4, turbo: "moyen", exhaust: "origine" },
+      variant: { cyl: 4, turbo: "moyen", exhaust: "origine", itb: true },
+      variantName: { fr: "SR20DET à quatre papillons, comme sur la Pulsar GTI-R", en: "SR20DET with four throttles, as on the Pulsar GTI-R" },
+      drift: true,
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en" ? { 9: "Timing chain" } : { 9: "Distribution par chaîne" }),
+      stockName: { fr: "Nissan SR20DET d'origine (Silvia S15)", en: "Stock Nissan SR20DET (Silvia S15)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un SR20DET d'origine", en: "Modified engine — no longer a stock SR20DET" },
+      mats: { fr: { 1: "Alu", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "—", 7: "Alu · acier", 8: "—", 9: "—", 10: "—", 12: "—" },
+              en: { 1: "Alu", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "—", 7: "Alu · steel", 8: "—", 9: "—", 10: "—", 12: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "turbo", 9: "distribution", 10: "echappement", 12: "papillons-individuels" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "turbo", 9: "timing", 10: "exhaust", 12: "individual-throttles" } },
+      // Approximate dial: peak power comes at 6,400 rpm; no official red line was found.
+      tach: { max: 9000, red: 7000 }, limiter: 7200, iso: true,
+    },
     "audi5": {
       stock: { cyl: 5, turbo: "moyen", exhaust: "origine" },
       model: null,
@@ -266,7 +282,7 @@
   };
   const P = PROFILES[document.body.dataset.engine] || PROFILES["2jz"];
   const $ = id => document.getElementById(id);
-  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust && !!a.vtec === !!b.vtec && !!a.als === !!b.als;
+  const same = (a, b) => a.cyl === b.cyl && a.turbo === b.turbo && a.exhaust === b.exhaust && !!a.vtec === !!b.vtec && !!a.als === !!b.als && !!a.itb === !!b.itb;
 
   // ---- Drawing: a real 3D view, or the flat drawing if the browser can't do it ----
   const host = $("engine");
@@ -461,21 +477,22 @@
   // ---- Neutral (free revving) or driving through a 6-speed automatic, to hear the gear changes ----
   const modeBox = document.createElement("div");
   modeBox.className = "drive-mode";
-  modeBox.innerHTML = `<div class="seg" role="group" aria-label="${T.modeLabel}"><button type="button" data-d="0" aria-pressed="true">${T.neutral}</button><button type="button" data-d="1" aria-pressed="false">${T.driving}</button></div><span class="gear-read" aria-live="polite">${T.gearN}</span>`;
+  modeBox.innerHTML = `<div class="seg" role="group" aria-label="${T.modeLabel}"><button type="button" data-d="0" aria-pressed="true">${T.neutral}</button><button type="button" data-d="1" aria-pressed="false">${T.driving}</button>${P.drift ? `<button type="button" data-d="2" aria-pressed="false">${T.drift}</button>` : ""}</div><span class="gear-read" aria-live="polite">${T.gearN}</span>`;
   bGas.before(modeBox);
   const gearRead = modeBox.querySelector(".gear-read");
   const hintEl = bGas.parentElement.querySelector(".pedal-hint"), hint0 = hintEl ? hintEl.textContent : "";
   const gearText = () => engine.drive && engine.gear ? `${T.gearX(engine.gear)} · ${Math.round(engine.speed)}${T.kmh}` : T.gearN;
-  function setDrive(on) {
-    engine.drive = on; engine.gear = on ? 1 : 0; engine.shiftT = 0;
+  function setDrive(mode) {                       // 0: neutral, 1: driving, 2: drifting (Silvia only)
+    const on = mode > 0;
+    engine.drift = mode === 2; engine.drive = on; engine.gear = on ? 1 : 0; engine.shiftT = 0;
     if (on && engine.running) engine.rpm = Math.max(engine.idle, Math.min(engine.rpm, 2500));
-    modeBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.d === "1") === on)));
+    modeBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.d) === mode)));
     rpm.disabled = on || !engine.running;
-    if (hintEl) hintEl.textContent = on ? T.driveHint(cfg.turbo && cfg.turbo !== "aucune") : hint0;
-    document.querySelectorAll(".d-mode").forEach(b => b.setAttribute("aria-pressed", String(on)));
+    if (hintEl) hintEl.textContent = mode === 2 ? T.driftHint : on ? T.driveHint(cfg.turbo && cfg.turbo !== "aucune") : hint0;
+    document.querySelectorAll(".d-mode").forEach(b => { b.setAttribute("aria-pressed", String(on)); b.textContent = mode === 2 ? T.drift : T.driveShort; });
     gearRead.textContent = gearText();
   }
-  modeBox.addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) setDrive(b.dataset.d === "1"); });
+  modeBox.addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (b) setDrive(Number(b.dataset.d)); });
   let lastGear = "";
   engine.onTick(() => { const g = gearText(); if (g !== lastGear) { lastGear = g; gearRead.textContent = g; document.querySelectorAll(".d-gear").forEach(x => x.textContent = g); } });
 
@@ -495,7 +512,7 @@
     new MutationObserver(() => { dRpm.textContent = read.textContent; }).observe(read, { childList: true, characterData: true, subtree: true });
     sync(); dRpm.textContent = read.textContent;
     dStart.onclick = () => bStart.click();
-    dock.querySelector(".d-mode").onclick = () => setDrive(!engine.drive);
+    dock.querySelector(".d-mode").onclick = () => setDrive(!engine.drive ? 1 : P.drift && !engine.drift ? 2 : 0);
     const small = matchMedia("(max-width: 900px)");
     let onScreen = false;
     const show = () => { dock.hidden = !(small.matches && onScreen); document.body.classList.toggle("has-dock", !dock.hidden); };
@@ -563,6 +580,7 @@
     if (m === "cyl") { engine.setCylinders(v); cfg.cyl = v; }
     if (m === "turbo") { engine.setTurbo(v); cfg.turbo = v; }
     if (m === "exhaust") { engine.setExhaust(v); cfg.exhaust = v; }
+    if (m === "itb") { cfg.itb = v === "on"; engine.setItb(cfg.itb); }
     if (m === "als") { engine.setAls(v === "on"); cfg.als = v === "on"; }
     if (m === "vtec") { cfg.vtec = v === "on"; vtecSetting(); }
     updateLab(); drawEngine(); updatePhases();
