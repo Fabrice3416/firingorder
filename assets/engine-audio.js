@@ -34,6 +34,12 @@
         amp: uneq ? [1.05, 0.74, 1.1, 0.8] : [1, 0.97, 1, 0.97],
         tau: uneq ? [0.95, 1.35, 0.9, 1.4] : [1.05, 1.05, 1.05, 1.05], lope: uneq ? 0.25 : 0 };
     }
+    if (cyl === "b4a") {
+      // Air-cooled flat-four (Volkswagen Beetle), 1-4-3-2: evenly spaced, one combustion every half turn. Short,
+      // thin-walled exhaust and no water jacket to damp it: a dry, chattering beat. The cooling fan adds its own rush.
+      return { label: en ? "air-cooled flat-4" : "4 à plat refroidi par air", order: "1-4-3-2",
+        fires: [0, 180, 360, 540], amp: [1, 0.9, 1.02, 0.92], tau: [1.15, 1.25, 1.15, 1.25], rasp: 0.42, lope: 0.14, fan: true };
+    }
     if (cyl === "b6") {
       // Flat-six (Porsche): evenly spaced, the two banks taking turns. Each bank is a three-cylinder
       // with its own headers; the slight difference between them gives the raspy flat-six note.
@@ -227,6 +233,11 @@
       this.inLevel = ctx.createGain(); this.inLevel.gain.value = 0;
       makeNoise(ctx).connect(this.inBp).connect(this.inLevel).connect(this.gIntake);
 
+      // Cooling fan of an air-cooled engine: a rush of air whose pitch follows the revs (heard with the intake).
+      this.fanBp = ctx.createBiquadFilter(); this.fanBp.type = "bandpass"; this.fanBp.Q.value = 2.2;
+      this.fanLevel = ctx.createGain(); this.fanLevel.gain.value = 0;
+      makeNoise(ctx).connect(this.fanBp).connect(this.fanLevel).connect(this.gIntake);
+
       // D — turbos: two whistles + air, and a blow-off valve
       this.gTurbo = bus("turbos");
       this.whistles = [0, 1].map(() => {
@@ -270,6 +281,7 @@
       // two valve closures per cylinder per 720° cycle
       const valves = [];
       if (L.valves !== false) L.fires.forEach(a => { valves.push((a + 250) % 720, (a + 470) % 720); });
+      this.fanOn = !!L.fan;
       this.layoutMsg = { fires: L.fires, amp: L.amp, tau: L.tau, valves, rasp: L.rasp, lope: L.lope, clatter: L.clatter || 0 };
       this.postCfg();
       return L;
@@ -418,6 +430,8 @@
       this.inBp.frequency.setTargetAtTime(220 + r * (0.12 + 0.06 * itb) + this.throttle * 500 + 700 * hi, t, 0.03);
       this.inBp.Q.setTargetAtTime(1.2 + 1.6 * itb + 1.4 * hi, t, 0.05);
       this.inLevel.gain.setTargetAtTime((0.02 + 0.22 * this.throttle * (0.3 + r / 7000)) * (1 + 0.9 * itb) * (1 + 1.1 * hi), t, 0.03);
+      this.fanBp.frequency.setTargetAtTime(300 + r * 0.32, t, 0.05);
+      this.fanLevel.gain.setTargetAtTime(this.fanOn ? 0.05 + 0.2 * Math.min(1, r / 4500) : 0, t, 0.08);
       const P = T && T.pitch ? T.pitch : [0, 0];
       [this.boost, this.boost2].forEach((b, i) => {
         const w = this.whistles[i];

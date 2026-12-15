@@ -6,11 +6,13 @@
   const Z = 15;                                           // crank height
   const FOUR = { L: 34, CYL: [{ n: 1, x: 8, side: 1 }, { n: 2, x: 12, side: -1 }, { n: 3, x: 22, side: 1 }, { n: 4, x: 26, side: -1 }] };
   // Flat-six, cfg.cyl "b6": cylinders 1-3 on one bank, 4-6 on the other.
+  // Air-cooled flat-four (Volkswagen Beetle, cfg.cyl "b4a"): cylinders 1 and 2 on the right, 3 and 4 on the left (VW numbering).
+  const AIR = { L: 34, CYL: [{ n: 1, x: 8, side: 1 }, { n: 3, x: 12, side: -1 }, { n: 2, x: 22, side: 1 }, { n: 4, x: 26, side: -1 }] };
   const SIX = { L: 48, CYL: [1, 2, 3, 4, 5, 6].map(n => ({ n, x: 8 + ((n - 1) % 3) * 14 + (n > 3 ? 4 : 0), side: n > 3 ? -1 : 1 })) };
   const turbos = cfg => cfg.turbo === "biseq" || cfg.turbo === "bi" ? 2 : cfg.turbo === "simple" ? 1 : 0;
 
   function buildBoxer(dr, cfg) {
-    const six = cfg.cyl === "b6", { L, CYL } = six ? SIX : FOUR;
+    const six = cfg.cyl === "b6", air = cfg.cyl === "b4a", { L, CYL } = six ? SIX : air ? AIR : FOUR;
     const unequal = cfg.cyl === "b4", nT = turbos(cfg);
     const parts = [];
     const side = (g, s, spread, fn) => { g.spread = spread.map(v => v * s); fn(); g.spread = null; };
@@ -25,13 +27,25 @@
       g.anim = null;
     } });
 
-    parts.push({ id: 5, call: { side: "l", at: [2, -16, 18] }, draw: g => dr.box(g, 0, -16, 7, L, 32, 16, COL.alu) });
+    // Water-cooled: one block. Air-cooled: a narrow crankcase, and each cylinder a separate finned barrel.
+    if (!air) parts.push({ id: 5, call: { side: "l", at: [2, -16, 18] }, draw: g => dr.box(g, 0, -16, 7, L, 32, 16, COL.alu) });
+    else {
+      parts.push({ id: 5, call: { side: "l", at: [2, -9, 18] }, draw: g => dr.box(g, 0, -9, 7, L, 18, 16, COL.alu) });
+      parts.push({ id: 14, call: { side: "l", at: [8, -16, Z + 6], spread: [0, -20, 0] }, draw: g => {
+        CYL.forEach(c => side(g, c.side, [0, 20, 0], () => {
+          const y0 = c.side > 0 ? 9 : -16;
+          // Barrel and cooling fins in slices along the cylinder, so no two shapes go through each other.
+          [[0, 1, 4.4], [1, 0.8, 5.8], [1.8, 1.4, 4.4], [3.2, 0.8, 5.8], [4, 1.4, 4.4], [5.4, 0.8, 5.8], [6.2, 0.8, 4.4]]
+            .forEach(([o, w, r]) => dr.cylY(g, c.x, Z, y0 + o, w, r, r > 5 ? COL.dark : COL.iron));
+        }));
+      } });
+    }
 
     // Pistons lie flat and face each other; they slide outward when exploded.
     parts.push({ id: 4, inner: true, call: { side: "r", at: [8, 15, Z + 3], spread: [0, 14, 0] }, draw: g => {
       CYL.forEach(c => side(g, c.side, [0, 14, 0], () => {
         g.anim = { type: "pistonY", cyl: c.n, dir: c.side };
-        dr.cylY(g, c.x, Z, c.side > 0 ? 9 : -15, 6, 3.6, COL.alu);
+        dr.cylY(g, c.x, Z, c.side > 0 ? 9 : -15, 6, air ? 3.2 : 3.6, COL.alu);
         g.anim = null;
       }));
     } });
@@ -53,14 +67,37 @@
       }));
     } });
 
-    // Timing belt at the front (it drives four camshafts, two per head).
-    parts.push({ id: 9, dx: -18, call: { side: "l", at: [-3, 0, 22] }, draw: g => dr.box(g, -3, -24, 7, 3, 48, 18, COL.black) });
-
-    // Intake manifold on top, between the heads.
-    parts.push({ id: 11, dz: 34, call: { side: "l", at: [4, -6, 27] }, draw: g => dr.box(g, 4, -6, 23, L - 8, 12, 5, COL.alu) });
+    if (!air) {
+      // Timing belt at the front (it drives four camshafts, two per head).
+      parts.push({ id: 9, dx: -18, call: { side: "l", at: [-3, 0, 22] }, draw: g => dr.box(g, -3, -24, 7, 3, 48, 18, COL.black) });
+      // Intake manifold on top, between the heads.
+      parts.push({ id: 11, dz: 34, call: { side: "l", at: [4, -6, 27] }, draw: g => dr.box(g, 4, -6, 23, L - 8, 12, 5, COL.alu) });
+    } else {
+      // One camshaft in the crankcase, gear-driven: the valves are worked by pushrods, in tubes under the cylinders.
+      parts.push({ id: 9, dz: -10, call: { side: "l", at: [10, -14, Z - 7], spread: [0, -20, 0] }, draw: g => {
+        CYL.forEach(c => side(g, c.side, [0, 20, 0], () => {
+          const y0 = c.side > 0 ? 9 : -16;
+          dr.cylY(g, c.x - 1.6, Z - 6.6, y0, 7, 0.6, COL.alu);
+          dr.cylY(g, c.x + 1.6, Z - 6.6, y0, 7, 0.6, COL.alu);
+        }));
+      } });
+      // A single carburettor in the middle, a long manifold to each head.
+      parts.push({ id: 11, dz: 40, call: { side: "l", at: [L / 2 - 2, -12, 25] }, draw: g => {
+        dr.box(g, L / 2 - 2, -20, 23, 4, 40, 2.5, COL.alu);
+        dr.cyl(g, L / 2, 0, 25.5, 2.6, 4, COL.iron, "#ffc400");
+      } });
+      // Cooling: the fan housing covers the cylinders; the fan turns with the generator, driven by a belt from the crank.
+      parts.push({ id: 12, dz: 64, call: { side: "r", at: [L - 6, 10, 39] }, draw: g => {
+        dr.box(g, 3, -19, 31, L - 6, 38, 6, COL.red);
+        g.anim = { type: "spin", axis: [0, 41], rate: 1.8 };
+        dr.cylX(g, 0, 41, L - 3, 3, 7, COL.dark);
+        g.anim = null;
+        dr.cylX(g, 0, 41, 2, L - 5, 3, COL.black);
+      } });
+    }
 
     // Top-mount intercooler (turbo versions): fed through the hood scoop.
-    if (nT && !six) parts.push({ id: 13, dz: 52, call: { side: "r", at: [L - 4, 6, 34] }, draw: g => {
+    if (nT && !six && !air) parts.push({ id: 13, dz: 52, call: { side: "r", at: [L - 4, 6, 34] }, draw: g => {
       dr.box(g, 2, -10, 31, L - 4, 20, 3, COL.iron);
       dr.box(g, 4, -8, 34, L - 8, 16, 0.6, COL.dark);
     } });
@@ -73,7 +110,7 @@
       CYL.forEach(c => {
         const y = c.side > 0 ? 0 : -18;
         dr.box(g, c.x - 1.5, y, -4, 3, 18, 3, COL.dark);
-        const k = six ? (c.n - 1) % 3 : c.n > 2 ? 1 : 0;                // place in its bank, front to back
+        const k = six ? (c.n - 1) % 3 : c.x > L / 2 ? 1 : 0;              // place in its bank, front to back
         const lane = c.side > 0 ? 1 + 2 * k : -2.4 - 2 * k;
         const x0 = Math.min(c.x, collector), x1 = Math.max(c.x, collector);
         dr.box(g, x0, lane, -6.4, x1 - x0 + 1.5, 1.4, 2.2, COL.dark);
@@ -117,7 +154,12 @@
       11: "Collecteur d'admission",
     };
     if (n === 6) Object.assign(names, en ? { 6: "Crankshaft", 8: `Exhaust headers, one set per side${nT ? ` and ${nT} turbo${nT > 1 ? "s" : ""}` : ""}` } : { 6: "Vilebrequin", 8: `Collecteurs d'échappement, un par côté${nT ? ` et ${nT} turbo${nT > 1 ? "s" : ""}` : ""}` });
-    if (nT && n === 4) names[13] = en ? "Top-mount intercooler" : "Échangeur sur le dessus (intercooler)";
+    if (cfg.cyl === "b4a") Object.assign(names, en
+      ? { 1: "Valve covers ×2 (one per side)", 2: "Spark plugs ×4", 3: "Cylinder heads ×2", 5: "Crankcase", 6: "Crankshaft", 8: `Exhaust under the engine${nT ? (nT === 2 ? " and 2 turbos" : " and turbo") : ""}`,
+          9: "Central camshaft and pushrods", 11: "Carburettor and intake manifolds", 12: "Cooling fan and housing", 14: "Finned cylinders ×4" }
+      : { 1: "Couvre-culbuteurs ×2 (un par côté)", 2: "Bougies ×4", 3: "Culasses ×2", 5: "Carter moteur", 6: "Vilebrequin", 8: `Échappement sous le moteur${nT ? (nT === 2 ? " et 2 turbos" : " et turbo") : ""}`,
+          9: "Arbre à cames central et tiges de culbuteurs", 11: "Carburateur et pipes d'admission", 12: "Turbine de refroidissement et carénage", 14: "Cylindres à ailettes ×4" });
+    if (nT && n === 4 && cfg.cyl !== "b4a") names[13] = en ? "Top-mount intercooler" : "Échangeur sur le dessus (intercooler)";
     return names;
   }
 

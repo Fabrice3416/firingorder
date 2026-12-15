@@ -41,7 +41,7 @@ def replace_block(s, name, block, anchor_re=None, before=True):
 def card(e, lang):
     return (f'      <a class="fiche" href="{e["slug"]}.html" data-induction="{e["induction"]}">\n'
             f'        <div class="top"><span>{e["num"]}</span><span class="tag live">{T[lang]["available"]}</span></div>\n'
-            f'        <div><div class="maker">{e["maker"]}</div><h3>{e["name"]}</h3></div>\n'
+            f'        <div><div class="maker">{e["maker"]}</div><h3>{e.get("name_" + lang, e["name"])}</h3></div>\n'
             f'        {e["glyph"]}\n'
             f'        {e["dl_" + lang]}\n'
             f'      </a>\n')
@@ -90,7 +90,7 @@ def engine_page(e, lang):
             continue
         links = "".join(
             f'<a href="{x["slug"]}.html"' + (' aria-current="page"' if x is e else "") +
-            f'><small>{x["maker"]}</small>{x["name"]}</a>' for x in es)
+            f'><small>{x["maker"]}</small>{x.get("name_" + lang, x["name"])}</a>' for x in es)
         groups.append(f'<div class="sw-group"><span class="sw-cat">{c[lang]}</span><div class="sw-list">{links}</div></div>')
     switch = ("<!-- switch:start -->\n"
               f'<nav class="engine-switch" aria-label="{t["switch"]}"><span class="sw-label">{t["switch"]}</span>'
@@ -106,7 +106,7 @@ def engine_page(e, lang):
     if family:
         fam = (f'  <p class="pager-family"><b>{t["family"]} ({cat[lang]})</b> : '
                if lang == "fr" else f'  <p class="pager-family"><b>{t["family"]} ({cat[lang]})</b>: ')
-        fam += " · ".join(f'<a href="{x["slug"]}.html">{x["maker"]} {x["name"]}</a>' for x in family)
+        fam += " · ".join(f'<a href="{x["slug"]}.html">{x["maker"]} {x.get("name_" + lang, x["name"])}</a>' for x in family)
         fam += f' · <a href="{t["home"]}">{t["all_link"]}</a></p>\n'
     else:
         fam = f'  <p class="pager-family"><a href="{t["home"]}">{t["all_link"]}</a></p>\n'
@@ -114,7 +114,7 @@ def engine_page(e, lang):
     def tile(x, label, cls):
         xc = next(c for c in CATS if c["id"] == x["category"])
         return (f'<a class="{cls}" href="{x["slug"]}.html"><span class="pager-dir">{label}</span>'
-                f'<span class="pager-name"><small>{x["maker"]} · {xc[lang]}</small>{x["name"]}</span></a>')
+                f'<span class="pager-name"><small>{x["maker"]} · {xc[lang]}</small>{x.get("name_" + lang, x["name"])}</span></a>')
 
     pager = ("<!-- pager:start -->\n"
              f'<nav class="section engine-pager" aria-label="{t["switch"]}">\n'

@@ -92,6 +92,18 @@
                en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "unequal-headers", 9: "timing", 10: "exhaust", 11: "intake", 13: "intercooler" } },
       tach: { max: 9000, red: 8000 }, limiter: 8000, iso: false,
     },
+    "beetle": {
+      stock: { cyl: "b4a", turbo: "aucune", exhaust: "origine" },
+      model: window.FiringOrderBoxer && FiringOrderBoxer.buildBoxer, names: (c, l) => FiringOrderBoxer.boxerNames(c, l),
+      stockName: { fr: "Moteur de Coccinelle 1200 d'origine", en: "Stock Beetle 1200 engine" },
+      modName: { fr: "Moteur modifié — ce n'est plus un moteur de Coccinelle d'origine", en: "Modified engine — no longer a stock Beetle engine" },
+      mats: { fr: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Magnésium", 6: "Acier forgé", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 12: "Tôle d'acier", 13: "—", 14: "Fonte" },
+              en: { 1: "—", 2: "—", 3: "Alu", 4: "—", 5: "Magnesium", 6: "Forged steel", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 12: "Sheet steel", 13: "—", 14: "Cast iron" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bougie", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "tiges-culbuteurs", 10: "echappement", 11: "admission", 12: "refroidissement-air", 13: "intercooler", 14: "refroidissement-air" },
+               en: { 1: "valve-cover", 2: "spark-plug", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "pushrods", 10: "exhaust", 11: "intake", 12: "air-cooling", 13: "intercooler", 14: "air-cooling" } },
+      // Approximate dial: VW gives peak power at 3,600 rpm (1200) and no red line.
+      tach: { max: 6000, red: 4500 }, limiter: 4600, iso: false,
+    },
     "mezger": {
       stock: { cyl: "b6", turbo: "aucune", exhaust: "origine" },
       model: window.FiringOrderBoxer && FiringOrderBoxer.buildBoxer,

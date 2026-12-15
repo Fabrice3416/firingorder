@@ -19,7 +19,7 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsch
 
 ## À plat
 - ~~Porsche 6 cylindres à plat (911 GT3, « Mezger »)~~ — fait
-- Volkswagen refroidi par air (Coccinelle)
+- ~~Volkswagen refroidi par air (Coccinelle)~~ — fait (15 décembre 2026)
 
 ## Rotatif
 - ~~Mazda 20B-REW (Eunos Cosmo)~~ — fait (15 décembre 2026)
