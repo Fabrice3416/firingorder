@@ -29,7 +29,8 @@ for lang in ("fr", "en"):
     s = open(os.path.join(ROOT, lang, TEMPLATE + ".html"), encoding="utf-8").read()
     # old generated navigation goes; build-nav.py writes it again
     s = re.sub(r"<!-- (switch|pager):start -->.*?<!-- \1:end -->\n*", "", s, flags=re.S)
-    s = s.replace(TEMPLATE + ".html", SLUG + ".html").replace(f'data-engine="{TEMPLATE}"', f'data-engine="{c["engine"]}"')
+    s = s.replace(TEMPLATE + ".html", SLUG + ".html")
+    s = re.sub(r'<body data-engine="[^"]*">', f'<body data-engine="{c["engine"]}">', s)   # the template's profile key can differ from its slug
     s = sub(r"<title>.*?</title>", f"<title>{e(c['title'])} — Firing Order</title>", s)
     s = sub(r'(property="og:title" content=")[^"]*', lambda o: o[1] + e(c["title"]) + " — Firing Order", s)
     for p in ('name="description"', 'property="og:description"'):

@@ -235,6 +235,17 @@
    "induction": "turbo"
   },
   {
+   "slug": "20b",
+   "num": "19",
+   "maker": "Mazda",
+   "name": "20B-REW",
+   "glyph": "<svg class=\"glyph\" viewBox=\"0 0 200 56\" aria-hidden=\"true\"><g fill=\"#e4e6e9\" stroke=\"#141414\" stroke-width=\"2\"><ellipse cx=\"42\" cy=\"28\" rx=\"27\" ry=\"25\"/><path d=\"M42 9 L59 38 L25 38 Z\"/><ellipse cx=\"100\" cy=\"28\" rx=\"27\" ry=\"25\"/><path d=\"M100 9 L117 38 L83 38 Z\"/><ellipse cx=\"158\" cy=\"28\" rx=\"27\" ry=\"25\"/><path d=\"M158 9 L175 38 L141 38 Z\"/></g></svg>",
+   "dl_fr": "<dl><dt>Architecture</dt><dd>Rotatif 3 rotors</dd><dt>Cylindrée</dt><dd>1 962 cm³</dd><dt>Suralim.</dt><dd>Biturbo</dd><dt>Puissance</dt><dd>280 ch</dd></dl>",
+   "dl_en": "<dl><dt>Layout</dt><dd>Three-rotor rotary</dd><dt>Displacement</dt><dd>1,962 cc</dd><dt>Induction</dt><dd>Twin-turbo</dd><dt>Power</dt><dd>280 PS</dd></dl>",
+   "category": "rotary",
+   "induction": "turbo"
+  },
+  {
    "slug": "w16",
    "num": "17",
    "maker": "Bugatti",

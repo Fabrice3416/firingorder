@@ -26,7 +26,7 @@ const CASES = {
   inline3: [{ cyl: 3, turbo: "petit" }], "inline3-na": [{ cyl: 3, turbo: "aucune", exhaust: "sport" }],
   v10: [{ cyl: 10, turbo: "aucune", itb: true }], "v10-bi": [{ cyl: 10, turbo: "bi", exhaust: "droit" }],
   tdi: [{ cyl: "d4", turbo: "vnt" }], ej20: [{ cyl: "b4", turbo: "simple" }, B], flat6: [{ cyl: "b6", turbo: "aucune" }, B],
-  "flat6-bi": [{ cyl: "b6", turbo: "bi", exhaust: "sport" }, B], "13b": [{ cyl: "r2", turbo: "biseq" }, R], "13b-r4": [{ cyl: "r4", turbo: "aucune" }, R],
+  "flat6-bi": [{ cyl: "b6", turbo: "bi", exhaust: "sport" }, B], "13b": [{ cyl: "r2", turbo: "biseq" }, R], "13b-r4": [{ cyl: "r4", turbo: "aucune" }, R], "20b": [{ cyl: "r3", turbo: "biseq" }, R],
 };
 const ctx = new Proxy({}, { get: () => () => {}, set: () => true });
 const { dbg, create } = window.FiringOrder3D;

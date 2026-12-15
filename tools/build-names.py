@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the page that explains engine names: fr/noms.html and en/names.html.
 Facts checked 15 Dec 2026 (research/nomenclature.md). Main source for the Japanese makers: Motor-Fan (2010 article),
-the only one that decodes their letters; Nissan also MotorTrend and Haltech; Mazda's B: SAE magazine, 1999; BMW: two BMW training documents.
+the only one that decodes their letters; Nissan also MotorTrend and Haltech; Mazda's B: SAE magazine, 1999 (20B's B = same rotors as the 13B: Mazda racing page); BMW: two BMW training documents.
 Not stated because unsourced: the U of 1LR-GUE, R/E/W one by one in REW, meanings of family letters (RB, JZ, EJ...), "M = Motor", Veyron "16.4 = four turbos".
 Run, then stamp-assets.py.
 """
@@ -33,6 +33,7 @@ ENG = [
  ("sr20det", "Nissan", [("SR", "?", "famille", "family"), ("20", "d", "2,0 litres", "2.0 liters"), ("D", "d", "double arbre à cames", "twin cam"), ("E", "d", "injection électronique", "electronic injection"), ("T", "d", "turbo", "turbo")], MT),
  ("vr38", "Nissan", [("VR", "?", "famille (V comme moteur en V)", "family (V for V engine)"), ("38", "d", "3,8 litres", "3.8 liters"), ("D", "d", "double arbre à cames", "twin cam"), ("E", "d", "injection électronique", "electronic injection"), ("TT", "d", "deux turbos", "twin turbo")], MF),
  ("13b-rew", "Mazda", [("13", "d", "environ 1,3 litre (2 rotors)", "about 1.3 liters (2 rotors)"), ("B", "n", "2e dessin de cette taille, après le 13A", "2nd design of this size, after the 13A"), ("REW", "d", "version à deux turbos séquentiels", "sequential twin-turbo version")], SAE),
+ ("20b", "Mazda", [("20", "d", "environ 2,0 litres (3 rotors)", "about 2.0 liters (3 rotors)"), ("B", "n", "mêmes rotors que le 13B", "same rotors as the 13B"), ("REW", "d", "version à deux turbos séquentiels", "sequential twin-turbo version")], MF),
  ("b18c", "Honda", [("B", "?", "famille", "family"), ("18", "d", "1,8 litre", "1.8 liters"), ("C", "n", "3e version de 1,8 litre", "3rd 1.8-liter version")], MF),
  ("f20c", "Honda", [("F", "?", "famille", "family"), ("20", "d", "2,0 litres", "2.0 liters"), ("C", "n", "3e version de 2,0 litres", "3rd 2.0-liter version")], MF),
  ("4g63", "Mitsubishi", [("4", "d", "4 cylindres", "4 cylinders"), ("G", "d", "essence", "petrol"), ("6", "n", "série 6", "series 6"), ("3", "d", "2,0 litres dans cette série", "2.0 liters in this series")], MF),
@@ -46,9 +47,9 @@ ENG = [
  ("mezger", "Porsche", [("M96", "n", "numéro de type du moteur, époque 996", "engine type number, 996 era"), ("/72", "n", "variante (le moteur dit « Mezger »)", "variant (the so-called \"Mezger\" engine)")], T911),
  ("w16", "Bugatti", [("W", "d", "cylindres disposés en W", "cylinders laid out in a W"), ("16", "d", "16 cylindres", "16 cylinders")], BUG),
 ]
-NAMES = {"2jz-gte": "2JZ-GTE", "lfa": "1LR-GUE", "rb26dett": "RB26DETT", "sr20det": "SR20DET", "vr38": "VR38DETT", "13b-rew": "13B-REW", "b18c": "B18C", "f20c": "F20C",
+NAMES = {"2jz-gte": "2JZ-GTE", "lfa": "1LR-GUE", "rb26dett": "RB26DETT", "sr20det": "SR20DET", "vr38": "VR38DETT", "13b-rew": "13B-REW", "20b": "20B-REW", "b18c": "B18C", "f20c": "F20C",
          "4g63": "4G63", "ej20": "EJ20", "s54": "S54B32", "ls3": "LS3", "audi5": "DAZA", "tdi": "BEW", "ecoboost": "M1DA", "f136": "F136", "mezger": "M96/72", "w16": "W16"}
-HYPHEN = {"2jz-gte": 2, "lfa": 2, "13b-rew": 2}          # a hyphen goes after this many pieces
+HYPHEN = {"2jz-gte": 2, "lfa": 2, "13b-rew": 2, "20b": 2}          # a hyphen goes after this many pieces
 
 T = {
 "fr": dict(file="noms.html", other="../en/names.html", parts="pieces.html", nav="Navigation principale", navs=("Moteurs", "Les pièces", "Le son"),

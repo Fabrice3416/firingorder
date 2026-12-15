@@ -13,7 +13,7 @@
       warmCold: r => `Huile froide : restez sous ${r} tr/min. Chauffe accélérée pour la démonstration.`,
       warmHot: "Huile chaude : vous pouvez monter dans les tours.",
       names: { aucune: "atmosphérique", vnt: "turbo", petit: "petit turbo", moyen: "turbo", simple: "turbo simple", biseq: "biturbo séquentiel", quad: "quatre turbos ensemble", quadseq: "deux turbos, puis quatre", bi: "biturbo parallèle", compresseur: "compresseur volumétrique", origine: "échappement d'origine", sport: "échappement sport", droit: "échappement droit" },
-      setup: (L, t, e, rotary) => `Configuration : ${L.label} · ${rotary ? "ordre des rotors" : "ordre d'allumage"} ${L.order} · ${t} · ${e}`,
+      setup: (L, t, e, rotary, plain) => `Configuration : ${L.label} · ${plain ? "" : rotary ? "ordre des rotors " : "ordre d'allumage "}${L.order} · ${t} · ${e}`,
     },
     en: {
       partsPage: "parts.html", label: "Engine in exploded view, numbered parts",
@@ -25,7 +25,7 @@
       warmCold: r => `Cold oil: stay below ${r} rpm. Warm-up is sped up for this demo.`,
       warmHot: "Warm oil: you can use all the revs.",
       names: { aucune: "naturally aspirated", vnt: "turbo", petit: "small turbo", moyen: "turbo", simple: "single turbo", biseq: "sequential twin-turbo", quad: "four turbos together", quadseq: "two turbos, then four", bi: "parallel twin-turbo", compresseur: "supercharged", origine: "stock exhaust", sport: "sport exhaust", droit: "straight-pipe exhaust" },
-      setup: (L, t, e, rotary) => `Setup: ${L.label} · ${rotary ? "rotor order" : "firing order"} ${L.order} · ${t} · ${e}`,
+      setup: (L, t, e, rotary, plain) => `Setup: ${L.label} · ${plain ? "" : rotary ? "rotor order " : "firing order "}${L.order} · ${t} · ${e}`,
     },
   }[LANG];
 
@@ -278,6 +278,20 @@
       gloss: { fr: { 1: "arbre-excentrique", 2: "carters-lateraux", 3: "carter-rotor", 4: "rotor", 5: "carters-lateraux", 6: "carters-lateraux", 7: "arbre-excentrique", 8: "carter", 9: "admission", 10: "turbo", 11: "bougie", 12: "echappement" },
                en: { 1: "eccentric-shaft", 2: "side-housings", 3: "rotor-housing", 4: "rotor", 5: "side-housings", 6: "side-housings", 7: "eccentric-shaft", 8: "oil-pan", 9: "intake", 10: "turbo", 11: "spark-plug", 12: "exhaust" } },
       tach: { max: 10000, red: 8000 }, limiter: 8200, iso: false, rotary: true,
+    },
+    "20b": {
+      stock: { cyl: "r3", turbo: "biseq", exhaust: "origine" },
+      // The rotor order is not published, only the 120-degree spacing.
+      orderLabel: { fr: "une explosion tous les tiers de tour", en: "one combustion every third of a turn" },
+      model: window.FiringOrderRotary && FiringOrderRotary.buildRotary, names: (c, l) => FiringOrderRotary.rotaryNames(c, l),
+      stockName: { fr: "Mazda 20B-REW d'origine (Eunos Cosmo)", en: "Stock Mazda 20B-REW (Eunos Cosmo)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un 20B-REW d'origine", en: "Modified engine — no longer a stock 20B-REW" },
+      mats: { fr: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "—", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 12: "—" },
+              en: { 1: "—", 2: "—", 3: "—", 4: "—", 5: "—", 6: "—", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—", 12: "—" } },
+      gloss: { fr: { 1: "arbre-excentrique", 2: "carters-lateraux", 3: "carter-rotor", 4: "rotor", 5: "carters-lateraux", 6: "carters-lateraux", 7: "arbre-excentrique", 8: "carter", 9: "admission", 10: "turbo", 11: "bougie", 12: "echappement" },
+               en: { 1: "eccentric-shaft", 2: "side-housings", 3: "rotor-housing", 4: "rotor", 5: "side-housings", 6: "side-housings", 7: "eccentric-shaft", 8: "oil-pan", 9: "intake", 10: "turbo", 11: "spark-plug", 12: "exhaust" } },
+      // 7,000 rpm red line: AutoSpeed's 2002 road test, the only serious source (Mazda's figure was not found).
+      tach: { max: 9000, red: 7000 }, limiter: 7200, iso: false, rotary: true,
     },
   };
   const P = PROFILES[document.body.dataset.engine] || PROFILES["2jz"];
@@ -567,10 +581,11 @@
   });
 
   // ---- Lab ----
+  // A spacing given in words ("one combustion every half turn") needs no "firing order" label.
   const updateLab = () => {
     const L0 = FiringOrderAudio.layout(engine.cyl, LANG);
     const L = P.orderLabel && engine.cyl === P.stock.cyl ? Object.assign({}, L0, { order: P.orderLabel[LANG] }) : L0;
-    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary) +
+    $("lab-read").textContent = T.setup(L, T.names[engine.turboMode], T.names[engine.exhaustMode], P.rotary, /explosion|combustion/.test(L.order)) +
       (P.vtecAt ? (LANG === "en" ? ` · VTEC ${cfg.vtec ? "from about " + P.vtecAt.toLocaleString("en-US") + " rpm" : "off"}` : ` · VTEC ${cfg.vtec ? "dès environ " + P.vtecAt.toLocaleString("fr-FR") + " tr/min" : "désactivé"}`) : "") + (cfg.als ? " · anti-lag" : "");
   };
   updateLab();

@@ -22,7 +22,7 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsch
 - Volkswagen refroidi par air (Coccinelle)
 
 ## Rotatif
-- Mazda 20B-REW (Eunos Cosmo) — 3 rotors
+- ~~Mazda 20B-REW (Eunos Cosmo)~~ — fait (15 décembre 2026)
 
 ## Nouvelles familles
 - ~~Diesel : Volkswagen 1.9 TDI~~ — fait
