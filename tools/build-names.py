@@ -71,6 +71,7 @@ T = {
          ("Le W de REW non plus", "Mazda utilise RE pour « Rotary Engine ». Pour le W, aucune source. Et le Cosmo avait déjà un 13B-RE à deux turbos : W ne veut donc pas forcément dire « deux turbos ».")],
   names_t="Le code et le nom commercial",
   names=[("EcoBoost", "Un nom commercial de Ford pour la recette turbo + injection directe. Il couvre des moteurs de 3 à 6 cylindres. Le 1,0 litre s'appelait « Fox » chez Ford."),
+         ("Coyote", "Le surnom du V8 5.0 de la Mustang. Ford l'utilise lui-même, mais n'a jamais expliqué ce nom, sauf qu'un V8 de course Coyote était exposé dans le hall de ses ingénieurs."),
          ("Mezger", "Le nom d'un ingénieur, Hans Mezger, pas un code. Le moteur de la GT3 porte en fait un numéro M96, comme celui de la Carrera, alors que c'est un tout autre moteur."),
          ("LS", "Les fans parlent de « moteurs LS ». Pour GM, LS1 ou LS3 sont des codes d'option sur le bon de commande : GM a même réutilisé certains codes pour des moteurs sans rapport."),
          ("Veyron 16.4", "16 veut dire 16 cylindres. Le 4 est souvent lu comme « quatre turbos », mais Bugatti explique que ses prototypes étaient numérotés par nombre de cylindres et par version.")],
@@ -96,6 +97,7 @@ T = {
          ("So is the W in REW", "Mazda uses RE for \"Rotary Engine\". For the W, no source. And the Cosmo already had a twin-turbo 13B-RE, so W does not necessarily mean \"twin turbo\".")],
   names_t="Code and marketing name",
   names=[("EcoBoost", "A Ford marketing name for the turbo + direct injection recipe. It covers engines from 3 to 6 cylinders. Inside Ford, the 1.0-liter was called \"Fox\"."),
+         ("Coyote", "The nickname of the Mustang's 5.0 V8. Ford uses it itself, but has never explained the name, except that a Coyote racing V8 was on display in its engineers' lobby."),
          ("Mezger", "An engineer's name, Hans Mezger, not a code. The GT3's engine actually carries an M96 number, like the Carrera's, although it is a completely different engine."),
          ("LS", "Fans talk about \"LS engines\". For GM, LS1 or LS3 are option codes on the order sheet: GM has even reused some codes for unrelated engines."),
          ("Veyron 16.4", "16 means 16 cylinders. The 4 is often read as \"four turbos\", but Bugatti explains that its prototypes were numbered by cylinder count and version.")],
@@ -105,10 +107,10 @@ T = {
 }
 SRC = {"fr": [(MF, "Motor-Fan — les règles des marques japonaises (japonais)"), (MT, "MotorTrend — le SR20DET"), (HAL, "Haltech — le SR20DET"), (SAE, "SAE Automotive Engineering — le 13B, 1999 (copie)"), (MZ, "Mazda — le nom RENESIS (2003)"),
               (BMW1, "BMW — formation S54B32 (copie)"), (BMW2, "BMW — formation, les codes moteur (copie archivée)"), (JAL, "Jalopnik — les codes de GM"), (SSP, "Audi — document technique 2,5 TFSI (copie NHTSA)"), (PD, "Volkswagen — document technique 1,9 TDI (copie)"),
-              (FORD, "Ford — boutique de pièces, Royaume-Uni"), (PC, "Porsche — les numéros de type"), (T911, "Total 911 — le moteur « Mezger » (copie archivée)"), (FER, "Ferrari — dossier Purosangue"), (BUG, "Bugatti — les débuts de la Veyron")],
+              (FORD, "Ford — boutique de pièces, Royaume-Uni"), ("https://ophelia.sdsu.edu:8443/ford/03-03-2012/news-center/press-releases-detail/pr-the-50liter-is-back2658-2011-ford-31645.html", "Ford — le 5.0 de 2011 (copie)"), (PC, "Porsche — les numéros de type"), (T911, "Total 911 — le moteur « Mezger » (copie archivée)"), (FER, "Ferrari — dossier Purosangue"), (BUG, "Bugatti — les débuts de la Veyron")],
        "en": [(MF, "Motor-Fan — the Japanese makers' rules (Japanese)"), (MT, "MotorTrend — the SR20DET"), (HAL, "Haltech — the SR20DET"), (SAE, "SAE Automotive Engineering — the 13B, 1999 (copy)"), (MZ, "Mazda — the RENESIS name (2003)"),
               (BMW1, "BMW — S54B32 training (copy)"), (BMW2, "BMW — training, engine codes (archived copy)"), (JAL, "Jalopnik — GM's codes"), (SSP, "Audi — 2.5 TFSI technical document (NHTSA copy)"), (PD, "Volkswagen — 1.9 TDI technical document (copy)"),
-              (FORD, "Ford — UK parts shop"), (PC, "Porsche — type numbers"), (T911, "Total 911 — the \"Mezger\" engine (archived copy)"), (FER, "Ferrari — Purosangue press kit"), (BUG, "Bugatti — how the Veyron began")]}
+              (FORD, "Ford — UK parts shop"), ("https://ophelia.sdsu.edu:8443/ford/03-03-2012/news-center/press-releases-detail/pr-the-50liter-is-back2658-2011-ford-31645.html", "Ford — the 2011 5.0 (copy)"), (PC, "Porsche — type numbers"), (T911, "Total 911 — the \"Mezger\" engine (archived copy)"), (FER, "Ferrari — Purosangue press kit"), (BUG, "Bugatti — how the Veyron began")]}
 SRCNAME = {u: n for u, n in SRC["fr"]}, {u: n for u, n in SRC["en"]}
 SHORT = {MF: "Motor-Fan", MT: "MotorTrend", SAE: "SAE", BMW1: "BMW", JAL: "Jalopnik", SSP: "Audi", PD: "Volkswagen", FORD: "Ford", FER: "Ferrari", T911: "Total 911", BUG: "Bugatti"}
 

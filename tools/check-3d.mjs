@@ -16,6 +16,7 @@ load(fs.readFileSync(A + "engine3d.js", "utf8")
 const B = window.FiringOrderBoxer.buildBoxer, R = window.FiringOrderRotary.buildRotary;
 const CASES = {
   sr20: [{ cyl: 4, turbo: "moyen" }], "sr20-gtir": [{ cyl: 4, turbo: "moyen", itb: true }],
+  coyote: [{ cyl: 8, turbo: "aucune" }], "coyote-sc": [{ cyl: 8, turbo: "compresseur" }], "coyote-flat": [{ cyl: "v8f", turbo: "compresseur", exhaust: "droit" }],
   w16: [{ cyl: "w16", turbo: "quadseq" }], "w16-na": [{ cyl: "w16", turbo: "aucune", exhaust: "droit" }], "w16-bi": [{ cyl: "w16", turbo: "bi", exhaust: "sport" }], "v8-quad": [{ cyl: "v8f", turbo: "quad" }],
   "2jz": [{ cyl: 6, turbo: "biseq" }], rb26: [{ cyl: 6, turbo: "bi", itb: true }], ls3: [{ cyl: 8, turbo: "aucune", ohv: true }],
   "ls3-sc": [{ cyl: 8, turbo: "compresseur", ohv: true }], f136: [{ cyl: "v8f", turbo: "aucune" }], b18c: [{ cyl: 4, turbo: "aucune", vtec: true }],

@@ -125,8 +125,8 @@
     if (cfg.turbo === "compresseur") {
       parts.push(V
         ? { id: 11, dz: 86, call: { side: "r", at: [L - 8, W / 2, 46] }, draw: g => {
-            dr.box(g, 6, 9, 37, L - 12, W - 18, 8, COL.alu);
-            dr.box(g, 8, 11, 45, L - 16, W - 22, 2, COL.red);
+            dr.box(g, 6, 10.5, 37, L - 12, W - 21, 8, COL.alu);            // between the valve covers, never through them
+            dr.box(g, 8, 12, 45, L - 16, W - 24, 2, COL.red);
             if (dr.cylX) dr.cylX(g, W / 2, 41, -3, 9, 3.2, COL.black);
           } }
         : { id: 11, dy: -22, call: { side: "l", at: [10, -6, 27] }, draw: g => {

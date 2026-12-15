@@ -13,7 +13,7 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsch
 
 ## En V
 - ~~Ferrari F136 (458 Italia)~~ — fait
-- Ford Coyote 5.0 (Mustang) — V8 américain à arbres à cames en tête
+- ~~Ford Coyote 5.0 (Mustang)~~ — fait (15 décembre 2026). À revérifier : le procès Lyman sur l'huile des F-150
 - ~~Nissan VR38DETT (GT-R R35)~~ — fait
 - ~~Lexus 1LR-GUE (LFA)~~ — fait
 

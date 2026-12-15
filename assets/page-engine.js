@@ -106,6 +106,22 @@
                en: { 1: "valve-cover", 2: "spark-plug", 3: "cylinder-head", 4: "connecting-rod", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "intake", 13: "intercooler" } },
       tach: { max: 10000, red: 8500 }, limiter: 8500, iso: false,
     },
+    "coyote": {
+      stock: { cyl: 8, turbo: "aucune", exhaust: "origine" },
+      // Ford's firing order, and the same order in the 3D model's numbering: Ford puts 1-4 on one bank and 5-8 on the other
+      // (specialist sources), the model numbers odd on one bank and even on the other.
+      orderLabel: { fr: "1-5-4-8-6-3-7-2", en: "1-5-4-8-6-3-7-2" }, phaseOrder: "1-2-7-8-4-5-6-3",
+      model: null,
+      names: (c, l) => Object.assign(FiringOrderIso.partNames(c, l), l === "en"
+        ? { 3: "Cylinder heads ×2 (32 valves) and intake", 9: "Timing chains, 4 camshafts" } : { 3: "Culasses ×2 (32 soupapes) et admission", 9: "Distribution par chaînes, 4 arbres à cames" }),
+      stockName: { fr: "Ford Coyote 5.0 d'origine (Mustang GT)", en: "Stock Ford Coyote 5.0 (Mustang GT)" },
+      modName: { fr: "Moteur modifié — ce n'est plus un Coyote d'origine", en: "Modified engine — no longer a stock Coyote" },
+      mats: { fr: { 1: "Composite", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "Acier forgé", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—" },
+              en: { 1: "Composite", 2: "—", 3: "Alu", 4: "—", 5: "Alu", 6: "Forged steel", 7: "—", 8: "—", 9: "—", 10: "—", 11: "—" } },
+      gloss: { fr: { 1: "couvre-culasse", 2: "bobine", 3: "culasse", 4: "piston", 5: "bloc", 6: "vilebrequin", 7: "carter", 8: "collecteur", 9: "distribution", 10: "echappement", 11: "compresseur" },
+               en: { 1: "valve-cover", 2: "coil", 3: "cylinder-head", 4: "piston", 5: "block", 6: "crankshaft", 7: "oil-pan", 8: "manifold", 9: "timing", 10: "exhaust", 11: "supercharger" } },
+      tach: { max: 9000, red: 7500 }, limiter: 7500, iso: true,
+    },
     "ls3": {
       stock: { cyl: 8, turbo: "aucune", exhaust: "origine", ohv: true },
       model: null, names: (c, l) => FiringOrderIso.partNames(Object.assign({ ohv: true }, c), l),
@@ -388,7 +404,9 @@
       L.order.split("-").forEach((r, k) => { phases[Number(r.slice(1))] = L.fires[k] % 360; });
     } else {                  // cylinder number -> crank angle of its combustion, in firing order
       period = 720;
-      (L.phaseOrder || L.order).split("-").forEach((c, k) => { phases[Number(c)] = L.fires[k]; });
+      // A profile can give its own order in the 3D model's numbering (Ford numbers its cylinders differently from GM).
+      const own = P.phaseOrder && cfg.cyl === P.stock.cyl ? P.phaseOrder : null;
+      (own || L.phaseOrder || L.order).split("-").forEach((c, k) => { phases[Number(c)] = L.fires[k]; });
     }
   };
   updatePhases();
