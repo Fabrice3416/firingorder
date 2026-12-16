@@ -28,4 +28,4 @@ Faits : Ferrari F136, Honda F20C, Volkswagen 1.9 TDI (11 décembre 2026), Porsch
 - ~~Diesel : Volkswagen 1.9 TDI~~ — fait
 - ~~3 cylindres : Ford 1.0 EcoBoost~~ — fait (famille « En ligne »). À revérifier de temps en temps : l'enquête américaine EA26004 sur la courroie
 - ~~W : Bugatti W16~~ — fait (famille « En W »). À revérifier : d'autres voitures uniques avec ce moteur
-- Hybride / électrique : page « ce qui change »
+- ~~Hybride / électrique : page « ce qui change »~~ — fait (16 décembre 2026). À mettre à jour : la règle européenne de 2035, en cours de négociation
