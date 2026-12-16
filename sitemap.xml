@@ -336,4 +336,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/names.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/names.html"/>
   </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/fr/hybride.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/hybride.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/hybrid.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/hybrid.html"/>
+  </url>
+  <url>
+    <loc>https://firingorder.dev-dynamics.org/en/hybrid.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/hybride.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/hybrid.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/hybrid.html"/>
+  </url>
 </urlset>

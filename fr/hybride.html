@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybride et électrique : ce qui change — Firing Order</title>
+<meta name="description" content="Hybride léger, hybride rechargeable, électrique : ce qui change par rapport au moteur à essence, avec une démo à écouter, le son artificiel imposé par la loi et les chiffres vérifiés.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/fr/hybride.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/hybride.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Hybride et électrique : ce qui change — Firing Order">
+<meta property="og:description" content="Hybride léger, hybride rechargeable, électrique : ce qui change par rapport au moteur à essence, avec une démo à écouter, le son artificiel imposé par la loi et les chiffres vérifiés.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/fr/hybride.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — chaque moteur a sa voix">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=1de59aa5">
+</head>
+<body>
+
+<body>
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Navigation principale"><a href="index.html#moteurs">Moteurs</a><a href="pieces.html">Les pièces</a><a href="index.html#son">Le son</a></nav>
+  <div class="lang"><a href="hybride.html" aria-current="true" hreflang="fr">FR</a><a href="../en/hybrid.html" hreflang="en">EN</a></div>
+</header>
+
+<main>
+<section class="section names-head">
+  <div class="eyebrow">Au-delà des pistons</div>
+  <h1 style="margin:14px 0 18px">Hybride et électrique : <em>ce qui change</em></h1>
+  <p class="names-lead">Une voiture électrique n'a ni pistons, ni soupapes, ni boîte à plusieurs rapports. Une hybride garde son moteur à essence, mais lui confie moins de travail. Essayez les trois voitures ci-dessous avec le même accélérateur, puis lisez ce qui change vraiment.</p>
+</section>
+
+<section class="section" style="padding-top:0" id="demo">
+  <h2 style="margin:0 0 24px">Trois voitures, un accélérateur</h2>
+  <div class="ev-lab" id="ev-lab" data-mode="electric">
+    <div class="ev-left">
+      <div class="seg ev-cars" role="group" aria-label="Trois voitures, un accélérateur"><button type="button" data-car="petrol" aria-pressed="false">Thermique</button><button type="button" data-car="hybrid" aria-pressed="false">Hybride</button><button type="button" data-car="electric" aria-pressed="true">Électrique</button></div>
+      <svg class="ev-diagram" viewBox="0 0 400 230" role="img" aria-label="Trois voitures, un accélérateur">
+      <path data-flow="tank" d="M92 37 H132"/>
+      <path data-flow="ice" d="M232 37 H300 V96"/>
+      <path data-flow="gen" d="M182 54 V86"/>
+      <path data-flow="batt" d="M92 187 H132"/>
+      <path data-flow="motor" d="M232 187 H300 V132"/>
+      <path data-flow="gen" d="M182 120 V170"/>
+      <g class="node n-tank"><rect x="8" y="20" width="84" height="34"/><text x="50.0" y="42">Essence</text></g><g class="node n-ice"><rect x="132" y="20" width="100" height="34"/><text x="182.0" y="42">Moteur</text></g><g class="node n-gen"><rect x="132" y="86" width="100" height="34"/><text x="182.0" y="108">Générateur</text></g>
+      <g class="node n-batt"><rect x="8" y="170" width="84" height="34"/><text x="50.0" y="192">Batterie</text></g><g class="node n-motor"><rect x="132" y="170" width="100" height="34"/><text x="182.0" y="192">Moteur élec.</text></g><g class="node n-wheels"><rect x="262" y="96" width="80" height="34"/><text x="302.0" y="118">Roues</text></g>
+    </svg>
+      <p class="ev-flow" id="ev-flow" aria-live="polite"></p>
+    </div>
+    <div class="ev-right">
+      <button type="button" class="btn" id="ev-start">Démarrer</button>
+      <div id="ev-gas" class="pedal" role="slider" tabindex="0" aria-label="Accélérateur" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %"><span class="pedal-fill"></span><span class="pedal-txt">Accélérateur</span><span class="pedal-pct">0 %</span></div>
+      <p class="pedal-hint">Appuyez sur la barre : plus à droite, plus de puissance. Relâchez pour lever le pied : l'hybride et l'électrique rechargent alors leur batterie.</p>
+      <div class="ev-reads"><span>Vitesse</span><b id="ev-speed">0 km/h</b><span>Moteur électrique</span><b id="ev-motor">—</b><span>Moteur à essence</span><b id="ev-engine">—</b></div>
+      <div><span class="ev-reads">Batterie</span><div class="ev-soc" id="ev-soc"><span>60 %</span></div></div>
+      <button type="button" class="btn ghost" id="ev-avas" aria-pressed="true">Son piéton (obligatoire)</button>
+      <p class="ev-note" id="ev-note"></p>
+      <p class="ev-note">Démonstration simplifiée : les sons sont calculés en direct, pas enregistrés, et les chiffres de la voiture sont approximatifs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Les familles, de la plus thermique à la plus électrique</h2>
+  <ol class="gripes">
+      <li><b>Hybride léger</b><span>Un petit moteur électrique aide le moteur à essence et permet de couper le moteur aux feux. Il ne peut pas faire avancer la voiture seul. Le Ford 1.0 EcoBoost en a eu une version 48 volts. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" rel="noopener">→</a></span></li>
+      <li><b>Hybride classique</b><span>Batterie et moteur électrique plus gros : la voiture peut rouler à l'électricité sur de courtes distances, à petite vitesse. On ne la branche pas : elle se recharge en freinant et grâce au moteur. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" rel="noopener">→</a></span></li>
+      <li><b>Hybride à répartition de puissance</b><span>Le système de la Prius : un train d'engrenages planétaire partage la force du moteur entre les roues et un générateur. L'ensemble remplace la boîte de vitesses. C'est ce que simule le mode Hybride plus haut. <a href="https://global.toyota/en/detail/7889139" rel="noopener">→</a></span></li>
+      <li><b>Hybride rechargeable</b><span>Une batterie plus grande qu'on recharge sur une prise : de quelques dizaines à une centaine de kilomètres à l'électricité. Jamais branchée, elle consomme à peu près comme une hybride classique. <a href="https://afdc.energy.gov/vehicles/electric-basics-phev" rel="noopener">→</a></span></li>
+      <li><b>Prolongateur d'autonomie</b><span>Le moteur à essence ne touche jamais les roues : il ne fait que produire de l'électricité. Mazda a ramené ainsi son moteur rotatif en 2023. <a href="https://newsroom.mazda.com/en/publicity/release/2023/202301/230113a.html" rel="noopener">→</a></span></li>
+      <li><b>Électrique</b><span>Seulement un moteur électrique et une grosse batterie, rechargée sur une prise. Pas de réservoir, pas de pot d'échappement. <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" rel="noopener">→</a></span></li>
+      <li><b>Hydrogène (pile à combustible)</b><span>Un moteur électrique, alimenté par une pile qui fabrique l'électricité à partir d'hydrogène, avec une petite batterie en plus. <a href="https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work" rel="noopener">→</a></span></li>
+  </ol>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Où part l'énergie</h2>
+  <div class="eff"><div class="eff-row"><span>Voiture à essence</span><div class="eff-bar" style="--v:0.21"><b>12 à 30 %</b></div></div><div class="eff-row"><span>Voiture électrique</span><div class="eff-bar" style="--v:0.66"><b>60 à 73 %</b></div></div></div>
+  <p class="names-lead" style="margin-top:18px">Selon le département américain de l'énergie, une voiture à essence n'utilise que 12 à 30 % de l'énergie de son carburant pour avancer : le reste part surtout en chaleur. Une voiture électrique envoie 60 à 73 % de l'énergie de sa batterie aux roues. Le meilleur moteur à essence de série annonce 41 %, selon Toyota, et seulement dans sa version hybride.</p>
+  <p class="sources">Sources : <a href="https://web.archive.org/web/20260103080051/https://www.fueleconomy.gov/feg/atv.shtml" rel="noopener">fueleconomy.gov — voitures à essence (copie archivée)</a> · <a href="https://web.archive.org/web/20260101134848/https://www.fueleconomy.gov/feg/atv-ev.shtml" rel="noopener">fueleconomy.gov — voitures électriques (copie archivée)</a> · <a href="https://global.toyota/en/detail/14384561" rel="noopener">Toyota — moteur Dynamic Force (2016)</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 28px">Le moteur électrique</h2>
+  <div class="why why-2">
+    <div><h3 style="margin:10px 0">Tout le couple dès l'arrêt</h3><p>La force maximale est disponible dès le démarrage, sans attendre que le moteur prenne des tours. D'où les départs très vifs.</p></div>
+    <div><h3 style="margin:10px 0">Pas de boîte à rapports</h3><p>Le moteur tourne très vite, jusqu'à 16 000 tr/min sur une Porsche Taycan : un seul rapport de réduction suffit le plus souvent. La Taycan est une exception, avec deux rapports à l'arrière.</p></div>
+    <div><h3 style="margin:10px 0">Des aimants, le plus souvent</h3><p>La plupart des voitures utilisent un moteur synchrone à aimants permanents, comme la Prius dès 1997. Le moteur à induction, sans aimants, est moins cher mais chauffe plus vite, selon Porsche.</p></div>
+    <div><h3 style="margin:10px 0">L'onduleur</h3><p>La batterie donne du courant continu. L'onduleur le transforme en courant alternatif et règle la vitesse et la force du moteur. C'est lui qui produit le petit sifflement aigu.</p></div>
+  </div>
+  <p class="sources">Sources : <a href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — les moteurs électriques expliqués</a> · <a href="https://global.toyota/en/detail/7905316" rel="noopener">Toyota — lancement de la Prius (1997)</a> · <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" rel="noopener">Département américain de l'énergie — la voiture électrique</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 28px">Le son : du silence imposé au son inventé</h2>
+  <div class="why why-2">
+    <div><h3 style="margin:10px 0">Pourquoi elle siffle</h3><p>Sans moteur à explosions pour le couvrir, on entend le moteur électrique, les engrenages et l'onduleur. Le sifflement monte avec la vitesse : c'est ce que vous entendez dans la démo.</p></div>
+    <div><h3 style="margin:10px 0">Un son obligatoire en Europe</h3><p>Depuis le 1er juillet 2019 pour les nouveaux modèles, et le 1er juillet 2021 pour toutes les voitures neuves, hybrides et électriques doivent émettre un son du démarrage jusqu'à environ 20 km/h, et en marche arrière. La loi demande un son « semblable » à celui d'un moteur thermique.</p></div>
+    <div><h3 style="margin:10px 0">Et aux États-Unis</h3><p>Le son est exigé même à l'arrêt quand une vitesse est engagée, et jusqu'à 30 km/h environ, pour toutes les voitures fabriquées depuis le 1er mars 2021. Toutes les voitures d'un même modèle et d'une même finition doivent avoir le même son.</p></div>
+    <div><h3 style="margin:10px 0">Des sons composés</h3><p>BMW a fait composer les sons de ses voitures électriques par Hans Zimmer, le compositeur de films. Porsche propose un « son sport électrique », et même, pour 2027, huit faux rapports de boîte sur la Taycan.</p></div>
+  </div>
+  <p class="sources">Sources : <a href="https://web.archive.org/web/20250924094448/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32014R0540" rel="noopener">Règlement européen 540/2014 (copie archivée)</a> · <a href="https://www.legislation.gov.uk/eur/2017/1576/annex/adopted" rel="noopener">Règlement européen 2017/1576, annexe sur le son</a> · <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.141" rel="noopener">Règle américaine FMVSS 141</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0331949EN" rel="noopener">BMW — Hans Zimmer (2021)</a> · <a href="https://newsroom.porsche.com/en/2026/products/porsche-model-year-innovations-taycan-42641.html" rel="noopener">Porsche — Taycan 2027</a> · <a href="https://doi.org/10.1177/00368504211005224" rel="noopener">Hua et al. 2021 — le bruit des voitures électriques</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 18px">La batterie</h2>
+  <p class="names-lead">Un litre d'essence contient environ 8,9 kWh d'énergie. Une batterie du même volume en contient environ sept fois moins, selon le département américain de l'énergie. Mais comme la voiture électrique gaspille beaucoup moins, l'écart d'autonomie est bien plus petit. En Europe, la norme Euro 7 exige qu'une batterie garde au moins 80 % de sa capacité pendant 5 ans ou 100 000 km.</p>
+  <p class="sources">Sources : <a href="https://afdc.energy.gov/fuels/properties" rel="noopener">Département américain de l'énergie — comparaison des carburants</a> · <a href="https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing" rel="noopener">EPA — énergie d'un gallon d'essence</a> · <a href="https://www.europarl.europa.eu/news/en/press-room/20231207IPR15740/euro-7-deal-on-new-eu-rules-to-reduce-road-transport-emissions" rel="noopener">Parlement européen — Euro 7 (2023)</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Nos moteurs et l'électricité</h2>
+  <ul class="name-list">
+      <li><b><a href="ecoboost.html">Ford 1.0 EcoBoost</a></b><span>Il existe en version hybride légère 48 volts.</span></li>
+      <li><b><a href="20b.html">Mazda rotatif</a></b><span>Le moteur rotatif revient en 2023 dans la MX-30, mais seulement pour produire de l'électricité.</span></li>
+      <li><b><a href="mezger.html">Porsche 6 à plat</a></b><span>Pas le Mezger lui-même, mais un cousin : depuis 2024, la 911 Carrera GTS a un 6 à plat hybride.</span></li>
+      <li><b><a href="13b-rew.html">Mazda 13B-REW</a></b><span>Le moteur électrique d'une Porsche Taycan tourne jusqu'à 16 000 tr/min : deux fois plus vite que la zone rouge de ce rotatif.</span></li>
+  </ul>
+  <p class="sources">Sources : <a href="https://newsroom.mazda.com/en/publicity/release/2023/202301/230113a.html" rel="noopener">Mazda — MX-30 R-EV (2023)</a> · <a href="https://newsroom.porsche.com/en_AE/2024/products/porsche-new-911-world-premiere-hybrid-36322.html" rel="noopener">Porsche — 911 T-Hybrid (2024)</a> · <a href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — les moteurs électriques expliqués</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Repères</h2>
+  <ol class="timeline">
+        <li><span class="year">1900</span><p>Le 14 avril, la Lohner-Porsche électrique est présentée à Paris. Porsche conçoit aussi une version hybride, la première hybride qui fonctionne selon la marque.</p></li>
+        <li><span class="year">1997</span><p>La Toyota Prius est vendue au Japon à partir du 10 décembre : la première hybride produite en grande série.</p></li>
+        <li><span class="year">1999</span><p>La Honda Insight hybride arrive le 1er novembre.</p></li>
+        <li><span class="year">2010</span><p>La Nissan Leaf électrique est vendue à partir du 20 décembre.</p></li>
+        <li><span class="year">2012</span><p>Les premières Tesla Model S sont livrées le 22 juin.</p></li>
+        <li><span class="year">2014</span><p>La Formule 1 passe aux moteurs hybrides : un V6 turbo de 1,6 litre et 120 kW électriques.</p></li>
+        <li><span class="year">2022</span><p>Fin février, Toyota a vendu 20 millions de voitures électrifiées depuis 1997.</p></li>
+        <li><span class="year">2025</span><p>Plus de 20 millions de voitures électriques et hybrides rechargeables vendues dans le monde, un quart des voitures neuves selon l'Agence internationale de l'énergie.</p></li>
+        <li><span class="year">2026</span><p>La Formule 1 donne jusqu'à 350 kW à la partie électrique, presque la moitié de la puissance.</p></li>
+  </ol>
+  <p class="sources">Sources : <a href="https://newsroom.porsche.com/en_AU/2024/history/porsche-wheel-hub-motor-development-electric-vehicle-38160.html" rel="noopener">Porsche — la Lohner-Porsche</a> · <a href="https://global.toyota/en/detail/7905316" rel="noopener">Toyota — la Prius (1997)</a> · <a href="https://global.honda/en/newsroom/worldnews/1999/4990906c.html" rel="noopener">Honda — l'Insight (1999)</a> · <a href="https://global.nissannews.com/en/releases/101203-01-e" rel="noopener">Nissan — la Leaf (2010)</a> · <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/IR/Q2_2012_Shareholder_Letter_Final" rel="noopener">Tesla — lettre aux actionnaires, 2e trimestre 2012</a> · <a href="https://www.fia.com/sites/default/files/news/files/FIA-leaflet-2014-A5-light.pdf" rel="noopener">FIA — moteurs de 2014</a> · <a href="https://global.toyota/en/company/profile/production-sales-figures/202202.html" rel="noopener">Toyota — ventes, février 2022</a> · <a href="https://www.iea.org/reports/global-ev-outlook-2026/executive-summary" rel="noopener">AIE — Global EV Outlook 2026</a> · <a href="https://www.formula1.com/en/latest/article/fia-world-motor-sport-council-approves-power-unit-regulations-for.495Jt6I1pAAsytVVYjz2Z5" rel="noopener">Formule 1 — moteurs de 2026</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 18px">2035 : ce que dit la loi (au 16 décembre 2026)</h2>
+  <p class="names-lead">Ce n'est pas une interdiction du moteur à essence en tant que telle : la loi européenne en vigueur demande que les voitures neuves vendues en 2035 émettent en moyenne 100 % de CO2 en moins qu'en 2021. En décembre 2025, la Commission a proposé de ramener l'objectif à 90 %. Le 15 décembre 2026, le Parlement a voté pour 95 %, avec des compensations possibles. Les États membres doivent encore donner leur avis : la règle finale n'est pas fixée.</p>
+  <p class="sources">Sources : <a href="https://www.europarl.europa.eu/news/en/press-room/20230210IPR74715/fit-for-55-zero-co2-emissions-for-new-cars-and-vans-in-2035" rel="noopener">Parlement européen — la règle de 2035 (2023)</a> · <a href="https://trimis.ec.europa.eu/news/automotive-package" rel="noopener">Commission européenne — proposition de 2025</a> · <a href="https://www.electrive.com/2026/12/15/eu-parliament-to-permit-new-combustion-engine-vehicles-post-2035/" rel="noopener">electrive — le vote du 15 décembre 2026</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="more">
+    <h3>Ce qu'on sait moins</h3>
+    <ul>
+      <li><b>La Prius de 1997 avait déjà tout</b><span>Un moteur à aimants permanents et une transmission faite d'un seul train planétaire. <a class="src" href="https://global.toyota/en/detail/7889139" rel="noopener">Toyota — le système hybride (1997)</a></span></li>
+      <li><b>Plus de 50 % en Formule 1</b><span>En 2017, le groupe hybride de Mercedes a dépassé 50 % de rendement au banc d'essai. C'est tout le système avec la récupération de chaleur, pas un moteur de route. <a class="src" href="https://www.motorsport.com/f1/news/mercedes-f1-engine-hits-new-benchmark-on-dyno-952330/" rel="noopener">Motorsport.com — Mercedes (2017)</a></span></li>
+      <li><b>1 kg d'hydrogène</b><span>Il contient à peu près autant d'énergie qu'un gallon d'essence, soit 3,8 litres. <a class="src" href="https://afdc.energy.gov/fuels/properties" rel="noopener">Département américain de l'énergie — comparaison des carburants</a></span></li>
+      <li><b>12 000 N·m, vraiment ?</b><span>Le chiffre de la Taycan est mesuré aux roues, après la démultiplication. Ses moteurs donnent 440 et 610 N·m. <a class="src" href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — les moteurs électriques expliqués</a></span></li>
+      <li><b>800 volts, venus du Mans</b><span>La Taycan a été la première voiture à passer à 800 volts, une technique de la Porsche 919 Hybrid de course. <a class="src" href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — les moteurs électriques expliqués</a></span></li>
+      <li><b>Tesla a changé d'avis</b><span>Les premières Model S avaient un moteur à induction. La Model 3 est passée aux aimants permanents. <a class="src" href="https://electrek.co/2018/02/27/tesla-model-3-motor-designer-permanent-magnet-motor/" rel="noopener">Electrek — le moteur de la Model 3 (2018)</a></span></li>
+    </ul>
+  </div>
+  <div class="papers">
+    <h3>Pour aller plus loin</h3>
+    <p class="lead">Deux articles sur le son, un sur le rendement, un sur l'hybride de Toyota. Les trois premiers sont gratuits.</p>
+    <ol>
+      <li><a href="https://doi.org/10.1016/j.trf.2010.11.007" rel="noopener">A pilot study of pedestrians with visual impairments detecting traffic gaps and surges containing hybrid vehicles</a><span class="meta">R. Wall Emerson, K. Naghshineh, J. Hapeman, W. Wiener · Transportation Research Part F 14(2), 2011</span><span class="what">Des piétons aveugles ont du mal à entendre arriver une hybride à petite vitesse : la raison d'être du son obligatoire. Gratuit (PMC).</span></li>
+      <li><a href="https://doi.org/10.1177/00368504211005224" rel="noopener">Recent progress in battery electric vehicle noise, vibration, and harshness</a><span class="meta">X. Hua, A. Thomas, K. Shultis · Science Progress 104(1), 2021</span><span class="what">Pourquoi une voiture électrique siffle : moteur, engrenages et onduleur. Gratuit.</span></li>
+      <li><a href="https://doi.org/10.1016/j.triboint.2019.03.024" rel="noopener">The impact of tribology on energy use and CO2 emission globally and in combustion engine and electric cars</a><span class="meta">K. Holmberg, A. Erdemir · Tribology International 135, 2019</span><span class="what">Où part l'énergie dans une voiture thermique et dans une électrique. Copie gratuite sur OSTI.</span></li>
+      <li><a href="https://doi.org/10.4271/2004-01-0064" rel="noopener">Development of New-Generation Hybrid System THS II</a><span class="meta">K. Muta, M. Yamazaki, J. Tokieda (Toyota) · SAE 2004-01-0064, 2004</span><span class="what">Le système hybride de la deuxième Prius, par Toyota. Payant.</span></li>
+    </ol>
+  </div>
+  <p class="names-note">Les mots techniques (onduleur, hybride léger, freinage régénératif…) sont aussi expliqués sur la page <a href="pieces.html">Les pièces</a>.</p>
+</section>
+</main>
+
+<footer>
+  <span>Firing Order — un projet DevDynamics</span>
+  <nav class="foot-links" aria-label="Informations légales"><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+<script src="../assets/engine-audio.js?v=40e11bd2"></script>
+<script src="../assets/page-electric.js?v=dee548a1"></script>
+</body>
+</html>

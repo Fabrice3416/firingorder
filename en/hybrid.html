@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid and electric: what changes — Firing Order</title>
+<meta name="description" content="Mild hybrid, plug-in hybrid, electric: what changes compared with a petrol engine, with a demo to listen to, the artificial sound required by law and checked figures.">
+<link rel="canonical" href="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<link rel="alternate" hreflang="fr" href="https://firingorder.dev-dynamics.org/fr/hybride.html">
+<link rel="alternate" hreflang="en" href="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<link rel="alternate" hreflang="x-default" href="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Order">
+<meta property="og:title" content="Hybrid and electric: what changes — Firing Order">
+<meta property="og:description" content="Mild hybrid, plug-in hybrid, electric: what changes compared with a petrol engine, with a demo to listen to, the artificial sound required by law and checked figures.">
+<meta property="og:url" content="https://firingorder.dev-dynamics.org/en/hybrid.html">
+<meta property="og:image" content="https://firingorder.dev-dynamics.org/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firing Order — every engine has its own voice">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111316">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preload" href="../assets/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=f74cc14b">
+<link rel="stylesheet" href="../assets/style.css?v=1de59aa5">
+</head>
+<body>
+
+<body>
+
+<header class="bar">
+  <a class="mark" href="index.html">Firing<span>/</span>Order</a>
+  <nav class="nav" aria-label="Main navigation"><a href="index.html#engines">Engines</a><a href="parts.html">The parts</a><a href="index.html#sound">The sound</a></nav>
+  <div class="lang"><a href="../fr/hybride.html" hreflang="fr">FR</a><a href="hybrid.html" aria-current="true" hreflang="en">EN</a></div>
+</header>
+
+<main>
+<section class="section names-head">
+  <div class="eyebrow">Beyond pistons</div>
+  <h1 style="margin:14px 0 18px">Hybrid and electric: <em>what changes</em></h1>
+  <p class="names-lead">An electric car has no pistons, no valves and no multi-speed gearbox. A hybrid keeps its petrol engine, but gives it less work. Try the three cars below with the same throttle, then read what really changes.</p>
+</section>
+
+<section class="section" style="padding-top:0" id="demo">
+  <h2 style="margin:0 0 24px">Three cars, one throttle</h2>
+  <div class="ev-lab" id="ev-lab" data-mode="electric">
+    <div class="ev-left">
+      <div class="seg ev-cars" role="group" aria-label="Three cars, one throttle"><button type="button" data-car="petrol" aria-pressed="false">Petrol</button><button type="button" data-car="hybrid" aria-pressed="false">Hybrid</button><button type="button" data-car="electric" aria-pressed="true">Electric</button></div>
+      <svg class="ev-diagram" viewBox="0 0 400 230" role="img" aria-label="Three cars, one throttle">
+      <path data-flow="tank" d="M92 37 H132"/>
+      <path data-flow="ice" d="M232 37 H300 V96"/>
+      <path data-flow="gen" d="M182 54 V86"/>
+      <path data-flow="batt" d="M92 187 H132"/>
+      <path data-flow="motor" d="M232 187 H300 V132"/>
+      <path data-flow="gen" d="M182 120 V170"/>
+      <g class="node n-tank"><rect x="8" y="20" width="84" height="34"/><text x="50.0" y="42">Fuel</text></g><g class="node n-ice"><rect x="132" y="20" width="100" height="34"/><text x="182.0" y="42">Engine</text></g><g class="node n-gen"><rect x="132" y="86" width="100" height="34"/><text x="182.0" y="108">Generator</text></g>
+      <g class="node n-batt"><rect x="8" y="170" width="84" height="34"/><text x="50.0" y="192">Battery</text></g><g class="node n-motor"><rect x="132" y="170" width="100" height="34"/><text x="182.0" y="192">E-motor</text></g><g class="node n-wheels"><rect x="262" y="96" width="80" height="34"/><text x="302.0" y="118">Wheels</text></g>
+    </svg>
+      <p class="ev-flow" id="ev-flow" aria-live="polite"></p>
+    </div>
+    <div class="ev-right">
+      <button type="button" class="btn" id="ev-start">Start</button>
+      <div id="ev-gas" class="pedal" role="slider" tabindex="0" aria-label="Throttle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %"><span class="pedal-fill"></span><span class="pedal-txt">Throttle</span><span class="pedal-pct">0 %</span></div>
+      <p class="pedal-hint">Press the bar: further right, more power. Release to lift off: the hybrid and the electric car then recharge their battery.</p>
+      <div class="ev-reads"><span>Speed</span><b id="ev-speed">0 km/h</b><span>Electric motor</span><b id="ev-motor">—</b><span>Petrol engine</span><b id="ev-engine">—</b></div>
+      <div><span class="ev-reads">Battery</span><div class="ev-soc" id="ev-soc"><span>60 %</span></div></div>
+      <button type="button" class="btn ghost" id="ev-avas" aria-pressed="true">Pedestrian sound (required)</button>
+      <p class="ev-note" id="ev-note"></p>
+      <p class="ev-note">Simplified demo: the sounds are computed live, not recorded, and the car's figures are approximate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">The families, from most petrol to most electric</h2>
+  <ol class="gripes">
+      <li><b>Mild hybrid</b><span>A small electric motor helps the petrol engine and lets it switch off at the lights. It cannot move the car on its own. The Ford 1.0 EcoBoost has had a 48-volt version. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" rel="noopener">→</a></span></li>
+      <li><b>Full hybrid</b><span>Bigger battery and motor: the car can run on electricity for short distances, at low speed. You don't plug it in: it charges itself when braking and from the engine. <a href="https://afdc.energy.gov/vehicles/electric-basics-hev" rel="noopener">→</a></span></li>
+      <li><b>Power-split hybrid</b><span>The Prius system: a planetary gear set shares the engine's force between the wheels and a generator. The whole thing replaces the gearbox. That is what the Hybrid mode above simulates. <a href="https://global.toyota/en/detail/7889139" rel="noopener">→</a></span></li>
+      <li><b>Plug-in hybrid</b><span>A bigger battery you charge from a socket: from a few dozen to about a hundred kilometers on electricity. Never plugged in, it uses about as much fuel as a normal hybrid. <a href="https://afdc.energy.gov/vehicles/electric-basics-phev" rel="noopener">→</a></span></li>
+      <li><b>Range extender</b><span>The petrol engine never drives the wheels: it only makes electricity. That is how Mazda brought its rotary engine back in 2023. <a href="https://newsroom.mazda.com/en/publicity/release/2023/202301/230113a.html" rel="noopener">→</a></span></li>
+      <li><b>Electric</b><span>Only an electric motor and a big battery, charged from a socket. No fuel tank, no exhaust pipe. <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" rel="noopener">→</a></span></li>
+      <li><b>Hydrogen (fuel cell)</b><span>An electric motor fed by a cell that makes electricity from hydrogen, plus a small battery. <a href="https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work" rel="noopener">→</a></span></li>
+  </ol>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Where the energy goes</h2>
+  <div class="eff"><div class="eff-row"><span>Petrol car</span><div class="eff-bar" style="--v:0.21"><b>12 to 30%</b></div></div><div class="eff-row"><span>Electric car</span><div class="eff-bar" style="--v:0.66"><b>60 to 73%</b></div></div></div>
+  <p class="names-lead" style="margin-top:18px">According to the US Department of Energy, a petrol car uses only 12 to 30% of its fuel's energy to move: the rest is lost, mostly as heat. An electric car sends 60 to 73% of its battery's energy to the wheels. The best production petrol engine claims 41%, according to Toyota, and only in its hybrid version.</p>
+  <p class="sources">Sources: <a href="https://web.archive.org/web/20260103080051/https://www.fueleconomy.gov/feg/atv.shtml" rel="noopener">fueleconomy.gov — petrol cars (archived copy)</a> · <a href="https://web.archive.org/web/20260101134848/https://www.fueleconomy.gov/feg/atv-ev.shtml" rel="noopener">fueleconomy.gov — electric cars (archived copy)</a> · <a href="https://global.toyota/en/detail/14384561" rel="noopener">Toyota — Dynamic Force engine (2016)</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 28px">The electric motor</h2>
+  <div class="why why-2">
+    <div><h3 style="margin:10px 0">All the torque from standstill</h3><p>Maximum force is there from the very start, with no wait for the revs to build. Hence the very quick launches.</p></div>
+    <div><h3 style="margin:10px 0">No multi-speed gearbox</h3><p>The motor spins very fast, up to 16,000 rpm in a Porsche Taycan: a single reduction gear is usually enough. The Taycan is an exception, with two gears at the rear.</p></div>
+    <div><h3 style="margin:10px 0">Usually magnets</h3><p>Most cars use a permanent-magnet synchronous motor, as the Prius did in 1997. The induction motor, with no magnets, is cheaper but overheats more easily, according to Porsche.</p></div>
+    <div><h3 style="margin:10px 0">The inverter</h3><p>The battery supplies direct current. The inverter turns it into alternating current and controls the motor's speed and force. It makes the thin high-pitched whistle.</p></div>
+  </div>
+  <p class="sources">Sources: <a href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — electric motors explained</a> · <a href="https://global.toyota/en/detail/7905316" rel="noopener">Toyota — Prius launch (1997)</a> · <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" rel="noopener">US Department of Energy — the electric car</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 28px">Sound: from enforced silence to designed sound</h2>
+  <div class="why why-2">
+    <div><h3 style="margin:10px 0">Why it whines</h3><p>With no combustion engine to cover them, you hear the electric motor, the gears and the inverter. The whine rises with speed: that is what you hear in the demo.</p></div>
+    <div><h3 style="margin:10px 0">A required sound in Europe</h3><p>Since 1 July 2019 for new models, and 1 July 2021 for all new cars, hybrids and electric cars must make a sound from start-up to about 20 km/h, and in reverse. The law asks for a sound "similar" to a combustion engine's.</p></div>
+    <div><h3 style="margin:10px 0">And in the US</h3><p>The sound is required even at standstill with a gear engaged, and up to about 30 km/h, on all cars made since 1 March 2021. Every car of the same model and trim must have the same sound.</p></div>
+    <div><h3 style="margin:10px 0">Composed sounds</h3><p>BMW had its electric cars' sounds composed by Hans Zimmer, the film composer. Porsche offers an "Electric Sport Sound" and, for 2027, even eight simulated gears in the Taycan.</p></div>
+  </div>
+  <p class="sources">Sources: <a href="https://web.archive.org/web/20250924094448/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32014R0540" rel="noopener">EU Regulation 540/2014 (archived copy)</a> · <a href="https://www.legislation.gov.uk/eur/2017/1576/annex/adopted" rel="noopener">EU Regulation 2017/1576, sound annex</a> · <a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.141" rel="noopener">US rule FMVSS 141</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0331949EN" rel="noopener">BMW — Hans Zimmer (2021)</a> · <a href="https://newsroom.porsche.com/en/2026/products/porsche-model-year-innovations-taycan-42641.html" rel="noopener">Porsche — 2027 Taycan</a> · <a href="https://doi.org/10.1177/00368504211005224" rel="noopener">Hua et al. 2021 — electric car noise</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 18px">The battery</h2>
+  <p class="names-lead">A liter of petrol holds about 8.9 kWh of energy. A battery of the same volume holds about seven times less, according to the US Department of Energy. But because the electric car wastes far less, the range gap is much smaller. In Europe, the Euro 7 standard requires a battery to keep at least 80% of its capacity for 5 years or 100,000 km.</p>
+  <p class="sources">Sources: <a href="https://afdc.energy.gov/fuels/properties" rel="noopener">US Department of Energy — fuel properties</a> · <a href="https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing" rel="noopener">EPA — energy in a gallon of petrol</a> · <a href="https://www.europarl.europa.eu/news/en/press-room/20231207IPR15740/euro-7-deal-on-new-eu-rules-to-reduce-road-transport-emissions" rel="noopener">European Parliament — Euro 7 (2023)</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Our engines and electricity</h2>
+  <ul class="name-list">
+      <li><b><a href="ecoboost.html">Ford 1.0 EcoBoost</a></b><span>It comes as a 48-volt mild hybrid.</span></li>
+      <li><b><a href="20b.html">Mazda rotary</a></b><span>The rotary engine came back in 2023 in the MX-30, but only to make electricity.</span></li>
+      <li><b><a href="mezger.html">Porsche flat-six</a></b><span>Not the Mezger itself, but a cousin: since 2024 the 911 Carrera GTS has a hybrid flat-six.</span></li>
+      <li><b><a href="13b-rew.html">Mazda 13B-REW</a></b><span>A Porsche Taycan's electric motor spins up to 16,000 rpm: twice as fast as this rotary's redline.</span></li>
+  </ul>
+  <p class="sources">Sources: <a href="https://newsroom.mazda.com/en/publicity/release/2023/202301/230113a.html" rel="noopener">Mazda — MX-30 R-EV (2023)</a> · <a href="https://newsroom.porsche.com/en_AE/2024/products/porsche-new-911-world-premiere-hybrid-36322.html" rel="noopener">Porsche — 911 T-Hybrid (2024)</a> · <a href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — electric motors explained</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 24px">Milestones</h2>
+  <ol class="timeline">
+        <li><span class="year">1900</span><p>On April 14, the electric Lohner-Porsche is shown in Paris. Porsche also designs a hybrid version, the first working hybrid according to the brand.</p></li>
+        <li><span class="year">1997</span><p>The Toyota Prius goes on sale in Japan on December 10: the first mass-produced hybrid.</p></li>
+        <li><span class="year">1999</span><p>The Honda Insight hybrid arrives on November 1.</p></li>
+        <li><span class="year">2010</span><p>The electric Nissan Leaf goes on sale on December 20.</p></li>
+        <li><span class="year">2012</span><p>The first Tesla Model S cars are delivered on June 22.</p></li>
+        <li><span class="year">2014</span><p>Formula 1 switches to hybrid engines: a 1.6-liter turbo V6 and 120 kW of electric power.</p></li>
+        <li><span class="year">2022</span><p>By the end of February, Toyota has sold 20 million electrified cars since 1997.</p></li>
+        <li><span class="year">2025</span><p>More than 20 million electric and plug-in hybrid cars sold worldwide, a quarter of new cars according to the International Energy Agency.</p></li>
+        <li><span class="year">2026</span><p>Formula 1 gives up to 350 kW to the electric side, nearly half the power.</p></li>
+  </ol>
+  <p class="sources">Sources: <a href="https://newsroom.porsche.com/en_AU/2024/history/porsche-wheel-hub-motor-development-electric-vehicle-38160.html" rel="noopener">Porsche — the Lohner-Porsche</a> · <a href="https://global.toyota/en/detail/7905316" rel="noopener">Toyota — the Prius (1997)</a> · <a href="https://global.honda/en/newsroom/worldnews/1999/4990906c.html" rel="noopener">Honda — the Insight (1999)</a> · <a href="https://global.nissannews.com/en/releases/101203-01-e" rel="noopener">Nissan — the Leaf (2010)</a> · <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/IR/Q2_2012_Shareholder_Letter_Final" rel="noopener">Tesla — Q2 2012 shareholder letter</a> · <a href="https://www.fia.com/sites/default/files/news/files/FIA-leaflet-2014-A5-light.pdf" rel="noopener">FIA — 2014 power units</a> · <a href="https://global.toyota/en/company/profile/production-sales-figures/202202.html" rel="noopener">Toyota — sales, February 2022</a> · <a href="https://www.iea.org/reports/global-ev-outlook-2026/executive-summary" rel="noopener">IEA — Global EV Outlook 2026</a> · <a href="https://www.formula1.com/en/latest/article/fia-world-motor-sport-council-approves-power-unit-regulations-for.495Jt6I1pAAsytVVYjz2Z5" rel="noopener">Formula 1 — 2026 power units</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <h2 style="margin:0 0 18px">2035: what the law says (as of 16 December 2026)</h2>
+  <p class="names-lead">It is not a ban on petrol engines as such: the EU law in force asks that new cars sold in 2035 emit on average 100% less CO2 than in 2021. In December 2025 the Commission proposed lowering the target to 90%. On 15 December 2026 the Parliament voted for 95%, with possible offsets. The member states still have to give their view: the final rule is not settled.</p>
+  <p class="sources">Sources: <a href="https://www.europarl.europa.eu/news/en/press-room/20230210IPR74715/fit-for-55-zero-co2-emissions-for-new-cars-and-vans-in-2035" rel="noopener">European Parliament — the 2035 rule (2023)</a> · <a href="https://trimis.ec.europa.eu/news/automotive-package" rel="noopener">European Commission — 2025 proposal</a> · <a href="https://www.electrive.com/2026/12/15/eu-parliament-to-permit-new-combustion-engine-vehicles-post-2035/" rel="noopener">electrive — the vote of 15 December 2026</a></p>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="more">
+    <h3>Lesser-known facts</h3>
+    <ul>
+      <li><b>The 1997 Prius already had it all</b><span>A permanent-magnet motor and a transmission made of a single planetary gear set. <a class="src" href="https://global.toyota/en/detail/7889139" rel="noopener">Toyota — the hybrid system (1997)</a></span></li>
+      <li><b>Over 50% in Formula 1</b><span>In 2017, Mercedes's hybrid power unit passed 50% efficiency on the test bench. That is the whole system with heat recovery, not a road engine. <a class="src" href="https://www.motorsport.com/f1/news/mercedes-f1-engine-hits-new-benchmark-on-dyno-952330/" rel="noopener">Motorsport.com — Mercedes (2017)</a></span></li>
+      <li><b>1 kg of hydrogen</b><span>It holds about as much energy as a gallon (3.8 liters) of petrol. <a class="src" href="https://afdc.energy.gov/fuels/properties" rel="noopener">US Department of Energy — fuel properties</a></span></li>
+      <li><b>12,000 N·m, really?</b><span>The Taycan's figure is measured at the wheels, after the gearing. Its motors give 440 and 610 N·m. <a class="src" href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — electric motors explained</a></span></li>
+      <li><b>800 volts, from Le Mans</b><span>The Taycan was the first car to go to 800 volts, a technology from the Porsche 919 Hybrid race car. <a class="src" href="https://newsroom.porsche.com/it_CH/2021/innovation/porsche-electric-motors-taycan-high-voltage-christophorus-398-23809.html" rel="noopener">Porsche — electric motors explained</a></span></li>
+      <li><b>Tesla changed its mind</b><span>The first Model S had an induction motor. The Model 3 moved to permanent magnets. <a class="src" href="https://electrek.co/2018/02/27/tesla-model-3-motor-designer-permanent-magnet-motor/" rel="noopener">Electrek — the Model 3 motor (2018)</a></span></li>
+    </ul>
+  </div>
+  <div class="papers">
+    <h3>Further reading</h3>
+    <p class="lead">Two papers on sound, one on efficiency, one on Toyota's hybrid. The first three are free.</p>
+    <ol>
+      <li><a href="https://doi.org/10.1016/j.trf.2010.11.007" rel="noopener">A pilot study of pedestrians with visual impairments detecting traffic gaps and surges containing hybrid vehicles</a><span class="meta">R. Wall Emerson, K. Naghshineh, J. Hapeman, W. Wiener · Transportation Research Part F 14(2), 2011</span><span class="what">Blind pedestrians struggle to hear a hybrid coming at low speed: the reason for the required sound. Free (PMC).</span></li>
+      <li><a href="https://doi.org/10.1177/00368504211005224" rel="noopener">Recent progress in battery electric vehicle noise, vibration, and harshness</a><span class="meta">X. Hua, A. Thomas, K. Shultis · Science Progress 104(1), 2021</span><span class="what">Why an electric car whines: motor, gears and inverter. Free.</span></li>
+      <li><a href="https://doi.org/10.1016/j.triboint.2019.03.024" rel="noopener">The impact of tribology on energy use and CO2 emission globally and in combustion engine and electric cars</a><span class="meta">K. Holmberg, A. Erdemir · Tribology International 135, 2019</span><span class="what">Where the energy goes in a combustion car and in an electric one. Free copy on OSTI.</span></li>
+      <li><a href="https://doi.org/10.4271/2004-01-0064" rel="noopener">Development of New-Generation Hybrid System THS II</a><span class="meta">K. Muta, M. Yamazaki, J. Tokieda (Toyota) · SAE 2004-01-0064, 2004</span><span class="what">The second Prius's hybrid system, by Toyota. Paywalled.</span></li>
+    </ol>
+  </div>
+  <p class="names-note">The technical words (inverter, mild hybrid, regenerative braking…) are also explained on the page <a href="parts.html">The parts</a>.</p>
+</section>
+</main>
+
+<footer>
+  <span>Firing Order — a DevDynamics project</span>
+  <nav class="foot-links" aria-label="Legal information"><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a><button type="button" class="linklike" data-consent-open>Cookies</button></nav>
+</footer>
+
+<script src="../assets/config.js?v=3525a0bb"></script>
+<script src="../assets/consent.js?v=8f60070a"></script>
+<script src="../assets/engine-audio.js?v=40e11bd2"></script>
+<script src="../assets/page-electric.js?v=dee548a1"></script>
+</body>
+</html>
