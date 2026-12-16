@@ -1,4 +1,4 @@
-# Ford 5.0 Coyote V8 (Mustang GT). Facts checked 15 Dec 2026 (Ford Performance technical reference and crate-engine sheets, Ford releases,
+# Ford 5.0 Coyote V8 (Mustang GT). Facts checked 15 Dec 2026 (Ford Performance technical reference and crate-engine sheets, Ford releases, Re-checked 16 Dec 2026: Lyman class certification pending.
 # Ford Europe spec sheets, NHTSA bulletins and recalls, EPA data; no Wikipedia).
 # Firing order 1-5-4-8-6-3-7-2: four Ford documents (Gen 1-3). Ford numbering (1-4 right bank) only from specialists: the 3D maps it to the model.
 # Not shown because unsourced: Gen 1-2 bore liners, Gen 4 firing order, "Road Runner"/"Voodoo" as Ford names, Mustang oil-burning TSB (F-150 only).
@@ -30,6 +30,7 @@ R455 = "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V455-6934.pdf"
 W16 = "https://www.wardsauto.com/news/archive-wards-ford-s-5-2l-high-revving-masterpiece/788514/"
 CD = "https://www.caranddriver.com/ford/mustang-2024"
 HAL = "https://support.haltech.com/portal/en/kb/articles/coyote-engine"
+LYMAN = "https://www.courtlistener.com/docket/29086693/lyman-v-ford-motor-company/"
 PAPERS = [("https://doi.org/10.4271/2019-01-5003", "Variable Cam Timing (VCT) Knock Root Cause Analysis and Failure Mode Prevention", "M. Moetakef, D. Paul, G. Festag (Ford) · SAE 2019-01-5003, 2019",
            "Un bruit de calage variable sur un V8 Ford, et sa cause. L'article ne nomme pas le moteur. Payant.", "A variable cam timing noise on a Ford V8, and its cause. The paper does not name the engine. Paywalled."),
           ("https://doi.org/10.1115/ICES2006-1391", "Thermal Spraying of Aluminium Cylinder Bores by the Ford PTWA Spray Process", "C. Verpoort, W. Blume, R. Ehrenpreis et al. (Ford) · ASME ICES 2006",
@@ -59,7 +60,7 @@ C = {
        ("Les tours", "Jusqu'à 7 500 tr/min", "Ses quatre arbres à cames et ses 32 soupapes lui permettent de monter haut. La zone rouge est passée de 6 500 tr/min sur l'ancien 5.0 à 7 000, puis 7 500 depuis 2018."),
        ("La progression", "De 412 à 500 ch", "Sans turbo et avec à peu près la même cylindrée : 412 ch en 2011, 460 en 2018, 500 pour la Mustang Dark Horse de 2024 (chiffres américains).")],
   gripes=[("Le tic-tac après la vidange", "Un bruit de machine à écrire au ralenti, moteur chaud. Ford dit aux garages que c'est « une caractéristique de fonctionnement » du 5.0, sans danger, et qu'il ne faut rien réparer. Ford n'en donne pas la cause."),
-          ("L'huile sur les F-150", "Sur les pick-up F-150 de 2018 à 2020, Ford a reconnu une consommation d'huile anormale et changé le logiciel et la jauge. Une action en justice est en cours. Aucun bulletin de ce type n'a été trouvé pour la Mustang."),
+          ("L'huile sur les F-150", "Sur les pick-up F-150 de 2018 à 2020, Ford a reconnu une consommation d'huile anormale et changé le logiciel et la jauge. Une action en justice est toujours en cours au Michigan : en décembre 2026, le juge devait encore décider si elle peut être jugée comme action de groupe. Aucun bulletin de ce type n'a été trouvé pour la Mustang."),
           ("Gourmand", "Entre 11,2 et 12,1 L/100 km en Europe sur la Mustang de 2018. Car and Driver a vu environ 13 L/100 km avec la Dark Horse, la plus gourmande de la gamme selon le magazine."),
           ("Quelques rappels", "Le plus important : en 2025, une pompe à essence pouvant lâcher et caler le moteur, sur des Mustang 5.0 de 2021 et 2022."),
           ("La boîte manuelle, pas le moteur", "Les plaintes sur la boîte manuelle des premières Mustang ont fait l'objet d'une enquête américaine, close sans rappel. Le moteur n'était pas en cause.")],
@@ -71,7 +72,7 @@ C = {
             ("2022", "Le 15 décembre, Ford annonce la quatrième génération, avec deux papillons d'admission : 480 ch, et 500 ch pour la Dark Horse.")],
   sources=[(CTR, "Ford Performance — référence technique 2011-2019"), (A50SC, "Ford Racing — fiche du moteur 2011"), (A50NAB, "Ford Performance — fiche du moteur 2018"), (G4, "Ford — moteur de 4e génération"), (F09, "Ford — annonce du 5.0, 2009 (copie)"), (F150, "Ford — le F-150, 2010 (copie)"), (BOSS, "Ford — la Boss 302 (copie)"),
            (GT350, "Ford — la Shelby GT350" + AC), (F17, "Ford — la Mustang GT 2018" + AC), (GT500, "Ford — la Shelby GT500" + AC), (F22, "Ford — la Mustang 2024" + AC), (FEU15, "Ford Europe — arrivée en Europe" + AC), (FEU18, "Ford Europe — fiche 2018" + AC), (FEU22, "Ford Europe — fiche 2022" + AC), (ADAC, "ADAC — fiche Mustang GT (allemand)"),
-           (TICK, "Ford — note sur le tic-tac, 2024 (NHTSA)"), (OIL, "Ford — bulletin huile F-150 (NHTSA)"), (R455, "NHTSA — rappel 25V-455"), (W16, "WardsAuto — le 5.2 de la GT350"), (CD, "Car and Driver — Mustang 2024"), (HAL, "Haltech — le Coyote")],
+           (TICK, "Ford — note sur le tic-tac, 2024 (NHTSA)"), (OIL, "Ford — bulletin huile F-150 (NHTSA)"), (LYMAN, "CourtListener — le procès Lyman contre Ford"), (R455, "NHTSA — rappel 25V-455"), (W16, "WardsAuto — le 5.2 de la GT350"), (CD, "Car and Driver — Mustang 2024"), (HAL, "Haltech — le Coyote")],
   facts=[("Un nom venu d'un hall d'entrée", "Pendant le développement, les ingénieurs passaient chaque jour devant un V8 de course Coyote d'Indianapolis exposé dans le hall. Ford n'en dit pas plus sur le nom.", F09, "Ford — annonce du 5.0, 2009 (copie)"),
          ("Deux injecteurs par cylindre", "Depuis 2018, chaque cylindre a un injecteur dans le conduit d'admission et un autre directement dans la chambre. Le taux de compression passe de 11 à 12.", F17, "Ford — la Mustang GT 2018" + AC),
          ("Des cylindres sans chemise", "Depuis 2018, l'intérieur des cylindres est recouvert d'une couche de métal projeté, une technique reprise de la Shelby GT350.", CTR, "Ford Performance — référence technique"),
@@ -106,7 +107,7 @@ C = {
        ("The revs", "Up to 7,500 rpm", "Its four camshafts and 32 valves let it rev high. The redline went from 6,500 rpm on the old 5.0 to 7,000, then 7,500 from 2018."),
        ("The progress", "From 412 to 500 hp", "With no turbo and about the same displacement: 412 hp in 2011, 460 in 2018, 500 for the 2024 Mustang Dark Horse (US figures).")],
   gripes=[("The tick after an oil change", "A typewriter noise at idle once the engine is warm. Ford tells dealers it is \"an operating characteristic\" of the 5.0, harmless, and that no repair should be attempted. Ford does not give the cause."),
-          ("Oil on the F-150s", "On 2018-2020 F-150 pickups, Ford acknowledged abnormal oil use and changed the software and the dipstick. A lawsuit is under way. No such bulletin was found for the Mustang."),
+          ("Oil on the F-150s", "On 2018-2020 F-150 pickups, Ford acknowledged abnormal oil use and changed the software and the dipstick. A lawsuit is still pending in Michigan: in December 2026, the judge had yet to decide whether it can go ahead as a class action. No such bulletin was found for the Mustang."),
           ("Thirsty", "Between 11.2 and 12.1 L/100 km in Europe for the 2018 Mustang. Car and Driver saw 18 mpg with the Dark Horse, the thirstiest of the range according to the magazine."),
           ("A few recalls", "The main one: in 2025, a fuel pump that could fail and stall the engine, on some 2021-2022 Mustang 5.0s."),
           ("The manual gearbox, not the engine", "Complaints about early Mustangs' manual gearbox led to a US investigation, closed with no recall. The engine was not involved.")],
@@ -118,7 +119,7 @@ C = {
             ("2022", "On December 15, Ford announces the fourth generation, with two throttle bodies: 480 hp, and 500 hp for the Dark Horse.")],
   sources=[(CTR, "Ford Performance — 2011-2019 technical reference"), (A50SC, "Ford Racing — 2011 engine sheet"), (A50NAB, "Ford Performance — 2018 engine sheet"), (G4, "Ford — fourth-generation engine"), (F09, "Ford — 5.0 announcement, 2009 (copy)"), (F150, "Ford — the F-150, 2010 (copy)"), (BOSS, "Ford — the Boss 302 (copy)"),
            (GT350, "Ford — the Shelby GT350" + AA), (F17, "Ford — the 2018 Mustang GT" + AA), (GT500, "Ford — the Shelby GT500" + AA), (F22, "Ford — the 2024 Mustang" + AA), (FEU15, "Ford of Europe — arrival in Europe" + AA), (FEU18, "Ford of Europe — 2018 data" + AA), (FEU22, "Ford of Europe — 2022 data" + AA), (ADAC, "ADAC — Mustang GT data (German)"),
-           (TICK, "Ford — note on the tick, 2024 (NHTSA)"), (OIL, "Ford — F-150 oil bulletin (NHTSA)"), (R455, "NHTSA — recall 25V-455"), (W16, "WardsAuto — the GT350's 5.2"), (CD, "Car and Driver — 2024 Mustang"), (HAL, "Haltech — the Coyote")],
+           (TICK, "Ford — note on the tick, 2024 (NHTSA)"), (OIL, "Ford — F-150 oil bulletin (NHTSA)"), (LYMAN, "CourtListener — Lyman v. Ford"), (R455, "NHTSA — recall 25V-455"), (W16, "WardsAuto — the GT350's 5.2"), (CD, "Car and Driver — 2024 Mustang"), (HAL, "Haltech — the Coyote")],
   facts=[("A name from the lobby", "During development, the engineers walked every day past a Coyote Indianapolis racing V8 on display in the lobby. Ford says nothing more about the name.", F09, "Ford — 5.0 announcement, 2009 (copy)"),
          ("Two injectors per cylinder", "Since 2018, each cylinder has one injector in the intake port and another straight into the chamber. Compression goes from 11 to 12.", F17, "Ford — the 2018 Mustang GT" + AA),
          ("Cylinders without liners", "Since 2018, the inside of the cylinders is coated with a layer of sprayed metal, a technique taken from the Shelby GT350.", CTR, "Ford Performance — technical reference"),

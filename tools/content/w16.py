@@ -1,4 +1,4 @@
-# Bugatti 8.0 W16 (Veyron, Chiron, Mistral). Facts checked 14 Dec 2026 (Bugatti releases, EPA filing 2022, NHTSA, press; no Wikipedia).
+# Bugatti 8.0 W16 (Veyron, Chiron, Mistral). Facts checked 14 Dec 2026 (Bugatti releases, EPA filing 2022, NHTSA, press; no Wikipedia). Re-checked 16 Dec 2026: Destrier one-off (Aug 2026) added.
 # Not shown because unsourced or contradictory: main bearings, Veyron idle/redline/compression, a single weight, chain end.
 # Traps: 490 km/h = one direction only. Chiron turbos are sequential AND parallel ("two-stage" is only a name). Port injection, not direct.
 # Firing order comes from one magazine (MOTOR); it fits the geometry (n and n+8 are 90 degrees apart). One-off cars may still use the engine.
@@ -25,6 +25,7 @@ BOL = N + "bugatti-bolide-enters-next-phase-of-testing"
 ULT = N + "celebrating-the-end-of-the-incomparable-chiron-era"
 MIST = N + "the-last-of-its-kind-bugatti-marks-the-end-of-production-of-the-w16-mistral"
 FKP = N + "bugatti-fkp-hommage-honoring-veyron"
+DEST = N + "the-bugatti-destrier-a-sculpture-of-speed"
 TOUR = "https://newsroom.bugatti.com/api/en/press-releases/pdf/the-bugatti-tourbillon-an-automotive-icon-pour-leternite"
 CONSO = "https://www.bugatti.com/en/legals/fuel-consumption"
 R199 = "https://static.nhtsa.gov/odi/rcl/2016/RCLRPT-16V199-6649.PDF"
@@ -82,7 +83,7 @@ C = {
             ("2026", "Le 16 juillet, Bugatti annonce la fin du W16 Mistral, 99 voitures, la dernière série avec ce moteur. La Tourbillon prend la suite avec un V16 sans turbo.")],
   sources=[(LAST, "Bugatti — l'hommage au W16 (2022)"), (EPA, "Agence américaine EPA — dossier officiel de la Chiron 2022"), (G15, "Bugatti — dossier de presse 2015"), (G16, "Bugatti — lancement de la Chiron (2016)"), (SPEC, "Bugatti — fiche de la Chiron (2016, copie)"), (BRO, "Bugatti — brochure de la Veyron (2007, copie)"),
            (TECH, "Bugatti — la technique de la Veyron (copie archivée)"), (SS21, "Bugatti — la Chiron Super Sport (2021)"), (SHAPED, "Bugatti — la technique de la Super Sport"), (CONSO, "Bugatti — consommations officielles"), (HIST, "Bugatti — les débuts"), (R407, "Bugatti — 407 km/h"), (R431, "Bugatti — 431 km/h"), (R490, "Bugatti — 490 km/h"), (R453, "Bugatti — 453 km/h sans toit"),
-           (ULT, "Bugatti — la dernière Chiron"), (MIST, "Bugatti — fin du W16 Mistral"), (TOUR, "Bugatti — la Tourbillon"), (MOTOR, "MOTOR — le W16 en détail, ordre d'allumage"), (TG, "Top Gear — l'histoire de la Veyron"), (TG1, "Top Gear — pourquoi un seul sens"), (ACN, "Autocar — la Chiron en chiffres"), (M1C, "Motor1 — coûts d'entretien"), (AB, "Auto Bild — les bougies (allemand)"), (IT, "Irish Times — l'étude Bernstein"), (R199, "NHTSA — rappel 16V-199")],
+           (ULT, "Bugatti — la dernière Chiron"), (MIST, "Bugatti — fin du W16 Mistral"), (FKP, "Bugatti — F.K.P. Hommage"), (TOUR, "Bugatti — la Tourbillon"), (MOTOR, "MOTOR — le W16 en détail, ordre d'allumage"), (TG, "Top Gear — l'histoire de la Veyron"), (TG1, "Top Gear — pourquoi un seul sens"), (ACN, "Autocar — la Chiron en chiffres"), (M1C, "Motor1 — coûts d'entretien"), (AB, "Auto Bild — les bougies (allemand)"), (IT, "Irish Times — l'étude Bernstein"), (R199, "NHTSA — rappel 16V-199")],
   facts=[("Deux personnes, six jours, 3 712 pièces", "Chaque moteur de Chiron a été monté à la main par deux personnes, dans une salle réservée de l'usine Volkswagen de Salzgitter.", LAST, "Bugatti — l'hommage au W16"),
          ("Il a fallu inventer le banc d'essai", "En 2001, aucun banc ne supportait une telle puissance. Bugatti a dû faire construire le sien.", LAST, "Bugatti — l'hommage au W16"),
          ("Les bougies écoutent", "Le moteur tourne trop rond pour les capteurs habituels. Ce sont donc les bougies qui surveillent chaque combustion, grâce à un petit courant électrique. Il n'y a aucun capteur de cliquetis.", EPA, "EPA — dossier de la Chiron 2022"),
@@ -92,7 +93,7 @@ C = {
          ("Plus que promis", "Passée sur les rouleaux, une Chiron Super Sport a donné 1 618 ch au lieu de 1 600.", DYNO, "Bugatti — 1 618 ch au banc"),
          ("490 km/h, mais pas un record officiel", "Les records se mesurent dans les deux sens. Wallace n'a roulé que dans un seul, pour des raisons de sécurité.", AC, "Autocar — le récit du 490 km/h"),
          ("La Bolide garde ses quatre turbos ouverts", "Sur cette voiture de piste, les quatre turbos soufflent tout le temps, comme sur la Veyron. C'est plus léger, et le moteur y tourne toujours vite.", BOL, "Bugatti — essais de la Bolide"),
-         ("Pas tout à fait fini", "Bugatti a encore montré en janvier 2026 une voiture unique avec ce moteur, la F.K.P. Hommage, en l'honneur de Ferdinand Piëch.", FKP, "Bugatti — F.K.P. Hommage")],
+         ("Pas tout à fait fini", "Bugatti a encore montré des voitures uniques avec ce moteur : la F.K.P. Hommage en janvier 2026, puis la Destrier en août, bâtie sur la Bolide (1 600 ch).", DEST, "Bugatti — la Destrier (2026)")],
   papers_lead="Le premier article porte sur ce moteur. Les trois autres expliquent les idées qu'il utilise. Seul le brevet est gratuit.",
   papers=[(u, t, m, f) for u, t, m, f, _ in PAPERS],
   sound={"explosions": "Seize combustions tous les deux tours, une tous les huitièmes de tour. Elles se chevauchent : un grondement continu plutôt que des coups séparés.",
@@ -135,7 +136,7 @@ C = {
             ("2026", "On July 16, Bugatti announces the end of the W16 Mistral, 99 cars, the last series with this engine. The Tourbillon takes over with a V16 that has no turbo.")],
   sources=[(LAST, "Bugatti — tribute to the W16 (2022)"), (EPA, "US EPA — official filing for the 2022 Chiron"), (G15, "Bugatti — 2015 press kit"), (G16, "Bugatti — Chiron launch (2016)"), (SPEC, "Bugatti — Chiron data sheet (2016, copy)"), (BRO, "Bugatti — Veyron brochure (2007, copy)"),
            (TECH, "Bugatti — Veyron technology (archived copy)"), (SS21, "Bugatti — the Chiron Super Sport (2021)"), (SHAPED, "Bugatti — Super Sport technology"), (CONSO, "Bugatti — official fuel consumption"), (HIST, "Bugatti — how it began"), (R407, "Bugatti — 407 km/h"), (R431, "Bugatti — 431 km/h"), (R490, "Bugatti — 490 km/h"), (R453, "Bugatti — 453 km/h with no roof"),
-           (ULT, "Bugatti — the last Chiron"), (MIST, "Bugatti — end of the W16 Mistral"), (TOUR, "Bugatti — the Tourbillon"), (MOTOR, "MOTOR — the W16 in detail, firing order"), (TG, "Top Gear — the story of the Veyron"), (TG1, "Top Gear — why only one direction"), (ACN, "Autocar — the Chiron in numbers"), (M1C, "Motor1 — running costs"), (AB, "Auto Bild — the spark plugs (German)"), (IT, "Irish Times — the Bernstein study"), (R199, "NHTSA — recall 16V-199")],
+           (ULT, "Bugatti — the last Chiron"), (MIST, "Bugatti — end of the W16 Mistral"), (FKP, "Bugatti — F.K.P. Hommage"), (TOUR, "Bugatti — the Tourbillon"), (MOTOR, "MOTOR — the W16 in detail, firing order"), (TG, "Top Gear — the story of the Veyron"), (TG1, "Top Gear — why only one direction"), (ACN, "Autocar — the Chiron in numbers"), (M1C, "Motor1 — running costs"), (AB, "Auto Bild — the spark plugs (German)"), (IT, "Irish Times — the Bernstein study"), (R199, "NHTSA — recall 16V-199")],
   facts=[("Two people, six days, 3,712 parts", "Each Chiron engine was built by hand by two people, in a room set aside for it at Volkswagen's Salzgitter plant.", LAST, "Bugatti — tribute to the W16"),
          ("The test bench had to be invented", "In 2001, no bench could cope with that much power. Bugatti had to have its own built.", LAST, "Bugatti — tribute to the W16"),
          ("The spark plugs listen", "The engine runs too smoothly for the usual sensors. So the spark plugs themselves watch each combustion, using a tiny electric current. There is no knock sensor at all.", EPA, "EPA — 2022 Chiron filing"),
@@ -145,7 +146,7 @@ C = {
          ("More than promised", "On the rollers, a Chiron Super Sport gave 1,618 PS instead of 1,600.", DYNO, "Bugatti — 1,618 PS on the dyno"),
          ("490 km/h, but not an official record", "Records are measured in both directions. Wallace only ran in one, for safety reasons.", AC, "Autocar — the story of the 490 km/h run"),
          ("The Bolide keeps all four turbos open", "On this track car, all four turbos blow all the time, as on the Veyron. It is lighter, and the engine always spins fast there.", BOL, "Bugatti — Bolide testing"),
-         ("Not quite over", "In January 2026 Bugatti still showed a one-off car with this engine, the F.K.P. Hommage, in honor of Ferdinand Piëch.", FKP, "Bugatti — F.K.P. Hommage")],
+         ("Not quite over", "Bugatti has kept showing one-off cars with this engine: the F.K.P. Hommage in January 2026, then the Destrier in August, built on the Bolide (1,600 PS).", DEST, "Bugatti — the Destrier (2026)")],
   papers_lead="The first paper is about this engine. The other three explain ideas it uses. Only the patent is free.",
   papers=[(u, t, m, en) for u, t, m, _, en in PAPERS],
   sound={"explosions": "Sixteen combustions every two turns, one every eighth of a turn. They overlap: a continuous roar rather than separate beats.",

@@ -31,7 +31,7 @@ T = {
 def replace_block(s, name, block, anchor_re=None, before=True):
     start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
     if start in s:
-        return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n?", lambda _: block, s, flags=re.S)
+        return re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n*", lambda _: block, s, flags=re.S)   # eat every newline after it, or each run adds one
     m = re.search(anchor_re, s, re.S)
     assert m, f"anchor for {name} not found"
     i = m.start() if before else m.end()
